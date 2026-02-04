@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import QueryProvider from "@/providers/QueryProvider";
-import { CartProvider } from "@/providers/CartProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,9 +12,11 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+import QueryProvider from "@/providers/QueryProvider";
+
 export const metadata: Metadata = {
-  title: "Synergeek Eateasy",
-  description: "Modern Food Court Management System",
+  title: "Eateasy",
+  description: "Food Court Ordering System",
 };
 
 export default function RootLayout({
@@ -26,10 +26,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        <QueryProvider>
-          <CartProvider>{children}</CartProvider>
-        </QueryProvider>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
+      >
+        <QueryProvider>{children}</QueryProvider>
       </body>
     </html>
   );
