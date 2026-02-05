@@ -245,8 +245,8 @@ function SuperAdminDashboard() {
             {/* Primary Stats Grid */}
             <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
               {/* Custom Motion Cards for Stats */}
-              <motion.div variants={item}>
-                <Card className="border-l-4 border-l-green-500 hover:shadow-lg transition-all hover:-translate-y-1 bg-white/60 backdrop-blur-sm">
+              <motion.div variants={item} className="h-full">
+                <Card className="border-l-4 border-l-green-500 hover:shadow-lg transition-all hover:-translate-y-1 bg-white/60 backdrop-blur-sm h-full flex flex-col justify-between">
                   <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                     <CardTitle className="text-sm font-medium">Platform Revenue</CardTitle>
                     <DollarSign className="h-5 w-5 text-green-500" />
@@ -261,8 +261,8 @@ function SuperAdminDashboard() {
                 </Card>
               </motion.div>
 
-              <motion.div variants={item}>
-                <Card className="border-l-4 border-l-blue-500 hover:shadow-lg transition-all hover:-translate-y-1 bg-white/60 backdrop-blur-sm">
+              <motion.div variants={item} className="h-full">
+                <Card className="border-l-4 border-l-blue-500 hover:shadow-lg transition-all hover:-translate-y-1 bg-white/60 backdrop-blur-sm h-full flex flex-col justify-between">
                   <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                     <CardTitle className="text-sm font-medium">Active Malls</CardTitle>
                     <Building className="h-5 w-5 text-blue-500" />
@@ -274,8 +274,8 @@ function SuperAdminDashboard() {
                 </Card>
               </motion.div>
 
-              <motion.div variants={item}>
-                <Card className="border-l-4 border-l-red-500 hover:shadow-lg transition-all hover:-translate-y-1 bg-white/60 backdrop-blur-sm">
+              <motion.div variants={item} className="h-full">
+                <Card className="border-l-4 border-l-red-500 hover:shadow-lg transition-all hover:-translate-y-1 bg-white/60 backdrop-blur-sm h-full flex flex-col justify-between">
                   <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                     <CardTitle className="text-sm font-medium">Pending Settlements</CardTitle>
                     <AlertCircle className="h-5 w-5 text-red-500" />
@@ -287,8 +287,8 @@ function SuperAdminDashboard() {
                 </Card>
               </motion.div>
 
-              <motion.div variants={item}>
-                <Card className="border-l-4 border-l-yellow-500 hover:shadow-lg transition-all hover:-translate-y-1 bg-white/60 backdrop-blur-sm">
+              <motion.div variants={item} className="h-full">
+                <Card className="border-l-4 border-l-yellow-500 hover:shadow-lg transition-all hover:-translate-y-1 bg-white/60 backdrop-blur-sm h-full flex flex-col justify-between">
                   <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                     <CardTitle className="text-sm font-medium">Commission Earned</CardTitle>
                     <Percent className="h-5 w-5 text-yellow-500" />
@@ -309,8 +309,8 @@ function SuperAdminDashboard() {
                 { title: "Platform Orders", value: stats.platformOrders.toLocaleString(), icon: ShoppingBag, color: "cyan", sub: "Today's total" },
                 { title: "Total Users", value: stats.totalUsers.toLocaleString(), icon: Users, color: "pink", sub: "Registered customers" }
               ].map((stat, i) => (
-                <motion.div key={i} variants={item}>
-                  <Card className="hover:shadow-md transition-all bg-white/60 backdrop-blur-sm">
+                <motion.div key={i} variants={item} className="h-full">
+                  <Card className="hover:shadow-md transition-all bg-white/60 backdrop-blur-sm h-full flex flex-col justify-between">
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                       <CardTitle className="text-sm font-medium">{stat.title}</CardTitle>
                       <stat.icon className={`h-4 w-4 text-${stat.color}-500`} />

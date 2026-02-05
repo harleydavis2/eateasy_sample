@@ -20,7 +20,9 @@ import { Route as SLogsRouteImport } from './routes/s/logs'
 import { Route as OrderingCartRouteImport } from './routes/ordering/cart'
 import { Route as KOrdersRouteImport } from './routes/k/orders'
 import { Route as KMenuRouteImport } from './routes/k/menu'
-import { Route as AUsersRouteImport } from './routes/a/users'
+import { Route as DemoTanstackQueryRouteImport } from './routes/demo/tanstack-query'
+import { Route as DemoStorybookRouteImport } from './routes/demo/storybook'
+import { Route as DemoStoreRouteImport } from './routes/demo/store'
 import { Route as ASettingsRouteImport } from './routes/a/settings'
 import { Route as AKitchensRouteImport } from './routes/a/kitchens'
 import { Route as AFoodcourtsRouteImport } from './routes/a/foodcourts'
@@ -82,9 +84,19 @@ const KMenuRoute = KMenuRouteImport.update({
   path: '/k/menu',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AUsersRoute = AUsersRouteImport.update({
-  id: '/a/users',
-  path: '/a/users',
+const DemoTanstackQueryRoute = DemoTanstackQueryRouteImport.update({
+  id: '/demo/tanstack-query',
+  path: '/demo/tanstack-query',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemoStorybookRoute = DemoStorybookRouteImport.update({
+  id: '/demo/storybook',
+  path: '/demo/storybook',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemoStoreRoute = DemoStoreRouteImport.update({
+  id: '/demo/store',
+  path: '/demo/store',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ASettingsRoute = ASettingsRouteImport.update({
@@ -120,7 +132,9 @@ export interface FileRoutesByFullPath {
   '/a/foodcourts': typeof AFoodcourtsRoute
   '/a/kitchens': typeof AKitchensRoute
   '/a/settings': typeof ASettingsRoute
-  '/a/users': typeof AUsersRoute
+  '/demo/store': typeof DemoStoreRoute
+  '/demo/storybook': typeof DemoStorybookRoute
+  '/demo/tanstack-query': typeof DemoTanstackQueryRoute
   '/k/menu': typeof KMenuRoute
   '/k/orders': typeof KOrdersRoute
   '/ordering/cart': typeof OrderingCartRoute
@@ -139,7 +153,9 @@ export interface FileRoutesByTo {
   '/a/foodcourts': typeof AFoodcourtsRoute
   '/a/kitchens': typeof AKitchensRoute
   '/a/settings': typeof ASettingsRoute
-  '/a/users': typeof AUsersRoute
+  '/demo/store': typeof DemoStoreRoute
+  '/demo/storybook': typeof DemoStorybookRoute
+  '/demo/tanstack-query': typeof DemoTanstackQueryRoute
   '/k/menu': typeof KMenuRoute
   '/k/orders': typeof KOrdersRoute
   '/ordering/cart': typeof OrderingCartRoute
@@ -159,7 +175,9 @@ export interface FileRoutesById {
   '/a/foodcourts': typeof AFoodcourtsRoute
   '/a/kitchens': typeof AKitchensRoute
   '/a/settings': typeof ASettingsRoute
-  '/a/users': typeof AUsersRoute
+  '/demo/store': typeof DemoStoreRoute
+  '/demo/storybook': typeof DemoStorybookRoute
+  '/demo/tanstack-query': typeof DemoTanstackQueryRoute
   '/k/menu': typeof KMenuRoute
   '/k/orders': typeof KOrdersRoute
   '/ordering/cart': typeof OrderingCartRoute
@@ -180,7 +198,9 @@ export interface FileRouteTypes {
     | '/a/foodcourts'
     | '/a/kitchens'
     | '/a/settings'
-    | '/a/users'
+    | '/demo/store'
+    | '/demo/storybook'
+    | '/demo/tanstack-query'
     | '/k/menu'
     | '/k/orders'
     | '/ordering/cart'
@@ -199,7 +219,9 @@ export interface FileRouteTypes {
     | '/a/foodcourts'
     | '/a/kitchens'
     | '/a/settings'
-    | '/a/users'
+    | '/demo/store'
+    | '/demo/storybook'
+    | '/demo/tanstack-query'
     | '/k/menu'
     | '/k/orders'
     | '/ordering/cart'
@@ -218,7 +240,9 @@ export interface FileRouteTypes {
     | '/a/foodcourts'
     | '/a/kitchens'
     | '/a/settings'
-    | '/a/users'
+    | '/demo/store'
+    | '/demo/storybook'
+    | '/demo/tanstack-query'
     | '/k/menu'
     | '/k/orders'
     | '/ordering/cart'
@@ -238,7 +262,9 @@ export interface RootRouteChildren {
   AFoodcourtsRoute: typeof AFoodcourtsRoute
   AKitchensRoute: typeof AKitchensRoute
   ASettingsRoute: typeof ASettingsRoute
-  AUsersRoute: typeof AUsersRoute
+  DemoStoreRoute: typeof DemoStoreRoute
+  DemoStorybookRoute: typeof DemoStorybookRoute
+  DemoTanstackQueryRoute: typeof DemoTanstackQueryRoute
   KMenuRoute: typeof KMenuRoute
   KOrdersRoute: typeof KOrdersRoute
   OrderingCartRoute: typeof OrderingCartRoute
@@ -331,11 +357,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof KMenuRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/a/users': {
-      id: '/a/users'
-      path: '/a/users'
-      fullPath: '/a/users'
-      preLoaderRoute: typeof AUsersRouteImport
+    '/demo/tanstack-query': {
+      id: '/demo/tanstack-query'
+      path: '/demo/tanstack-query'
+      fullPath: '/demo/tanstack-query'
+      preLoaderRoute: typeof DemoTanstackQueryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo/storybook': {
+      id: '/demo/storybook'
+      path: '/demo/storybook'
+      fullPath: '/demo/storybook'
+      preLoaderRoute: typeof DemoStorybookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo/store': {
+      id: '/demo/store'
+      path: '/demo/store'
+      fullPath: '/demo/store'
+      preLoaderRoute: typeof DemoStoreRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/a/settings': {
@@ -382,7 +422,9 @@ const rootRouteChildren: RootRouteChildren = {
   AFoodcourtsRoute: AFoodcourtsRoute,
   AKitchensRoute: AKitchensRoute,
   ASettingsRoute: ASettingsRoute,
-  AUsersRoute: AUsersRoute,
+  DemoStoreRoute: DemoStoreRoute,
+  DemoStorybookRoute: DemoStorybookRoute,
+  DemoTanstackQueryRoute: DemoTanstackQueryRoute,
   KMenuRoute: KMenuRoute,
   KOrdersRoute: KOrdersRoute,
   OrderingCartRoute: OrderingCartRoute,

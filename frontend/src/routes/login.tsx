@@ -1,11 +1,11 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../components/ui/card'
 import { Button } from '../components/ui/button'
 import { Input } from '../components/ui/input'
 import { Label } from '../components/ui/label'
 import { useState } from 'react'
-import { Lock, ArrowLeft, ChevronDown, Check } from 'lucide-react'
+import { Lock, ArrowLeft } from 'lucide-react'
 
 export const Route = createFileRoute('/login')({
     component: LoginPage,
@@ -25,19 +25,11 @@ const blobVariants = {
     },
 }
 
-const roles = [
-    { value: 'kitchen', label: 'Kitchen Staff' },
-    { value: 'admin', label: 'Mall Admin' },
-    { value: 'superadmin', label: 'Platform Admin' },
-]
-
 function LoginPage() {
     const navigate = useNavigate()
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
-    const [role, setRole] = useState('kitchen')
     const [loading, setLoading] = useState(false)
-    const [isDropdownOpen, setIsDropdownOpen] = useState(false)
 
     const handleLogin = (e: React.FormEvent) => {
         e.preventDefault()
@@ -46,24 +38,25 @@ function LoginPage() {
         // Simulate API call delay
         setTimeout(() => {
             setLoading(false)
-            // Mock Redirection Logic
-            switch (role) {
-                case 'kitchen':
-                    navigate({ to: '/k' })
-                    break
-                case 'admin':
-                    navigate({ to: '/a' })
-                    break
-                case 'superadmin':
-                    navigate({ to: '/s' })
-                    break
-                default:
-                    navigate({ to: '/' })
-            }
-        }, 1000)
-    }
 
-    const selectedRoleLabel = roles.find((r) => r.value === role)?.label
+            // Mock Role Determination based on Email
+            const emailLower = email.toLowerCase()
+
+            if (emailLower.includes('super')) {
+                // Platform Admin
+                navigate({ to: '/s' })
+            } else if (emailLower.includes('admin')) {
+                // Mall Admin
+                navigate({ to: '/a' })
+            } else if (emailLower.includes('kitchen')) {
+                // Kitchen Staff
+                navigate({ to: '/k' })
+            } else {
+                // Default User / Customer
+                navigate({ to: '/ordering' })
+            }
+        }, 800)
+    }
 
     return (
         <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center p-4 relative overflow-hidden font-sans">
@@ -113,75 +106,11 @@ function LoginPage() {
                         <CardHeader className="space-y-1 pb-2 text-center">
                             <CardTitle className="text-2xl font-bold">Welcome Back</CardTitle>
                             <CardDescription className="text-gray-500">
-                                Authenticate to continue
+                                Enter your credentials to continue
                             </CardDescription>
                         </CardHeader>
                         <CardContent className="pt-6 overflow-visible">
                             <form onSubmit={handleLogin} className="space-y-5">
-
-                                {/* Custom Liquid Glass Dropdown */}
-                                <div className="space-y-2 relative z-50">
-                                    <Label htmlFor="role" className="text-gray-700 font-semibold">User Role</Label>
-                                    <div className="relative">
-                                        <button
-                                            type="button"
-                                            onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                                            className="flex items-center justify-between w-full h-11 rounded-xl border border-gray-200/50 bg-white/50 backdrop-blur-md px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-blue-500/50 disabled:cursor-not-allowed disabled:opacity-50 hover:bg-white/80 transition-categories shadow-sm text-left"
-                                        >
-                                            <span className="truncate font-medium">{selectedRoleLabel}</span>
-                                            <ChevronDown
-                                                className={`h-4 w-4 text-gray-500 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}`}
-                                            />
-                                        </button>
-
-                                        <AnimatePresence>
-                                            {isDropdownOpen && (
-                                                <>
-                                                    <div className="fixed inset-0 z-40" onClick={() => setIsDropdownOpen(false)} />
-                                                    <motion.div
-                                                        initial={{ opacity: 0, y: -10, scale: 0.95 }}
-                                                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                                                        exit={{ opacity: 0, y: -10, scale: 0.95 }}
-                                                        transition={{ duration: 0.2 }}
-                                                        className="absolute top-full left-0 w-full mt-2 z-50 overflow-hidden rounded-xl border border-white/60 bg-white/70 backdrop-blur-xl shadow-2xl ring-1 ring-black/5"
-                                                    >
-                                                        <div className="p-1 space-y-1">
-                                                            {roles.map((r) => (
-                                                                <button
-                                                                    key={r.value}
-                                                                    type="button"
-                                                                    onClick={() => {
-                                                                        setRole(r.value)
-                                                                        setIsDropdownOpen(false)
-                                                                    }}
-                                                                    className={`w-full relative flex items-center justify-between px-3 py-2.5 text-sm rounded-lg transition-all duration-200 group ${role === r.value
-                                                                            ? 'bg-blue-500/10 text-blue-700 font-semibold'
-                                                                            : 'text-gray-700 hover:bg-white/60 hover:text-gray-900'
-                                                                        }`}
-                                                                >
-                                                                    <span>{r.label}</span>
-                                                                    {role === r.value && (
-                                                                        <motion.div
-                                                                            layoutId="checked"
-                                                                            initial={{ scale: 0 }}
-                                                                            animate={{ scale: 1 }}
-                                                                            className="text-blue-600"
-                                                                        >
-                                                                            <Check className="h-4 w-4" />
-                                                                        </motion.div>
-                                                                    )}
-                                                                    {/* Hover glow effect for items */}
-                                                                    <div className="absolute inset-0 rounded-lg bg-gradient-to-r from-white/40 to-transparent opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity" />
-                                                                </button>
-                                                            ))}
-                                                        </div>
-                                                    </motion.div>
-                                                </>
-                                            )}
-                                        </AnimatePresence>
-                                    </div>
-                                </div>
-
                                 <div className="space-y-2 relative z-0">
                                     <Label htmlFor="email" className="text-gray-700 font-semibold">Email Address</Label>
                                     <Input
@@ -193,6 +122,7 @@ function LoginPage() {
                                         required
                                         className="h-11 rounded-xl bg-white/50 border-gray-200/50 shadow-sm focus:bg-white/80 transition-all hover:bg-white/80 backdrop-blur-md"
                                     />
+
                                 </div>
 
                                 <div className="space-y-2 relative z-0">
@@ -215,12 +145,12 @@ function LoginPage() {
                                     {loading ? (
                                         <span className="flex items-center gap-2">
                                             <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
-                                            Verifying...
+                                            Signing in...
                                         </span>
                                     ) : (
                                         <span className="flex items-center gap-2 font-medium">
                                             <Lock className="w-4 h-4" />
-                                            Access Dashboard
+                                            Sign In
                                         </span>
                                     )}
                                 </Button>

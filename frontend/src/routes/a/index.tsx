@@ -12,11 +12,10 @@ import {
     Settings as SettingsIcon,
     LogOut,
     DollarSign,
-    TrendingUp,
-    ShoppingBag,
-    AlertCircle,
     CheckCircle2,
     ArrowRight,
+    AlertCircle,
+    Activity
 } from 'lucide-react'
 
 export const Route = createFileRoute('/a/')({
@@ -47,34 +46,31 @@ const item = {
 
 function AdminDashboard() {
     const stats = {
-        totalRevenue: 40000,
-        revenueGrowth: 12.5,
-        activeOrders: 64,
-        ordersToday: 287,
-        occupancy: 78,
-        totalSeats: 450,
-        occupiedSeats: 351,
-        activeKitchens: 11,
+        totalRevenue: 450000,
+        revenueLabel: 'Monthly Revenue (Rent/Comm)',
+        activeFoodCourts: 3,
+        totalFoodCourts: 4,
+        activeKitchens: 12,
         totalKitchens: 15,
-        avgOrderValue: 385,
+        occupancyRate: 80,
     }
 
-    const topKitchens = [
-        { name: 'Burger House', orders: 52, revenue: 18240, status: 'active', growth: 18 },
-        { name: 'Pizza Palace', orders: 41, revenue: 14350, status: 'active', growth: 10 },
-        { name: 'Sushi Bar', orders: 35, revenue: 19250, status: 'active', growth: 25 },
-        { name: 'Taco Fiesta', orders: 29, revenue: 9870, status: 'busy', growth: -3 },
-        { name: 'Noodle Station', orders: 27, revenue: 8910, status: 'active', growth: 14 },
+    const tenantStatus = [
+        { name: 'Burger House', location: 'Food Court A', status: 'active', rentStatus: 'Paid' },
+        { name: 'Pizza Palace', location: 'Food Court A', status: 'active', rentStatus: 'Paid' },
+        { name: 'Sushi Bar', location: 'Food Court B', status: 'active', rentStatus: 'Paid' },
+        { name: 'Taco Fiesta', location: 'Food Court B', status: 'maintenance', rentStatus: 'Pending' },
+        { name: 'Noodle Station', location: 'Food Court C', status: 'active', rentStatus: 'Paid' },
     ]
 
     const getStatusBadge = (status: string) => {
         switch (status) {
             case 'active':
-                return <Badge className="bg-green-600/10 text-green-700 border-green-200 hover:bg-green-600/20">Active</Badge>
-            case 'busy':
-                return <Badge className="bg-orange-600/10 text-orange-700 border-orange-200 hover:bg-orange-600/20">Busy</Badge>
+                return <Badge className="bg-green-600/10 text-green-700 border-green-200">Operational</Badge>
+            case 'maintenance':
+                return <Badge className="bg-orange-600/10 text-orange-700 border-orange-200">Maintenance</Badge>
             case 'closed':
-                return <Badge className="bg-gray-600/10 text-gray-700 border-gray-200 hover:bg-gray-600/20">Closed</Badge>
+                return <Badge className="bg-gray-600/10 text-gray-700 border-gray-200">Closed</Badge>
             default:
                 return <Badge>Unknown</Badge>
         }
@@ -86,23 +82,23 @@ function AdminDashboard() {
             <aside className="w-64 bg-white/80 backdrop-blur-xl border-r border-gray-200/50 flex flex-col sticky top-0 h-screen z-10 shadow-sm">
                 <div className="p-6 border-b border-gray-200/50">
                     <div className="flex items-center gap-2 text-primary">
-                        <div className="p-2 bg-primary/10 rounded-xl">
-                            <Building2 className="h-6 w-6" />
+                        <div className="p-2 bg-blue-100 rounded-xl">
+                            <Building2 className="h-6 w-6 text-blue-600" />
                         </div>
                         <h1 className="text-lg font-bold tracking-tight">Mall Admin</h1>
                     </div>
                 </div>
 
                 <nav className="flex-1 p-4 space-y-1">
-                    <a href="/a" className="flex items-center gap-3 px-4 py-3 bg-primary/5 text-primary rounded-xl font-medium shadow-sm ring-1 ring-primary/10">
+                    <a href="/a" className="flex items-center gap-3 px-4 py-3 bg-blue-50 text-blue-900 rounded-xl font-medium shadow-sm ring-1 ring-blue-100">
                         <LayoutDashboard className="h-5 w-5" />
                         <span>Dashboard</span>
                     </a>
-                    {/* Navigation Items with Hover Effects */}
+                    {/* Navigation Items */}
                     {[
                         { href: "/a/foodcourts", icon: Store, label: "Food Courts" },
                         { href: "/a/kitchens", icon: UtensilsCrossed, label: "Kitchens" },
-                        { href: "/a/users", icon: UsersIcon, label: "Users" },
+
                         { href: "/a/settings", icon: SettingsIcon, label: "Settings" },
                     ].map((nav) => (
                         <a
@@ -135,14 +131,10 @@ function AdminDashboard() {
                     >
                         <div className="flex items-center justify-between">
                             <div>
-                                <h2 className="text-3xl font-bold tracking-tight text-gray-900">Mall Dashboard</h2>
-                                <p className="text-gray-500 mt-1">Real-time overview of operations</p>
+                                <h2 className="text-3xl font-bold tracking-tight text-gray-900">Operational Overview</h2>
+                                <p className="text-gray-500 mt-1">Manage mall occupancy and facilities</p>
                             </div>
                             <div className="flex gap-3">
-                                <Button variant="outline" className="bg-white/50 backdrop-blur-sm shadow-sm hover:bg-white/80 border-gray-200/60">Manage Food Courts</Button>
-                                <Button className="gap-2 shadow-lg shadow-primary/20 hover:shadow-primary/30 transition-all">
-                                    View Kitchens <ArrowRight className="h-4 w-4" />
-                                </Button>
                             </div>
                         </div>
                     </motion.div>
@@ -153,118 +145,44 @@ function AdminDashboard() {
                         animate="show"
                         className="space-y-6"
                     >
-                        {/* Stats Grid - 4 main cards */}
-                        <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-                            {[
-                                { title: 'Total Revenue', value: stats.totalRevenue, prefix: '₹', icon: DollarSign, color: 'green', change: `+${stats.revenueGrowth}%` },
-                                { title: 'Active Orders', value: stats.activeOrders, icon: ShoppingBag, color: 'orange', footer: 'Orders Today', footerVal: stats.ordersToday },
-                                { title: 'Occupancy Rate', value: `${stats.occupancy}%`, icon: UsersIcon, color: 'blue', footer: 'Seats Occupied', footerVal: `${stats.occupiedSeats}/${stats.totalSeats}` },
-                                { title: 'Active Kitchens', value: `${stats.activeKitchens}/${stats.totalKitchens}`, icon: UtensilsCrossed, color: 'purple', footer: 'Closed', footerVal: stats.totalKitchens - stats.activeKitchens },
-                            ].map((stat, i) => (
-                                <motion.div key={i} variants={item}>
-                                    <Card className={`border-l-4 border-l-${stat.color}-500 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 bg-white/60 backdrop-blur-sm border-t-white/50`}>
-                                        <CardContent className="p-6">
-                                            <div className="flex items-center justify-between mb-2">
-                                                <p className="text-sm font-medium text-gray-500 uppercase tracking-wider">{stat.title}</p>
-                                                <stat.icon className={`h-5 w-5 text-${stat.color}-500`} />
-                                            </div>
-                                            <p className={`text-4xl font-bold text-${stat.color}-600 tracking-tight`}>
-                                                {stat.prefix && <span className="text-2xl align-top mr-1">{stat.prefix}</span>}
-                                                {typeof stat.value === 'number' ? stat.value.toLocaleString() : stat.value}
-                                            </p>
-                                            <p className="text-xs text-gray-500 mt-2 font-medium flex items-center gap-1">
-                                                {stat.change ? (
-                                                    <><TrendingUp className="h-3 w-3" /> {stat.change} from last month</>
-                                                ) : (
-                                                    <>{stat.footerVal} {stat.footer?.toLowerCase()}</>
-                                                )}
-                                            </p>
-                                        </CardContent>
-                                    </Card>
-                                </motion.div>
-                            ))}
-                        </div>
-
-                        {/* Additional Metrics - 2 cards */}
-                        <div className="grid gap-4 md:grid-cols-2">
-                            <motion.div variants={item}>
-                                <Card className="shadow-sm hover:shadow-md transition-all bg-white/60 backdrop-blur-sm">
+                        {/* Operational Stats Grid */}
+                        <div className="grid gap-6 grid-cols-1 sm:grid-cols-2">
+                            <motion.div variants={item} className="h-full">
+                                <Card className="border-l-4 border-l-blue-500 shadow-sm bg-white/60 backdrop-blur-sm h-full flex flex-col justify-between">
                                     <CardContent className="p-6">
-                                        <div className="flex items-center justify-between mb-2">
-                                            <p className="text-sm font-medium text-gray-500">Avg Order Value</p>
-                                            <DollarSign className="h-4 w-4 text-gray-400" />
+                                        <div className="flex items-center justify-between mb-4">
+                                            <p className="text-sm font-medium text-gray-500 uppercase">Food Courts</p>
+                                            <Store className="h-5 w-5 text-blue-500" />
                                         </div>
-                                        <p className="text-3xl font-bold text-gray-900">₹{stats.avgOrderValue}</p>
-                                        <p className="text-xs text-gray-500 mt-1">Per transaction</p>
+                                        <div className="flex items-baseline gap-2">
+                                            <p className="text-4xl font-bold text-gray-900">{stats.activeFoodCourts}/{stats.totalFoodCourts}</p>
+                                            <span className="text-sm text-green-600 font-medium">Active</span>
+                                        </div>
+                                        <p className="text-xs text-gray-500 mt-2">Operational zones</p>
                                     </CardContent>
                                 </Card>
                             </motion.div>
 
-                            <motion.div variants={item}>
-                                <Card className="shadow-sm hover:shadow-md transition-all bg-white/60 backdrop-blur-sm">
+                            <motion.div variants={item} className="h-full">
+                                <Card className="border-l-4 border-l-purple-500 shadow-sm bg-white/60 backdrop-blur-sm h-full flex flex-col justify-between">
                                     <CardContent className="p-6">
-                                        <div className="flex items-center justify-between mb-2">
-                                            <p className="text-sm font-medium text-gray-500">Orders Today</p>
-                                            <CheckCircle2 className="h-4 w-4 text-gray-400" />
+                                        <div className="flex items-center justify-between mb-4">
+                                            <p className="text-sm font-medium text-gray-500 uppercase">Kitchen Occupancy</p>
+                                            <UtensilsCrossed className="h-5 w-5 text-purple-500" />
                                         </div>
-                                        <p className="text-3xl font-bold text-gray-900">{stats.ordersToday}</p>
-                                        <p className="text-xs text-gray-500 mt-1">Completed & active</p>
+                                        <div className="flex items-baseline gap-2">
+                                            <p className="text-4xl font-bold text-gray-900">{stats.activeKitchens}/{stats.totalKitchens}</p>
+                                            <span className="text-sm text-purple-600 font-medium">{stats.occupancyRate}% Leased</span>
+                                        </div>
+                                        <p className="text-xs text-gray-500 mt-2">Tenant spaces occupied</p>
                                     </CardContent>
                                 </Card>
                             </motion.div>
+
+
                         </div>
 
-                        {/* Top Performing Kitchens */}
-                        <motion.div variants={item}>
-                            <Card className="shadow-sm border-gray-200/60 transition-all bg-white/80 backdrop-blur-sm">
-                                <CardHeader>
-                                    <CardTitle>Top Performing Kitchens</CardTitle>
-                                    <CardDescription>Ranked by today's revenue and order volume</CardDescription>
-                                </CardHeader>
-                                <CardContent>
-                                    <div className="space-y-4">
-                                        {topKitchens.map((kitchen, index) => (
-                                            <div
-                                                key={kitchen.name}
-                                                className="flex items-center justify-between p-4 rounded-xl border border-gray-100 bg-white/50 hover:bg-white hover:shadow-md transition-all duration-200"
-                                            >
-                                                <div className="flex items-center gap-4">
-                                                    <div className="flex items-center justify-center w-10 h-10 rounded-full bg-blue-50 font-bold text-blue-600 ring-4 ring-blue-50/50">
-                                                        #{index + 1}
-                                                    </div>
-                                                    <div>
-                                                        <p className="font-semibold flex items-center gap-2 text-gray-900">
-                                                            {kitchen.name}
-                                                            {getStatusBadge(kitchen.status)}
-                                                        </p>
-                                                        <p className="text-sm text-gray-500 font-medium">{kitchen.orders} orders today</p>
-                                                    </div>
-                                                </div>
-                                                <div className="text-right">
-                                                    <p className="font-bold text-lg text-gray-900">₹{kitchen.revenue.toLocaleString()}</p>
-                                                    <p
-                                                        className={`text-xs flex items-center gap-1 justify-end font-medium ${kitchen.growth >= 0 ? 'text-green-600' : 'text-red-600'
-                                                            }`}
-                                                    >
-                                                        {kitchen.growth >= 0 ? (
-                                                            <>
-                                                                <TrendingUp className="h-3 w-3" />
-                                                                +{kitchen.growth}%
-                                                            </>
-                                                        ) : (
-                                                            <>
-                                                                <AlertCircle className="h-3 w-3" />
-                                                                {kitchen.growth}%
-                                                            </>
-                                                        )}
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </CardContent>
-                            </Card>
-                        </motion.div>
+
                     </motion.div>
                 </div>
             </main>

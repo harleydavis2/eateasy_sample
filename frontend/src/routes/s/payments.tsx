@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { motion } from 'framer-motion'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../../components/ui/card'
 import { Badge } from '../../components/ui/badge'
 import { Input } from '../../components/ui/input'
@@ -16,7 +17,6 @@ import {
     CheckCircle2,
     Clock,
     TrendingUp,
-    XCircle,
     Calendar,
     Building,
 } from 'lucide-react'
@@ -24,6 +24,28 @@ import {
 export const Route = createFileRoute('/s/payments')({
     component: PaymentsPage,
 })
+
+const container = {
+    hidden: { opacity: 0 },
+    show: {
+        opacity: 1,
+        transition: {
+            staggerChildren: 0.1,
+        },
+    },
+}
+
+const item = {
+    hidden: { y: 20, opacity: 0 },
+    show: {
+        y: 0,
+        opacity: 1,
+        transition: {
+            type: 'spring',
+            stiffness: 100,
+        },
+    },
+}
 
 function PaymentsPage() {
     const settlements = [
@@ -130,13 +152,13 @@ function PaymentsPage() {
     const getStatusBadge = (status: string) => {
         switch (status) {
             case 'pending':
-                return <Badge className="bg-orange-600">Pending</Badge>
+                return <Badge className="bg-orange-600/10 text-orange-700 border-orange-200">Pending</Badge>
             case 'urgent':
-                return <Badge className="bg-red-600">Urgent</Badge>
+                return <Badge className="bg-red-600/10 text-red-700 border-red-200">Urgent</Badge>
             case 'completed':
-                return <Badge className="bg-green-600">Completed</Badge>
+                return <Badge className="bg-green-600/10 text-green-700 border-green-200">Completed</Badge>
             case 'rejected':
-                return <Badge className="bg-gray-600">Rejected</Badge>
+                return <Badge className="bg-gray-600/10 text-gray-700 border-gray-200">Rejected</Badge>
             default:
                 return <Badge>Unknown</Badge>
         }
@@ -152,42 +174,44 @@ function PaymentsPage() {
     }
 
     return (
-        <div className="flex min-h-screen bg-gray-50">
-            {/* Sidebar */}
-            <aside className="w-64 bg-white border-r border-gray-200 flex flex-col">
-                <div className="p-6 border-b border-gray-200">
-                    <div className="flex items-center gap-2">
-                        <Building2 className="h-6 w-6" />
-                        <h1 className="text-lg font-bold">Platform Admin</h1>
+        <div className="flex min-h-screen bg-gradient-to-br from-gray-50 to-purple-50/20 font-sans">
+            {/* Sidebar - Sticky & Glass */}
+            <aside className="w-64 bg-white/80 backdrop-blur-xl border-r border-gray-200/50 flex flex-col sticky top-0 h-screen z-10 shadow-sm">
+                <div className="p-6 border-b border-gray-200/50">
+                    <div className="flex items-center gap-2 text-primary">
+                        <div className="p-2 bg-purple-100 rounded-xl">
+                            <Building2 className="h-6 w-6 text-purple-600" />
+                        </div>
+                        <h1 className="text-lg font-bold tracking-tight">Platform Admin</h1>
                     </div>
                 </div>
 
                 <nav className="flex-1 p-4 space-y-1">
                     <a
                         href="/s"
-                        className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
+                        className="flex items-center gap-3 px-4 py-3 text-gray-600 hover:bg-gray-100/80 hover:text-gray-900 rounded-xl transition-all"
                     >
                         <LayoutDashboard className="h-5 w-5" />
                         <span>Dashboard</span>
                     </a>
                     <a
                         href="/s/payments"
-                        className="flex items-center gap-3 px-4 py-3 bg-gray-100 text-gray-900 rounded-lg font-medium"
+                        className="flex items-center gap-3 px-4 py-3 bg-purple-50 text-purple-900 rounded-xl font-medium shadow-sm ring-1 ring-purple-100"
                     >
                         <DollarSign className="h-5 w-5" />
                         <span>Payments</span>
                     </a>
                     <a
                         href="/s/logs"
-                        className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
+                        className="flex items-center gap-3 px-4 py-3 text-gray-600 hover:bg-gray-100/80 hover:text-gray-900 rounded-xl transition-all"
                     >
                         <FileText className="h-5 w-5" />
                         <span>Activity Logs</span>
                     </a>
                 </nav>
 
-                <div className="p-4 border-t border-gray-200">
-                    <button className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors w-full">
+                <div className="p-4 border-t border-gray-200/50">
+                    <button className="flex items-center gap-3 px-4 py-3 text-red-600 hover:bg-red-50 rounded-xl transition-colors w-full font-medium">
                         <LogOut className="h-5 w-5" />
                         <span>Logout</span>
                     </button>
@@ -196,206 +220,181 @@ function PaymentsPage() {
 
             {/* Main Content */}
             <main className="flex-1 overflow-auto">
-                <div className="p-8">
+                <div className="p-8 max-w-[1600px] mx-auto">
                     {/* Header */}
-                    <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-4 mb-6">
+                    <motion.div
+                        initial={{ opacity: 0, y: -10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="flex flex-col md:flex-row md:justify-between md:items-center gap-4 mb-8"
+                    >
                         <div>
-                            <h2 className="text-3xl font-bold tracking-tight">Payments & Settlements</h2>
+                            <h2 className="text-3xl font-bold tracking-tight text-gray-900">Payments & Settlements</h2>
                             <p className="text-gray-500 mt-1">Manage kitchen payout requests and transaction history</p>
                         </div>
-                        <Button className="w-full md:w-auto">
+                        <Button className="w-full md:w-auto bg-purple-600 hover:bg-purple-700 shadow-lg shadow-purple-500/20">
                             <Download className="mr-2 h-4 w-4" />
                             Export Report
                         </Button>
-                    </div>
+                    </motion.div>
 
-                    {/* Stats Overview */}
-                    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 mb-6">
-                        <Card className="border-l-4 border-l-red-500 hover:shadow-lg transition-shadow">
-                            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                                <CardTitle className="text-sm font-medium">Pending Requests</CardTitle>
-                                <AlertCircle className="h-5 w-5 text-red-500" />
-                            </CardHeader>
-                            <CardContent>
-                                <div className="text-3xl font-bold text-red-600">{stats.pendingCount}</div>
-                                <p className="text-xs text-gray-500 mt-1">
-                                    ₹{stats.pendingAmount.toLocaleString()} total
-                                </p>
-                            </CardContent>
-                        </Card>
-
-                        <Card className="border-l-4 border-l-green-500 hover:shadow-lg transition-shadow">
-                            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                                <CardTitle className="text-sm font-medium">Processed Today</CardTitle>
-                                <CheckCircle2 className="h-5 w-5 text-green-500" />
-                            </CardHeader>
-                            <CardContent>
-                                <div className="text-3xl font-bold text-green-600">{stats.processedToday}</div>
-                                <p className="text-xs text-gray-500 mt-1">
-                                    ₹{stats.processedAmount.toLocaleString()} paid out
-                                </p>
-                            </CardContent>
-                        </Card>
-
-                        <Card className="border-l-4 border-l-blue-500 hover:shadow-lg transition-shadow">
-                            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                                <CardTitle className="text-sm font-medium">Avg Processing Time</CardTitle>
-                                <Clock className="h-5 w-5 text-blue-500" />
-                            </CardHeader>
-                            <CardContent>
-                                <div className="text-3xl font-bold text-blue-600">{stats.avgProcessingTime} days</div>
-                                <p className="text-xs text-gray-500 mt-1">From request to payout</p>
-                            </CardContent>
-                        </Card>
-
-                        <Card className="border-l-4 border-l-purple-500 hover:shadow-lg transition-shadow">
-                            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                                <CardTitle className="text-sm font-medium">Total Processed</CardTitle>
-                                <TrendingUp className="h-5 w-5 text-purple-500" />
-                            </CardHeader>
-                            <CardContent>
-                                <div className="text-3xl font-bold text-purple-600">{stats.totalProcessed}</div>
-                                <p className="text-xs text-gray-500 mt-1">This month</p>
-                            </CardContent>
-                        </Card>
-                    </div>
-
-                    {/* Search & Filter */}
-                    <div className="flex flex-col md:flex-row gap-4 mb-6">
-                        <div className="relative flex-1">
-                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
-                            <Input placeholder="Search by kitchen, mall, or request ID..." className="pl-10" />
+                    <motion.div
+                        variants={container}
+                        initial="hidden"
+                        animate="show"
+                        className="space-y-6"
+                    >
+                        {/* Stats Overview */}
+                        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+                            {[
+                                { title: "Pending Requests", value: stats.pendingCount, sub: `₹${stats.pendingAmount.toLocaleString()} total`, icon: AlertCircle, color: "red", border: "red" },
+                                { title: "Processed Today", value: stats.processedToday, sub: `₹${stats.processedAmount.toLocaleString()} paid out`, icon: CheckCircle2, color: "green", border: "green" },
+                                { title: "Avg Processing Time", value: `${stats.avgProcessingTime} days`, sub: "From request to payout", icon: Clock, color: "blue", border: "blue" },
+                                { title: "Total Processed", value: stats.totalProcessed, sub: "This month", icon: TrendingUp, color: "purple", border: "purple" }
+                            ].map((stat, i) => (
+                                <motion.div key={i} variants={item}>
+                                    <Card className={`border-l-4 border-l-${stat.border}-500 hover:shadow-lg transition-all hover:-translate-y-1 bg-white/60 backdrop-blur-sm h-full`}>
+                                        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                                            <CardTitle className="text-sm font-medium text-gray-600">{stat.title}</CardTitle>
+                                            <stat.icon className={`h-5 w-5 text-${stat.color}-500`} />
+                                        </CardHeader>
+                                        <CardContent>
+                                            <div className={`text-2xl xl:text-3xl font-bold text-${stat.color}-600`}>{stat.value}</div>
+                                            <p className="text-xs text-gray-500 mt-1">
+                                                {stat.sub}
+                                            </p>
+                                        </CardContent>
+                                    </Card>
+                                </motion.div>
+                            ))}
                         </div>
-                        <Button variant="outline" className="w-full md:w-auto">
-                            <Filter className="mr-2 h-4 w-4" />
-                            Filters
-                        </Button>
-                    </div>
 
-                    {/* Pending Settlement Requests */}
-                    <Card className="mb-6">
-                        <CardHeader>
-                            <div className="flex items-center justify-between">
-                                <div>
-                                    <CardTitle>Pending Settlement Requests</CardTitle>
-                                    <CardDescription>Review and approve kitchen payout requests</CardDescription>
-                                </div>
-                                <Badge variant="destructive" className="text-lg px-3 py-1">
-                                    {stats.pendingCount} Pending
-                                </Badge>
+                        {/* Search & Filter */}
+                        <motion.div variants={item} className="flex flex-col md:flex-row gap-4">
+                            <div className="relative flex-1">
+                                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+                                <Input
+                                    placeholder="Search by kitchen, mall, or request ID..."
+                                    className="pl-10 h-11 bg-white/60 backdrop-blur-sm border-gray-200/50"
+                                />
                             </div>
-                        </CardHeader>
-                        <CardContent>
-                            <div className="space-y-4">
-                                {settlements.map((settlement) => (
-                                    <div
-                                        key={settlement.id}
-                                        className="flex flex-col lg:flex-row lg:items-center justify-between p-4 rounded-lg border hover:bg-gray-50 transition-colors gap-4"
-                                    >
-                                        <div className="flex items-start gap-4 flex-1">
-                                            <div className="flex items-center justify-center w-12 h-12 rounded-lg bg-orange-500/10 flex-shrink-0">
-                                                <DollarSign className="h-6 w-6 text-orange-500" />
-                                            </div>
-                                            <div className="flex-1 min-w-0">
-                                                <div className="flex items-center gap-2 mb-1 flex-wrap">
-                                                    <p className="font-semibold">{settlement.kitchen}</p>
-                                                    {getStatusBadge(settlement.status)}
-                                                    <Badge variant="outline" className="text-xs">
-                                                        {settlement.requestId}
-                                                    </Badge>
-                                                </div>
-                                                <div className="flex flex-wrap gap-4 text-sm text-gray-500 mb-2">
-                                                    <span className="flex items-center gap-1">
-                                                        <Building className="h-3 w-3" />
-                                                        {settlement.mall}
-                                                    </span>
-                                                    <span className="flex items-center gap-1">
-                                                        <Calendar className="h-3 w-3" />
-                                                        Requested {settlement.daysAgo} days ago
-                                                    </span>
-                                                </div>
-                                                <div className="flex flex-wrap gap-4 text-xs text-gray-500">
-                                                    <span>Bank: {settlement.bankAccount}</span>
-                                                    <span>{settlement.documents} documents</span>
-                                                    <span>{settlement.previousPayouts} previous payouts</span>
-                                                </div>
-                                            </div>
-                                        </div>
+                            <Button variant="outline" className="w-full md:w-auto h-11 bg-white/60 border-gray-200/50">
+                                <Filter className="mr-2 h-4 w-4" />
+                                Filters
+                            </Button>
+                        </motion.div>
 
-                                        <div className="flex flex-col md:flex-row items-start md:items-center gap-4">
-                                            <div className="text-left md:text-right">
-                                                <p className="font-bold text-2xl">
-                                                    ₹{settlement.amount.toLocaleString()}
-                                                </p>
-                                                <p className="text-xs text-gray-500">Settlement amount</p>
-                                            </div>
-                                            <div className="flex gap-2 w-full md:w-auto">
-                                                <Button
-                                                    size="sm"
-                                                    variant="outline"
-                                                    className="text-red-600 flex-1 md:flex-initial"
-                                                >
-                                                    <XCircle className="h-4 w-4 mr-1" />
-                                                    Reject
-                                                </Button>
-                                                <Button
-                                                    size="sm"
-                                                    className="bg-green-600 hover:bg-green-700 flex-1 md:flex-initial"
-                                                >
-                                                    <CheckCircle2 className="h-4 w-4 mr-1" />
-                                                    Approve
-                                                </Button>
-                                            </div>
+                        {/* Pending Settlement Requests */}
+                        <motion.div variants={item}>
+                            <Card className="border-gray-200/60 bg-white/80 backdrop-blur-sm shadow-sm">
+                                <CardHeader>
+                                    <div className="flex items-center justify-between">
+                                        <div>
+                                            <CardTitle>Pending Settlement Requests</CardTitle>
+                                            <CardDescription>Review kitchen payout requests</CardDescription>
                                         </div>
+                                        <Badge variant="destructive" className="text-lg px-3 py-1 shadow-md shadow-red-500/20">
+                                            {stats.pendingCount} Pending
+                                        </Badge>
                                     </div>
-                                ))}
-                            </div>
-                        </CardContent>
-                    </Card>
-
-                    {/* Recent Payouts */}
-                    <Card>
-                        <CardHeader>
-                            <CardTitle>Recent Payouts</CardTitle>
-                            <CardDescription>Successfully processed settlements</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <div className="space-y-4">
-                                {recentPayouts.map((payout) => (
-                                    <div
-                                        key={payout.id}
-                                        className="flex flex-col md:flex-row md:items-center justify-between p-4 rounded-lg border gap-4"
-                                    >
-                                        <div className="flex items-center gap-4 flex-1">
-                                            <div className="flex items-center justify-center w-10 h-10 rounded-full bg-green-500/10">
-                                                <CheckCircle2 className="h-5 w-5 text-green-500" />
-                                            </div>
-                                            <div className="flex-1 min-w-0">
-                                                <div className="flex items-center gap-2 mb-1 flex-wrap">
-                                                    <p className="font-semibold">{payout.kitchen}</p>
-                                                    {getStatusBadge(payout.status)}
+                                </CardHeader>
+                                <CardContent>
+                                    <div className="space-y-4">
+                                        {settlements.map((settlement) => (
+                                            <div
+                                                key={settlement.id}
+                                                className="flex flex-col lg:flex-row lg:items-center justify-between p-4 rounded-xl border border-gray-100 bg-white/50 hover:bg-white hover:shadow-md transition-all gap-4"
+                                            >
+                                                <div className="flex items-start gap-4 flex-1">
+                                                    <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-orange-50 text-orange-600 flex-shrink-0">
+                                                        <DollarSign className="h-6 w-6" />
+                                                    </div>
+                                                    <div className="flex-1 min-w-0">
+                                                        <div className="flex items-center gap-2 mb-1 flex-wrap">
+                                                            <p className="font-bold text-gray-900">{settlement.kitchen}</p>
+                                                            {getStatusBadge(settlement.status)}
+                                                            <Badge variant="outline" className="text-xs border-gray-200 bg-gray-50/50">
+                                                                {settlement.requestId}
+                                                            </Badge>
+                                                        </div>
+                                                        <div className="flex flex-wrap gap-4 text-sm text-gray-500 mb-2">
+                                                            <span className="flex items-center gap-1">
+                                                                <Building className="h-3 w-3" />
+                                                                {settlement.mall}
+                                                            </span>
+                                                            <span className="flex items-center gap-1">
+                                                                <Calendar className="h-3 w-3" />
+                                                                Requested {settlement.daysAgo} days ago
+                                                            </span>
+                                                        </div>
+                                                        <div className="flex flex-wrap gap-4 text-xs text-gray-400">
+                                                            <span>Bank: {settlement.bankAccount}</span>
+                                                            <span>{settlement.documents} documents check</span>
+                                                        </div>
+                                                    </div>
                                                 </div>
-                                                <p className="text-sm text-gray-500">
-                                                    {payout.mall} • {payout.requestId}
-                                                </p>
-                                                <p className="text-xs text-gray-500 mt-1">
-                                                    Transaction ID: {payout.transactionId}
-                                                </p>
+
+                                                <div className="flex flex-col md:flex-row items-start md:items-center gap-4">
+                                                    <div className="text-left md:text-right">
+                                                        <p className="font-bold text-2xl text-gray-900">
+                                                            ₹{settlement.amount.toLocaleString()}
+                                                        </p>
+                                                        <p className="text-xs text-gray-500">Settlement amount</p>
+                                                    </div>
+                                                    {/* Actions Removed as requested */}
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div className="text-left md:text-right">
-                                            <p className="font-bold text-lg text-green-600">
-                                                ₹{payout.amount.toLocaleString()}
-                                            </p>
-                                            <p className="text-xs text-gray-500">
-                                                Processed on {payout.processedDate}
-                                            </p>
-                                        </div>
+                                        ))}
                                     </div>
-                                ))}
-                            </div>
-                        </CardContent>
-                    </Card>
+                                </CardContent>
+                            </Card>
+                        </motion.div>
+
+                        {/* Recent Payouts */}
+                        <motion.div variants={item}>
+                            <Card className="border-gray-200/60 bg-white/80 backdrop-blur-sm shadow-sm">
+                                <CardHeader>
+                                    <CardTitle>Recent Payouts</CardTitle>
+                                    <CardDescription>Successfully processed settlements</CardDescription>
+                                </CardHeader>
+                                <CardContent>
+                                    <div className="space-y-4">
+                                        {recentPayouts.map((payout) => (
+                                            <div
+                                                key={payout.id}
+                                                className="flex flex-col md:flex-row md:items-center justify-between p-4 rounded-xl border border-gray-100 bg-white/50 hover:bg-white hover:shadow-md transition-all gap-4"
+                                            >
+                                                <div className="flex items-center gap-4 flex-1">
+                                                    <div className="flex items-center justify-center w-10 h-10 rounded-full bg-green-50 text-green-600 ring-4 ring-green-50/50">
+                                                        <CheckCircle2 className="h-5 w-5" />
+                                                    </div>
+                                                    <div className="flex-1 min-w-0">
+                                                        <div className="flex items-center gap-2 mb-1 flex-wrap">
+                                                            <p className="font-semibold text-gray-900">{payout.kitchen}</p>
+                                                            {getStatusBadge(payout.status)}
+                                                        </div>
+                                                        <p className="text-sm text-gray-500">
+                                                            {payout.mall} • {payout.requestId}
+                                                        </p>
+                                                        <p className="text-xs text-gray-400 mt-1">
+                                                            Transaction ID: {payout.transactionId}
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                                <div className="text-left md:text-right">
+                                                    <p className="font-bold text-lg text-green-600">
+                                                        ₹{payout.amount.toLocaleString()}
+                                                    </p>
+                                                    <p className="text-xs text-gray-500">
+                                                        Processed on {payout.processedDate}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </CardContent>
+                            </Card>
+                        </motion.div>
+                    </motion.div>
                 </div>
             </main>
         </div>

@@ -117,13 +117,7 @@ function KitchensPage() {
             <UtensilsCrossed className="h-5 w-5" />
             <span>Kitchens</span>
           </a>
-          <a
-            href="/a/users"
-            className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
-          >
-            <UsersIcon className="h-5 w-5" />
-            <span>Users</span>
-          </a>
+
           <a
             href="/a/settings"
             className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
