@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { CartItem, MenuItem, Kitchen } from '@/lib/types';
+import { CartItem, MenuItem, Kitchen } from '../lib/types';
 
 interface CartState {
     items: CartItem[];
