@@ -2,18 +2,16 @@
   "projectName": "frontend",
   "mode": "file-router",
   "typescript": true,
-  "packageManager": "pnpm",
   "tailwind": true,
+  "packageManager": "npm",
+  "git": false,
+  "install": true,
   "addOnOptions": {},
-  "git": true,
   "version": 1,
   "framework": "react-cra",
   "chosenAddOns": [
-    "biome",
-    "tanstack-query",
-    "store",
-    "shadcn",
-    "t3env",
-    "storybook"
+    "start",
+    "eslint",
+    "nitro"
   ]
 }
