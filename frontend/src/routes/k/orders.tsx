@@ -2,28 +2,18 @@ import { createFileRoute } from '@tanstack/react-router'
 import {
   Bell,
   Check,
-  ChefHat,
   Clock,
   Flame,
-  LayoutDashboard,
-  ListOrdered,
-  LogOut,
   type LucideIcon,
-  Menu as MenuIcon,
   Timer,
   Users,
 } from 'lucide-react'
 import { useState } from 'react'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent } from '@/components/ui/card'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { cn } from '@/lib/utils'
-import { Badge } from '../../components/ui/badge'
-import { Button } from '../../components/ui/button'
-import { Card, CardContent } from '../../components/ui/card'
-import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from '../../components/ui/tabs'
 
 export const Route = createFileRoute('/k/orders')({
   component: KitchenOrdersPage,
@@ -72,219 +62,142 @@ function KitchenOrdersPage() {
   ]
 
   return (
-    <div className="flex min-h-screen bg-[#f8fafc] font-sans selection:bg-slate-200">
-      {/* Sidebar - Sleek & Modern */}
-      <aside className="w-24 lg:w-72 bg-white border-r border-slate-200/60 flex flex-col sticky top-0 h-screen z-20">
-        <div className="p-8 border-b border-slate-100/80">
-          <div className="flex items-center gap-4">
-            <div className="p-3 bg-slate-950 rounded-[1.25rem] shadow-lg shadow-slate-200 ring-4 ring-slate-50">
-              <ChefHat className="h-6 w-6 text-white" />
-            </div>
-            <div className="hidden lg:block">
-              <h1 className="text-xl font-black tracking-tight text-slate-950">
-                Eateasy
-              </h1>
-              <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">
-                Kitchen Pro
+    <main className="flex-1 min-w-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] bg-size-[32px_32px]">
+      <div className="p-4 md:p-8 lg:p-12 max-w-450 mx-auto">
+        {/* Top Stats Bar - Premium HUD feel */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-6 mb-8 md:mb-12">
+          <div className="sm:col-span-2 xl:col-span-1 flex flex-col justify-center mb-2 xl:mb-0">
+            <h2 className="text-3xl md:text-3xl lg:text-4xl xl:text-5xl font-black tracking-tighter text-slate-950 leading-none">
+              Orders <span className="text-slate-300">Queue</span>
+            </h2>
+            <div className="flex items-center gap-2 mt-2">
+              <span className="flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              <p className="text-slate-500 font-bold text-[10px] md:text-xs tracking-tight uppercase">
+                Live Synchronized
               </p>
             </div>
           </div>
-        </div>
 
-        <nav className="flex-1 p-4 lg:p-6 space-y-2 mt-4">
-          <NavItem href="/k" icon={<LayoutDashboard />} label="Dashboard" />
-          <NavItem
-            href="/k/orders"
-            icon={<ListOrdered />}
-            label="Orders"
-            active
+          <StatCard
+            icon={Timer}
+            iconColor="text-blue-500"
+            label="Avg. Prep"
+            value="14m"
           />
-          <NavItem href="/k/menu" icon={<MenuIcon />} label="Menu" />
-        </nav>
-
-        <div className="p-6 border-t border-slate-100/80">
-          <Button variant="destructive">
-            <LogOut className="size-5" />
-            <span className="hidden lg:block">Sign Out</span>
-          </Button>
+          <StatCard
+            icon={Flame}
+            iconColor="text-orange-500"
+            label="Active"
+            value={preparingOrders.length.toString()}
+          />
+          <StatCard
+            icon={Users}
+            iconColor="text-slate-500"
+            label="Capacity"
+            value="82%"
+          />
         </div>
-      </aside>
 
-      {/* Main Content Area */}
-      <main className="flex-1 min-w-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] bg-size-[32px_32px]">
-        <div className="p-4 md:p-8 lg:p-12 max-w-450 mx-auto">
-          {/* Top Stats Bar - Premium HUD feel */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-6 mb-8 md:mb-12">
-            <div className="sm:col-span-2 xl:col-span-1 flex flex-col justify-center mb-2 xl:mb-0">
-              <h2 className="text-3xl md:text-3xl lg:text-4xl xl:text-5xl font-black tracking-tighter text-slate-950 leading-none">
-                Orders <span className="text-slate-300">Queue</span>
-              </h2>
-              <div className="flex items-center gap-2 mt-2">
-                <span className="flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                <p className="text-slate-500 font-bold text-[10px] md:text-xs tracking-tight uppercase">
-                  Live Synchronized
-                </p>
+        {/* Tab Navigation - Ultra Modern Pills */}
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 mt-4 md:mt-0">
+            <TabsList>
+              <TabsTrigger value="active">Active Pipeline</TabsTrigger>
+              <TabsTrigger value="history">Order History</TabsTrigger>
+            </TabsList>
+
+            <div className="flex items-center gap-2 md:gap-3">
+              <div className="px-3 md:px-4 py-2 bg-white border border-slate-200/60 shadow-sm flex items-center gap-2 md:gap-3">
+                <div className="size-1.5 md:size-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.4)]" />
+                <span className="text-[9px] md:text-[10px] font-black text-slate-600 uppercase tracking-widest leading-none">
+                  Live Connection
+                </span>
               </div>
+              <Button
+                variant="outline"
+                size="icon"
+                className="size-10 md:size-12 relative"
+              >
+                <Bell className="size-4 md:size-5 text-slate-600" />
+                <div className="absolute top-2.5 right-2.5 md:top-3 md:right-3 w-2 md:w-2.5 h-2 md:h-2.5 bg-red-500 rounded-full border-2 border-white ring-2 ring-red-100" />
+              </Button>
             </div>
-
-            <StatCard
-              icon={Timer}
-              iconColor="text-blue-500"
-              label="Avg. Prep"
-              value="14m"
-            />
-            <StatCard
-              icon={Flame}
-              iconColor="text-orange-500"
-              label="Active"
-              value={preparingOrders.length.toString()}
-            />
-            <StatCard
-              icon={Users}
-              iconColor="text-slate-500"
-              label="Capacity"
-              value="82%"
-            />
           </div>
 
-          {/* Tab Navigation - Ultra Modern Pills */}
-          <Tabs
-            value={activeTab}
-            onValueChange={setActiveTab}
-            className="w-full"
-          >
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 mt-4 md:mt-0">
-              <TabsList>
-                <TabsTrigger value="active">Active Pipeline</TabsTrigger>
-                <TabsTrigger value="history">Order History</TabsTrigger>
-              </TabsList>
+          <TabsContent value="active" className="mt-0 outline-none">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 xl:gap-8 items-start">
+              {/* 1. NEW ORDERS - Blue Theme */}
+              <Column
+                title="Incoming"
+                count={newOrders.length}
+                color="blue"
+                label="NEW"
+              >
+                {newOrders.map((order) => (
+                  <OrderCard
+                    key={order.id}
+                    order={order}
+                    status="new"
+                    buttonLabel="Start Cooking"
+                    color="blue"
+                  />
+                ))}
+              </Column>
 
-              <div className="flex items-center gap-2 md:gap-3">
-                <div className="px-3 md:px-4 py-2 bg-white border border-slate-200/60 shadow-sm flex items-center gap-2 md:gap-3">
-                  <div className="size-1.5 md:size-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.4)]" />
-                  <span className="text-[9px] md:text-[10px] font-black text-slate-600 uppercase tracking-widest leading-none">
-                    Live Connection
-                  </span>
-                </div>
-                <Button
-                  variant="outline"
-                  size="icon"
-                  className="size-10 md:size-12 relative"
-                >
-                  <Bell className="size-4 md:size-5 text-slate-600" />
-                  <div className="absolute top-2.5 right-2.5 md:top-3 md:right-3 w-2 md:w-2.5 h-2 md:h-2.5 bg-red-500 rounded-full border-2 border-white ring-2 ring-red-100" />
-                </Button>
-              </div>
+              {/* 2. PREPARING - Orange Theme */}
+              <Column
+                title="In Progress"
+                count={preparingOrders.length}
+                color="orange"
+                label="LIVE"
+              >
+                {preparingOrders.map((order) => (
+                  <OrderCard
+                    key={order.id}
+                    order={order}
+                    status="cooking"
+                    buttonLabel="Done & Notify"
+                    color="orange"
+                  />
+                ))}
+              </Column>
+
+              {/* 3. READY - Emerald Theme */}
+              <Column
+                title="Ready"
+                count={readyOrders.length}
+                color="emerald"
+                label="READY"
+              >
+                {readyOrders.map((order) => (
+                  <OrderCard
+                    key={order.id}
+                    order={order}
+                    status="ready"
+                    color="emerald"
+                  />
+                ))}
+              </Column>
             </div>
+          </TabsContent>
 
-            <TabsContent value="active" className="mt-0 outline-none">
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 xl:gap-8 items-start">
-                {/* 1. NEW ORDERS - Blue Theme */}
-                <Column
-                  title="Incoming"
-                  count={newOrders.length}
-                  color="blue"
-                  label="NEW"
-                >
-                  {newOrders.map((order) => (
-                    <OrderCard
-                      key={order.id}
-                      order={order}
-                      status="new"
-                      buttonLabel="Start Cooking"
-                      color="blue"
-                    />
-                  ))}
-                </Column>
-
-                {/* 2. PREPARING - Orange Theme */}
-                <Column
-                  title="In Progress"
-                  count={preparingOrders.length}
-                  color="orange"
-                  label="LIVE"
-                >
-                  {preparingOrders.map((order) => (
-                    <OrderCard
-                      key={order.id}
-                      order={order}
-                      status="cooking"
-                      buttonLabel="Done & Notify"
-                      color="orange"
-                    />
-                  ))}
-                </Column>
-
-                {/* 3. READY - Emerald Theme */}
-                <Column
-                  title="Ready"
-                  count={readyOrders.length}
-                  color="emerald"
-                  label="READY"
-                >
-                  {readyOrders.map((order) => (
-                    <OrderCard
-                      key={order.id}
-                      order={order}
-                      status="ready"
-                      color="emerald"
-                    />
-                  ))}
-                </Column>
+          <TabsContent value="history">
+            <div className="flex flex-col items-center justify-center py-32 bg-white/50 backdrop-blur-sm border-2 border-dashed border-slate-200 rounded-[3rem] text-center">
+              <div className="p-6 bg-slate-50 rounded-full mb-6">
+                <Clock className="h-12 w-12 text-slate-300" />
               </div>
-            </TabsContent>
-
-            <TabsContent value="history">
-              <div className="flex flex-col items-center justify-center py-32 bg-white/50 backdrop-blur-sm border-2 border-dashed border-slate-200 rounded-[3rem] text-center">
-                <div className="p-6 bg-slate-50 rounded-full mb-6">
-                  <Clock className="h-12 w-12 text-slate-300" />
-                </div>
-                <h3 className="text-2xl font-black text-slate-900 tracking-tight">
-                  Archive Empty
-                </h3>
-                <p className="text-slate-400 mt-2 font-bold text-sm tracking-tight max-w-xs">
-                  Order history logs will appear here once orders are dispatched
-                  from the ready queue.
-                </p>
-              </div>
-            </TabsContent>
-          </Tabs>
-        </div>
-      </main>
-    </div>
-  )
-}
-
-// Support Components for Redesign
-
-function NavItem({
-  href,
-  icon,
-  label,
-  active = false,
-}: {
-  href: string
-  icon: React.ReactNode
-  label: string
-  active?: boolean
-}) {
-  return (
-    <a
-      href={href}
-      className={cn(
-        'flex items-center gap-4 px-5 py-4 rounded-[1.25rem] group',
-        active
-          ? 'bg-slate-950 text-white shadow-xl shadow-slate-200'
-          : 'text-slate-400 hover:bg-slate-50 hover:text-slate-950 border border-transparent hover:border-slate-100',
-      )}
-    >
-      <div className={active ? 'text-white' : 'group-hover:text-slate-950'}>
-        {icon}
+              <h3 className="text-2xl font-black text-slate-900 tracking-tight">
+                Archive Empty
+              </h3>
+              <p className="text-slate-400 mt-2 font-bold text-sm tracking-tight max-w-xs">
+                Order history logs will appear here once orders are dispatched
+                from the ready queue.
+              </p>
+            </div>
+          </TabsContent>
+        </Tabs>
       </div>
-      <span className="hidden lg:block text-[11px] font-black uppercase">
-        {label}
-      </span>
-    </a>
+    </main>
   )
 }
 
