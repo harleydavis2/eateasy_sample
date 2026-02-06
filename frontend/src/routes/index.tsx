@@ -1,6 +1,6 @@
-import { cn } from '@/lib/utils'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { ArrowRight, Lock, ShoppingBag } from 'lucide-react'
+import { cn } from '@/lib/utils'
 
 export const Route = createFileRoute('/')({
   component: HomePage,
@@ -8,7 +8,7 @@ export const Route = createFileRoute('/')({
 
 function HomePage() {
   return (
-    <div className="min-h-screen bg-gray-50 text-slate-900 flex flex-col relative overflow-hidden font-sans selection:bg-blue-100">
+    <div className="min-h-screen w-full bg-background flex flex-col relative overflow-hidden">
       <main className="flex-1 container mx-auto px-6 py-20 flex flex-col items-center justify-center relative z-10">
         {/* Hero Section */}
         <div className="text-center space-y-8 max-w-4xl mb-20">
@@ -67,12 +67,12 @@ function ActionCard({
     <Link
       to={href}
       className={cn(
-        'group block h-full p-8 rounded-3xl border border-slate-200 bg-white shadow-sm',
+        'group block h-full p-8 rounded-3xl border border-border shadow-sm',
         hoverBg,
         'flex flex-col items-center text-center',
       )}
     >
-      <div className={cn('p-4 rounded-2xl bg-slate-50 mb-6', color)}>
+      <div className={cn('p-4 rounded-2xl bg-blue-100 mb-6', color)}>
         {icon}
       </div>
 

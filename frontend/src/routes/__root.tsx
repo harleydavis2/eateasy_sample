@@ -1,9 +1,9 @@
 import { TanStackDevtools } from '@tanstack/react-devtools'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { createRootRoute, HeadContent, Scripts } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
-import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
-
+import { SidebarProvider } from '@/components/ui/sidebar'
 import appCss from '../styles.css?url'
 
 const queryClient = new QueryClient()
@@ -41,7 +41,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         <QueryClientProvider client={queryClient}>
-          {children}
+          <SidebarProvider>{children}</SidebarProvider>
           <TanStackDevtools
             config={{
               position: 'bottom-right',
