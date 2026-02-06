@@ -13,6 +13,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
+import { formatCurrency } from '@/lib/format'
 
 export const Route = createFileRoute('/a/foodcourts')({
   component: FoodCourtsPage,
@@ -70,14 +71,16 @@ function FoodCourtsPage() {
           <p className="text-sm text-gray-600 mb-1">Mall Administration</p>
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-3xl font-bold">Food Court Management</h2>
+              <h2 className="text-4xl font-black text-foreground">
+                Food Court Management
+              </h2>
               <p className="text-gray-600 mt-1">
                 Manage all food courts in your mall
               </p>
             </div>
             <Button className="gap-2">
-              <Plus className="h-4 w-4" />
-              Add New Food Court
+              <Plus className="size-4" />
+              Food Court
             </Button>
           </div>
         </div>
@@ -87,13 +90,15 @@ function FoodCourtsPage() {
           <Card className="border-border border-l-4 border-l-blue-500">
             <CardContent className="p-6">
               <div className="flex items-center justify-between mb-2">
-                <p className="text-sm font-medium text-gray-600">
+                <p className="text-sm font-medium text-card-foreground/80">
                   Total Food Courts
                 </p>
                 <Store className="h-5 w-5 text-blue-500" />
               </div>
-              <p className="text-4xl font-bold">{stats.totalFoodCourts}</p>
-              <p className="text-xs text-gray-500 mt-2">
+              <p className="text-4xl font-bold text-card-foreground">
+                {stats.totalFoodCourts}
+              </p>
+              <p className="text-xs text-card-foreground/70 mt-2">
                 {stats.currentlyActive} currently active
               </p>
             </CardContent>
@@ -138,7 +143,7 @@ function FoodCourtsPage() {
                 <TrendingUp className="h-5 w-5 text-green-500" />
               </div>
               <p className="text-4xl font-bold">
-                ₹{stats.totalRevenue.toLocaleString()}
+                {formatCurrency(stats.totalRevenue)}
               </p>
               <p className="text-xs text-gray-500 mt-2">Today's earnings</p>
             </CardContent>
@@ -171,7 +176,7 @@ function FoodCourtsPage() {
                         <h3 className="text-lg font-bold">{court.name}</h3>
                         <Badge className="bg-green-600">Active</Badge>
                       </div>
-                      <div className="flex items-center gap-1 text-sm text-gray-600">
+                      <div className="flex items-center gap-1 text-sm text-card-foreground/70">
                         <MapPin className="h-4 w-4" />
                         {court.location}
                       </div>
@@ -181,11 +186,11 @@ function FoodCourtsPage() {
 
                 <div className="grid grid-cols-2 gap-4 mb-4">
                   <div>
-                    <p className="text-sm text-gray-600">Manager:</p>
+                    <p className="text-sm text-card-foreground/70">Manager:</p>
                     <p className="font-semibold">{court.manager}</p>
                   </div>
                   <div>
-                    <p className="text-sm text-gray-600 flex items-center gap-1">
+                    <p className="text-sm text-card-foreground/70 flex items-center gap-1">
                       <Clock className="h-4 w-4" />
                       Hours:
                     </p>
@@ -195,7 +200,9 @@ function FoodCourtsPage() {
 
                 <div className="mb-4">
                   <div className="flex items-center justify-between mb-2">
-                    <p className="text-sm text-gray-600">Occupancy:</p>
+                    <p className="text-sm text-card-foreground/70">
+                      Occupancy:
+                    </p>
                     <p className="font-bold text-red-600">{court.occupancy}%</p>
                   </div>
                   <div className="w-full bg-gray-200 rounded-full h-2">
@@ -204,7 +211,7 @@ function FoodCourtsPage() {
                       style={{ width: `${court.occupancy}%` }}
                     />
                   </div>
-                  <p className="text-xs text-gray-500 mt-1">
+                  <p className="text-xs text-card-foreground/85 mt-1">
                     {court.occupiedSeats} of {court.totalSeats} seats occupied
                   </p>
                 </div>
@@ -214,19 +221,19 @@ function FoodCourtsPage() {
                     <p className="text-2xl font-bold text-purple-600">
                       {court.kitchens}/{court.totalKitchens}
                     </p>
-                    <p className="text-xs text-gray-600">Kitchens</p>
+                    <p className="text-xs text-card-foreground/70">Kitchens</p>
                   </div>
                   <div className="text-center">
                     <p className="text-2xl font-bold text-orange-600">
                       {court.orders}
                     </p>
-                    <p className="text-xs text-gray-600">Orders</p>
+                    <p className="text-xs text-card-foreground/70">Orders</p>
                   </div>
                   <div className="text-center">
                     <p className="text-2xl font-bold text-green-600">
-                      ₹{court.revenue.toLocaleString()}
+                      {formatCurrency(court.revenue)}
                     </p>
-                    <p className="text-xs text-gray-600">Revenue</p>
+                    <p className="text-xs text-card-foreground/70">Revenue</p>
                   </div>
                 </div>
               </CardContent>

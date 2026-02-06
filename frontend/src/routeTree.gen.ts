@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as KRouteImport } from './routes/k'
 import { Route as ARouteImport } from './routes/a'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SIndexRouteImport } from './routes/s/index'
@@ -30,6 +31,11 @@ import { Route as OrderingKitchenKitchenIdRouteImport } from './routes/ordering/
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KRoute = KRouteImport.update({
+  id: '/k',
+  path: '/k',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ARoute = ARouteImport.update({
@@ -53,9 +59,9 @@ const OrderingIndexRoute = OrderingIndexRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const KIndexRoute = KIndexRouteImport.update({
-  id: '/k/',
-  path: '/k/',
-  getParentRoute: () => rootRouteImport,
+  id: '/',
+  path: '/',
+  getParentRoute: () => KRoute,
 } as any)
 const AIndexRoute = AIndexRouteImport.update({
   id: '/',
@@ -78,14 +84,14 @@ const OrderingCartRoute = OrderingCartRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const KOrdersRoute = KOrdersRouteImport.update({
-  id: '/k/orders',
-  path: '/k/orders',
-  getParentRoute: () => rootRouteImport,
+  id: '/orders',
+  path: '/orders',
+  getParentRoute: () => KRoute,
 } as any)
 const KMenuRoute = KMenuRouteImport.update({
-  id: '/k/menu',
-  path: '/k/menu',
-  getParentRoute: () => rootRouteImport,
+  id: '/menu',
+  path: '/menu',
+  getParentRoute: () => KRoute,
 } as any)
 const ASettingsRoute = ASettingsRouteImport.update({
   id: '/settings',
@@ -117,6 +123,7 @@ const OrderingKitchenKitchenIdRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/a': typeof ARouteWithChildren
+  '/k': typeof KRouteWithChildren
   '/login': typeof LoginRoute
   '/a/foodcourts': typeof AFoodcourtsRoute
   '/a/kitchens': typeof AKitchensRoute
@@ -155,6 +162,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/a': typeof ARouteWithChildren
+  '/k': typeof KRouteWithChildren
   '/login': typeof LoginRoute
   '/a/foodcourts': typeof AFoodcourtsRoute
   '/a/kitchens': typeof AKitchensRoute
@@ -176,6 +184,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/a'
+    | '/k'
     | '/login'
     | '/a/foodcourts'
     | '/a/kitchens'
@@ -213,6 +222,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/a'
+    | '/k'
     | '/login'
     | '/a/foodcourts'
     | '/a/kitchens'
@@ -233,13 +243,11 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ARoute: typeof ARouteWithChildren
+  KRoute: typeof KRouteWithChildren
   LoginRoute: typeof LoginRoute
-  KMenuRoute: typeof KMenuRoute
-  KOrdersRoute: typeof KOrdersRoute
   OrderingCartRoute: typeof OrderingCartRoute
   SLogsRoute: typeof SLogsRoute
   SPaymentsRoute: typeof SPaymentsRoute
-  KIndexRoute: typeof KIndexRoute
   OrderingIndexRoute: typeof OrderingIndexRoute
   SIndexRoute: typeof SIndexRoute
   OrderingKitchenKitchenIdRoute: typeof OrderingKitchenKitchenIdRoute
@@ -253,6 +261,13 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/k': {
+      id: '/k'
+      path: '/k'
+      fullPath: '/k'
+      preLoaderRoute: typeof KRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/a': {
@@ -285,10 +300,10 @@ declare module '@tanstack/react-router' {
     }
     '/k/': {
       id: '/k/'
-      path: '/k'
+      path: '/'
       fullPath: '/k/'
       preLoaderRoute: typeof KIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof KRoute
     }
     '/a/': {
       id: '/a/'
@@ -320,17 +335,17 @@ declare module '@tanstack/react-router' {
     }
     '/k/orders': {
       id: '/k/orders'
-      path: '/k/orders'
+      path: '/orders'
       fullPath: '/k/orders'
       preLoaderRoute: typeof KOrdersRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof KRoute
     }
     '/k/menu': {
       id: '/k/menu'
-      path: '/k/menu'
+      path: '/menu'
       fullPath: '/k/menu'
       preLoaderRoute: typeof KMenuRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof KRoute
     }
     '/a/settings': {
       id: '/a/settings'
@@ -386,16 +401,28 @@ const ARouteChildren: ARouteChildren = {
 
 const ARouteWithChildren = ARoute._addFileChildren(ARouteChildren)
 
+interface KRouteChildren {
+  KMenuRoute: typeof KMenuRoute
+  KOrdersRoute: typeof KOrdersRoute
+  KIndexRoute: typeof KIndexRoute
+}
+
+const KRouteChildren: KRouteChildren = {
+  KMenuRoute: KMenuRoute,
+  KOrdersRoute: KOrdersRoute,
+  KIndexRoute: KIndexRoute,
+}
+
+const KRouteWithChildren = KRoute._addFileChildren(KRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ARoute: ARouteWithChildren,
+  KRoute: KRouteWithChildren,
   LoginRoute: LoginRoute,
-  KMenuRoute: KMenuRoute,
-  KOrdersRoute: KOrdersRoute,
   OrderingCartRoute: OrderingCartRoute,
   SLogsRoute: SLogsRoute,
   SPaymentsRoute: SPaymentsRoute,
-  KIndexRoute: KIndexRoute,
   OrderingIndexRoute: OrderingIndexRoute,
   SIndexRoute: SIndexRoute,
   OrderingKitchenKitchenIdRoute: OrderingKitchenKitchenIdRoute,

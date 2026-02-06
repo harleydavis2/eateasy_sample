@@ -7,9 +7,9 @@ import {
   Power,
   Search,
   ShoppingBag,
-  Star,
   TrendingUp,
   UtensilsCrossed,
+  WalletIcon,
 } from 'lucide-react'
 import { useState } from 'react'
 import {
@@ -35,11 +35,25 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
-import { cn } from '@/lib/utils'
-import { Badge } from '../../components/ui/badge'
-import { Button } from '../../components/ui/button'
-import { Card, CardContent } from '../../components/ui/card'
-import { Input } from '../../components/ui/input'
+import { formatCurrency } from '@/lib/format'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemMedia,
+  ItemTitle,
+} from '@/components/ui/item'
 
 export const Route = createFileRoute('/a/kitchens')({
   component: KitchensPage,
@@ -107,11 +121,15 @@ function KitchensPage() {
       <div className="p-8">
         {/* Header */}
         <div className="mb-6">
-          <p className="text-sm text-gray-600 mb-1">Mall Administration</p>
+          <p className="text-sm text-muted-foreground mb-1">
+            Mall Administration
+          </p>
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-3xl font-bold">Kitchen Management</h2>
-              <p className="text-gray-600 mt-1">
+              <h2 className="text-3xl font-bold text-foreground">
+                Kitchen Management
+              </h2>
+              <p className="text-muted-foreground mt-1">
                 Manage all kitchens across your food courts
               </p>
             </div>
@@ -171,7 +189,7 @@ function KitchensPage() {
                 <TrendingUp className="h-5 w-5 text-blue-500" />
               </div>
               <p className="text-4xl font-bold">
-                ₹{stats.avgRevenue.toLocaleString()}
+                {formatCurrency(stats.avgRevenue)}
               </p>
               <p className="text-xs text-gray-500 mt-2">Per active kitchen</p>
             </CardContent>
@@ -191,62 +209,42 @@ function KitchensPage() {
 
         {/* Kitchens List */}
         <Card className="border-border">
-          <CardContent className="p-6">
-            <div className="mb-4">
-              <h3 className="text-lg font-bold">All Kitchens</h3>
-              <p className="text-sm text-gray-600">
-                View and manage all registered kitchens
-              </p>
-            </div>
-
+          <CardHeader>
+            <CardTitle>All Kitchens</CardTitle>
+            <CardDescription>
+              View and manage all registered kitchens
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
             <div className="space-y-4">
               {kitchens.map((kitchen) => (
-                <div
-                  key={kitchen.id}
-                  className="flex items-center justify-between p-4 rounded-lg border bg-gray-50"
-                >
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-                      <UtensilsCrossed className="h-6 w-6 text-blue-600" />
+                <Item key={kitchen.id} variant="muted">
+                  <ItemMedia className="size-16 rounded-lg bg-blue-100 text-blue-600">
+                    <UtensilsCrossed className="size-10" />
+                  </ItemMedia>
+                  <ItemContent>
+                    <ItemTitle>
+                      {kitchen.name}
+                      <Badge className="bg-green-600">Active</Badge>
+                    </ItemTitle>
+                    <ItemDescription>
+                      {kitchen.foodCourt} • Manager: {kitchen.manager}
+                    </ItemDescription>
+                    <div className="flex items-center gap-4 text-sm">
+                      <span className="flex items-center gap-2">
+                        <ShoppingBag className="size-4" />
+                        {kitchen.orders} orders
+                      </span>
+                      <span className="flex items-center gap-2">
+                        <WalletIcon className="size-4" />
+                        {formatCurrency(kitchen.revenue)}
+                      </span>
                     </div>
-                    <div>
-                      <div className="flex items-center gap-2 mb-1">
-                        <h4 className="font-bold">{kitchen.name}</h4>
-                        <Badge className="bg-green-600">Active</Badge>
-                      </div>
-                      <p className="text-sm text-gray-600">
-                        {kitchen.foodCourt} • Manager: {kitchen.manager}
-                      </p>
-                      <div className="flex items-center gap-4 mt-1 text-sm">
-                        <span className="flex items-center gap-1">
-                          <ShoppingBag className="h-3 w-3" />
-                          {kitchen.orders} orders
-                        </span>
-                        <span className="flex items-center gap-1">
-                          <DollarSign className="h-3 w-3" />₹
-                          {kitchen.revenue.toLocaleString()}
-                        </span>
-                        <span className="flex items-center gap-1 text-yellow-600">
-                          <Star className="h-3 w-3 fill-current" />
-                          {kitchen.rating}
-                        </span>
-                        <span
-                          className={cn(
-                            'flex items-center gap-1',
-                            kitchen.growth >= 0
-                              ? 'text-green-600'
-                              : 'text-red-600',
-                          )}
-                        >
-                          <TrendingUp className="h-3 w-3" />
-                          {kitchen.growth >= 0 ? '+' : ''}
-                          {kitchen.growth}%
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                  <KitchenActionsMenu kitchen={kitchen} />
-                </div>
+                  </ItemContent>
+                  <ItemActions>
+                    <KitchenActionsMenu kitchen={kitchen} />
+                  </ItemActions>
+                </Item>
               ))}
             </div>
           </CardContent>
