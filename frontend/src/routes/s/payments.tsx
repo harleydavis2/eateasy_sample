@@ -1,29 +1,30 @@
 import { createFileRoute } from '@tanstack/react-router'
 import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from '../../components/ui/card'
+  AlertCircle,
+  Building,
+  Building2,
+  Calendar,
+  CheckCircle2,
+  Clock,
+  DollarSign,
+  Download,
+  FileText,
+  Filter,
+  LayoutDashboard,
+  LogOut,
+  Search,
+  TrendingUp,
+} from 'lucide-react'
+import { cn } from '@/lib/utils'
 import { Badge } from '../../components/ui/badge'
 import { Button } from '../../components/ui/button'
 import {
-  Building2,
-  LayoutDashboard,
-  DollarSign,
-  FileText,
-  LogOut,
-  Search,
-  Filter,
-  Download,
-  AlertCircle,
-  CheckCircle2,
-  Clock,
-  TrendingUp,
-  Calendar,
-  Building,
-} from 'lucide-react'
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '../../components/ui/card'
 
 export const Route = createFileRoute('/s/payments')({
   component: PaymentsPage,
@@ -203,16 +204,16 @@ function PaymentsPage() {
         </nav>
 
         <div className="p-6 border-t border-slate-100/80">
-          <button className="group flex items-center justify-center lg:justify-start gap-4 px-5 py-4 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-[1.25rem] w-full font-black uppercase tracking-widest text-[10px]">
-            <LogOut className="h-5 w-5" />
+          <Button variant="destructive">
+            <LogOut className="size-4" />
             <span className="hidden lg:block">Logout</span>
-          </button>
+          </Button>
         </div>
       </aside>
 
       {/* Main Content Area */}
-      <main className="flex-1 min-w-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:32px_32px]">
-        <div className="p-4 md:p-8 lg:p-12 max-w-[1600px] mx-auto">
+      <main className="flex-1 min-w-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] bg-size-[32px_32px]">
+        <div className="p-4 md:p-8 lg:p-12 max-w-400 mx-auto">
           {/* Header with Title & Action */}
           <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-8 mb-12">
             <div>
@@ -315,7 +316,7 @@ function PaymentsPage() {
                       className="flex flex-col lg:flex-row lg:items-center justify-between p-10 hover:bg-slate-50/50 gap-8"
                     >
                       <div className="flex items-start gap-8 flex-1">
-                        <div className="flex items-center justify-center w-16 h-16 rounded-3xl bg-slate-900 text-white shadow-xl shadow-slate-900/20 flex-shrink-0">
+                        <div className="flex items-center justify-center w-16 h-16 rounded-3xl bg-slate-900 text-white shadow-xl shadow-slate-900/20 shrink-0">
                           <DollarSign className="h-8 w-8" />
                         </div>
                         <div className="flex-1 min-w-0">
@@ -441,15 +442,14 @@ function NavItem({
   return (
     <a
       href={href}
-      className={`flex items-center gap-4 px-5 py-4 rounded-[1.25rem] group ${
+      className={cn(
+        'flex items-center gap-4 px-5 py-4 rounded-[1.25rem] group',
         active
           ? 'bg-slate-950 text-white shadow-xl shadow-slate-200'
-          : 'text-slate-400 hover:bg-slate-50 hover:text-slate-950 border border-transparent hover:border-slate-100'
-      }`}
+          : 'text-slate-400 hover:bg-slate-50 hover:text-slate-950 border border-transparent hover:border-slate-100',
+      )}
     >
-      <div
-        className={`${active ? 'text-white' : 'group-hover:text-slate-950'}`}
-      >
+      <div className={active ? 'text-white' : 'group-hover:text-slate-950'}>
         {icon}
       </div>
       <span className="hidden lg:block text-[11px] font-black uppercase tracking-[0.1em]">
@@ -480,7 +480,7 @@ function PrimaryStatCard({
     <Card className="border-slate-200/60 shadow-xl shadow-slate-200/40 rounded-[2.5rem] overflow-hidden bg-white whitespace-nowrap min-w-0">
       <CardContent className="p-6 md:p-8">
         <div className="flex items-center justify-between mb-6">
-          <div className={`p-4 ${bgColor} rounded-2xl shadow-inner shrink-0`}>
+          <div className={cn('p-4 rounded-2xl shadow-inner shrink-0', bgColor)}>
             {icon}
           </div>
           <Badge
@@ -494,7 +494,7 @@ function PrimaryStatCard({
           <p className="text-2xl md:text-3xl font-black text-slate-950 tracking-tighter truncate">
             {value}
           </p>
-          <div className={`flex items-center gap-1.5 ${subColor}`}>
+          <div className={cn('flex items-center gap-1.5', subColor)}>
             {subIcon}
             <p className="text-[10px] font-black uppercase tracking-widest truncate">
               {subValue}

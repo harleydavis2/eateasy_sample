@@ -1,27 +1,29 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { Card, CardContent } from '../../components/ui/card'
-import { Button } from '../../components/ui/button'
+import {
+  Bell,
+  Check,
+  ChefHat,
+  Clock,
+  Flame,
+  LayoutDashboard,
+  ListOrdered,
+  LogOut,
+  type LucideIcon,
+  Menu as MenuIcon,
+  Timer,
+  Users,
+} from 'lucide-react'
+import { useState } from 'react'
+import { cn } from '@/lib/utils'
 import { Badge } from '../../components/ui/badge'
+import { Button } from '../../components/ui/button'
+import { Card, CardContent } from '../../components/ui/card'
 import {
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
 } from '../../components/ui/tabs'
-import {
-  ChefHat,
-  ListOrdered,
-  LayoutDashboard,
-  Menu as MenuIcon,
-  LogOut,
-  Bell,
-  Check,
-  Clock,
-  Timer,
-  Users,
-  Flame,
-} from 'lucide-react'
-import { useState } from 'react'
 
 export const Route = createFileRoute('/k/orders')({
   component: KitchenOrdersPage,
@@ -101,16 +103,16 @@ function KitchenOrdersPage() {
         </nav>
 
         <div className="p-6 border-t border-slate-100/80">
-          <button className="group flex items-center justify-center lg:justify-start gap-4 px-5 py-4 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-[1.25rem] w-full font-black uppercase tracking-widest text-[10px]">
-            <LogOut className="h-5 w-5" />
+          <Button variant="destructive">
+            <LogOut className="size-5" />
             <span className="hidden lg:block">Sign Out</span>
-          </button>
+          </Button>
         </div>
       </aside>
 
       {/* Main Content Area */}
-      <main className="flex-1 min-w-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:32px_32px]">
-        <div className="p-4 md:p-8 lg:p-12 max-w-[1800px] mx-auto">
+      <main className="flex-1 min-w-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] bg-size-[32px_32px]">
+        <div className="p-4 md:p-8 lg:p-12 max-w-450 mx-auto">
           {/* Top Stats Bar - Premium HUD feel */}
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-6 mb-8 md:mb-12">
             <div className="sm:col-span-2 xl:col-span-1 flex flex-col justify-center mb-2 xl:mb-0">
@@ -126,17 +128,20 @@ function KitchenOrdersPage() {
             </div>
 
             <StatCard
-              icon={<Timer className="h-5 w-5 text-blue-500" />}
+              icon={Timer}
+              iconColor="text-blue-500"
               label="Avg. Prep"
               value="14m"
             />
             <StatCard
-              icon={<Flame className="h-5 w-5 text-orange-500" />}
+              icon={Flame}
+              iconColor="text-orange-500"
               label="Active"
               value={preparingOrders.length.toString()}
             />
             <StatCard
-              icon={<Users className="h-5 w-5 text-slate-500" />}
+              icon={Users}
+              iconColor="text-slate-500"
               label="Capacity"
               value="82%"
             />
@@ -149,24 +154,14 @@ function KitchenOrdersPage() {
             className="w-full"
           >
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 mt-4 md:mt-0">
-              <TabsList className="bg-white/80 backdrop-blur-md p-1 rounded-[1.25rem] md:rounded-[1.5rem] border border-slate-200/60 shadow-sm h-auto inline-flex self-start overflow-x-auto scrollbar-hide">
-                <TabsTrigger
-                  value="active"
-                  className="px-5 md:px-8 py-2 md:py-3 rounded-xl font-black uppercase tracking-widest text-[9px] md:text-[10px] data-[state=active]:bg-slate-950 data-[state=active]:text-white"
-                >
-                  Active Pipeline
-                </TabsTrigger>
-                <TabsTrigger
-                  value="history"
-                  className="px-5 md:px-8 py-2 md:py-3 rounded-xl font-black uppercase tracking-widest text-[9px] md:text-[10px] data-[state=active]:bg-slate-950 data-[state=active]:text-white"
-                >
-                  Order History
-                </TabsTrigger>
+              <TabsList>
+                <TabsTrigger value="active">Active Pipeline</TabsTrigger>
+                <TabsTrigger value="history">Order History</TabsTrigger>
               </TabsList>
 
               <div className="flex items-center gap-2 md:gap-3">
-                <div className="px-3 md:px-4 py-2 bg-white border border-slate-200/60 rounded-[0.75rem] md:rounded-[1rem] shadow-sm flex items-center gap-2 md:gap-3">
-                  <div className="w-1.5 h-1.5 md:w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.4)]" />
+                <div className="px-3 md:px-4 py-2 bg-white border border-slate-200/60 shadow-sm flex items-center gap-2 md:gap-3">
+                  <div className="size-1.5 md:size-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.4)]" />
                   <span className="text-[9px] md:text-[10px] font-black text-slate-600 uppercase tracking-widest leading-none">
                     Live Connection
                   </span>
@@ -174,9 +169,9 @@ function KitchenOrdersPage() {
                 <Button
                   variant="outline"
                   size="icon"
-                  className="h-10 w-10 md:h-12 md:w-12 rounded-[0.75rem] md:rounded-[1rem] border-slate-200 shadow-sm bg-white hover:bg-slate-50 relative group"
+                  className="size-10 md:size-12 relative"
                 >
-                  <Bell className="h-4 w-4 md:h-5 md:w-5 text-slate-600" />
+                  <Bell className="size-4 md:size-5 text-slate-600" />
                   <div className="absolute top-2.5 right-2.5 md:top-3 md:right-3 w-2 md:w-2.5 h-2 md:h-2.5 bg-red-500 rounded-full border-2 border-white ring-2 ring-red-100" />
                 </Button>
               </div>
@@ -276,18 +271,17 @@ function NavItem({
   return (
     <a
       href={href}
-      className={`flex items-center gap-4 px-5 py-4 rounded-[1.25rem] group ${
+      className={cn(
+        'flex items-center gap-4 px-5 py-4 rounded-[1.25rem] group',
         active
           ? 'bg-slate-950 text-white shadow-xl shadow-slate-200'
-          : 'text-slate-400 hover:bg-slate-50 hover:text-slate-950 border border-transparent hover:border-slate-100'
-      }`}
+          : 'text-slate-400 hover:bg-slate-50 hover:text-slate-950 border border-transparent hover:border-slate-100',
+      )}
     >
-      <div
-        className={`${active ? 'text-white' : 'group-hover:text-slate-950'}`}
-      >
+      <div className={active ? 'text-white' : 'group-hover:text-slate-950'}>
         {icon}
       </div>
-      <span className="hidden lg:block text-[11px] font-black uppercase tracking-[0.1em]">
+      <span className="hidden lg:block text-[11px] font-black uppercase">
         {label}
       </span>
     </a>
@@ -295,19 +289,21 @@ function NavItem({
 }
 
 function StatCard({
-  icon,
+  icon: Icon,
+  iconColor,
   label,
   value,
 }: {
-  icon: React.ReactNode
+  icon: LucideIcon
+  iconColor: string
   label: string
   value: string
 }) {
   return (
-    <div className="bg-white p-4 lg:p-5 rounded-[1.5rem] md:rounded-[2rem] border border-slate-200/60 shadow-sm flex items-center group">
+    <div className="bg-card p-4 lg:p-5 border border-border shadow-sm flex items-center group">
       <div className="flex items-center gap-3 lg:gap-4 w-full min-w-0">
         <div className="p-3 lg:p-4 bg-slate-50 rounded-xl lg:rounded-2xl shrink-0">
-          {icon}
+          <Icon className={cn('size-4', iconColor)} />
         </div>
         <div className="min-w-0 flex-1 overflow-visible">
           <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest block mb-0.5 truncate">
@@ -344,7 +340,7 @@ function Column({
   }
 
   return (
-    <div className="flex flex-col bg-white/80 backdrop-blur-md rounded-[2.5rem] p-5 border border-slate-200/60 min-h-[700px] shadow-sm ring-4 ring-slate-50/50">
+    <div className="flex flex-col bg-white/80 backdrop-blur-md rounded-[2.5rem] p-5 border border-slate-200/60 min-h-175 shadow-sm ring-4 ring-slate-50/50">
       <div className="flex items-center justify-between mb-8 px-2">
         <div>
           <h3 className="text-[11px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1">
@@ -352,7 +348,14 @@ function Column({
           </h3>
           <div className="flex items-center gap-2">
             <div
-              className={`h-2 w-2 rounded-full ${color === 'blue' ? 'bg-blue-500' : color === 'orange' ? 'bg-orange-500' : 'bg-emerald-500'}`}
+              className={cn(
+                'size-2 rounded-full',
+                color === 'blue'
+                  ? 'bg-blue-500'
+                  : color === 'orange'
+                    ? 'bg-orange-500'
+                    : 'bg-emerald-500',
+              )}
             />
             <span className="text-lg font-black text-slate-950">
               {count} Active
@@ -360,7 +363,10 @@ function Column({
           </div>
         </div>
         <Badge
-          className={`h-8 px-4 font-black text-[10px] tracking-widest rounded-xl border-2 ${colorMap[color]}`}
+          className={cn(
+            'h-8 px-4 font-black text-[10px] tracking-widest rounded-xl border-2',
+            colorMap[color],
+          )}
         >
           {label}
         </Badge>
@@ -386,7 +392,10 @@ function OrderCard({
 
   return (
     <Card
-      className={`group border-slate-200/60 shadow-lg rounded-[2rem] overflow-hidden bg-white relative h-[420px] flex flex-col ${isReady ? 'opacity-80 grayscale-[0.2]' : ''}`}
+      className={cn(
+        'group relative h-105',
+        isReady && 'opacity-80 grayscale-[0.2]',
+      )}
     >
       {/* Top Priority Bar */}
       {order.priority === 'high' && (
@@ -401,7 +410,14 @@ function OrderCard({
                 {order.id}
               </span>
               <div
-                className={`h-2 w-2 rounded-full ${color === 'blue' ? 'bg-blue-500 ring-4 ring-blue-50' : color === 'orange' ? 'bg-orange-500 ring-4 ring-orange-50' : 'bg-emerald-500'}`}
+                className={cn(
+                  'h-2 w-2 rounded-full ring-4',
+                  color === 'blue'
+                    ? 'bg-blue-500 ring-blue-50'
+                    : color === 'orange'
+                      ? 'bg-orange-500 ring-orange-50'
+                      : 'bg-emerald-500 ring-emerald-50',
+                )}
               />
             </div>
             <div className="flex items-center gap-2">
@@ -420,22 +436,27 @@ function OrderCard({
           </div>
           {isReady ? (
             <div className="h-10 w-10 bg-emerald-50 rounded-full flex items-center justify-center border border-emerald-100 shrink-0">
-              <Check className="h-5 w-5 text-emerald-600 stroke-[3]" />
+              <Check className="size-4 text-emerald-600 stroke-3" />
             </div>
           ) : (
             <div className="bg-slate-50 p-2 rounded-xl shrink-0">
-              <Clock className="h-4 w-4 text-slate-300" />
+              <Clock className="size-4 text-slate-300" />
             </div>
           )}
         </div>
 
         <div className="space-y-3 mb-6 flex-1 overflow-y-auto scrollbar-hide pr-1">
-          {order.items.map((item: string, idx: number) => (
-            <div key={idx} className="flex items-center gap-3 group/item">
+          {order.items.map((item: string) => (
+            <div key={item} className="flex items-center gap-3 group/item">
               <div
-                className={`h-1.5 w-1.5 rounded-full bg-slate-100 shrink-0 ${color === 'blue' ? 'group-hover/item:bg-blue-400' : 'group-hover/item:bg-orange-400'}`}
+                className={cn(
+                  'size-1.5 rounded-full bg-slate-100 shrink-0',
+                  color === 'blue'
+                    ? 'group-hover/item:bg-blue-400'
+                    : 'group-hover/item:bg-orange-400',
+                )}
               />
-              <span className="text-xs md:text-sm font-bold text-slate-700 leading-tight break-words line-clamp-2">
+              <span className="text-xs md:text-sm font-bold text-slate-700 leading-tight wrap-break-word line-clamp-2">
                 {item}
               </span>
             </div>
@@ -445,17 +466,18 @@ function OrderCard({
         <div className="mt-auto pt-4">
           {buttonLabel ? (
             <Button
-              className={`w-full h-12 md:h-14 rounded-[1.25rem] text-white font-black uppercase tracking-widest text-[9px] md:text-[10px] shadow-2xl ${
+              className={cn(
+                'w-full h-12 md:h-14 rounded-[1.25rem] text-white font-black uppercase tracking-widest text-[9px] md:text-[10px] shadow-2xl',
                 color === 'blue'
                   ? 'bg-blue-600 hover:bg-blue-700 shadow-blue-200'
-                  : 'bg-orange-600 hover:bg-orange-700 shadow-orange-200'
-              }`}
+                  : 'bg-orange-600 hover:bg-orange-700 shadow-orange-200',
+              )}
             >
               {buttonLabel}
             </Button>
           ) : (
             <div className="bg-emerald-50/80 backdrop-blur-sm h-12 md:h-14 px-4 rounded-[1.25rem] flex items-center justify-center gap-2 border border-emerald-100/50">
-              <Check className="h-4 w-4 text-emerald-600 stroke-[3] shrink-0" />
+              <Check className="h-4 w-4 text-emerald-600 stroke-3 shrink-0" />
               <span className="text-[9px] md:text-[10px] font-black text-emerald-700 uppercase tracking-widest truncate">
                 Handed Over
               </span>

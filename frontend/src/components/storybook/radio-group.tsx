@@ -1,4 +1,6 @@
 import type React from 'react'
+import { Label } from '../ui/label'
+import { cn } from '@/lib/utils'
 
 export interface RadioOption {
   value: string
@@ -23,10 +25,8 @@ export const RadioGroup: React.FC<RadioGroupProps> = ({
   className = '',
 }) => {
   return (
-    <div className={`flex flex-col gap-3 ${className}`}>
-      <label className="text-sm font-medium text-gray-700 dark:text-gray-200">
-        {label}
-      </label>
+    <div className={cn('flex flex-col gap-3', className)}>
+      <Label>{label}</Label>
       <div className="flex gap-4">
         {options.map((option) => (
           <label

@@ -1,4 +1,5 @@
 import type React from 'react'
+import { cn } from '@/lib/utils'
 
 export interface InputProps {
   label: string
@@ -20,7 +21,7 @@ export const Input: React.FC<InputProps> = ({
   className = '',
 }) => {
   return (
-    <div className={`flex flex-col gap-2 ${className}`}>
+    <div className={cn('flex flex-col gap-2', className)}>
       <label
         htmlFor={id}
         className="text-sm font-medium text-gray-700 dark:text-gray-200"

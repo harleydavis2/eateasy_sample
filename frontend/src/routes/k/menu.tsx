@@ -1,21 +1,22 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { Card, CardContent } from '../../components/ui/card'
-import { Button } from '../../components/ui/button'
-import { Badge } from '../../components/ui/badge'
-import { Input } from '../../components/ui/input'
 import {
   ChefHat,
-  LayoutDashboard,
-  ListOrdered,
-  Menu as MenuIcon,
-  LogOut,
-  Search,
-  Filter,
   Edit,
   EyeOff,
+  Filter,
+  LayoutDashboard,
+  ListOrdered,
+  LogOut,
+  Menu as MenuIcon,
+  Search,
   Trash2,
 } from 'lucide-react'
 import { useState } from 'react'
+import { cn } from '@/lib/utils'
+import { Badge } from '../../components/ui/badge'
+import { Button } from '../../components/ui/button'
+import { Card, CardContent } from '../../components/ui/card'
+import { Input } from '../../components/ui/input'
 
 export const Route = createFileRoute('/k/menu')({
   component: KitchenMenuPage,
@@ -137,16 +138,16 @@ function KitchenMenuPage() {
         </nav>
 
         <div className="p-6 border-t border-slate-100">
-          <button className="flex items-center gap-3 px-5 py-4 text-red-600 bg-red-50 rounded-2xl w-full font-black uppercase tracking-widest text-xs">
-            <LogOut className="h-5 w-5" />
+          <Button variant="destructive">
+            <LogOut className="size-4" />
             <span>Logout</span>
-          </button>
+          </Button>
         </div>
       </aside>
 
       {/* Main Content */}
       <main className="flex-1 min-w-0">
-        <div className="p-12 max-w-[1600px] mx-auto">
+        <div className="p-12 max-w-400 mx-auto">
           {/* Header */}
           <div className="flex justify-between items-center mb-12">
             <div>
@@ -183,17 +184,19 @@ function KitchenMenuPage() {
           {/* Category Tabs */}
           <div className="flex gap-3 mb-12 overflow-x-auto pb-4 scrollbar-none">
             {categories.map((category) => (
-              <button
+              <Button
                 key={category}
+                size="sm"
                 onClick={() => setActiveCategory(category.toLowerCase())}
-                className={`px-8 py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest whitespace-nowrap border-2 ${
+                className={cn(
+                  'rounded-2xl uppercase',
                   activeCategory === category.toLowerCase()
                     ? 'bg-slate-900 text-white border-slate-900 shadow-xl shadow-slate-900/10'
-                    : 'bg-white text-slate-400 border-slate-100 shadow-sm'
-                }`}
+                    : 'bg-white text-slate-400 border-slate-100 shadow-sm',
+                )}
               >
                 {category}
-              </button>
+              </Button>
             ))}
           </div>
 
@@ -215,7 +218,12 @@ function KitchenMenuPage() {
 
                   <div className="absolute top-6 right-6">
                     <Badge
-                      className={`${item.available ? 'bg-green-500 text-white' : 'bg-slate-200 text-slate-500'} font-black text-[8px] uppercase tracking-widest px-3 py-1 rounded-full border-none`}
+                      className={cn(
+                        item.available
+                          ? 'bg-green-500 text-white'
+                          : 'bg-slate-200 text-slate-500',
+                        'font-black text-[8px] uppercase tracking-widest px-3 py-1 rounded-full border-none',
+                      )}
                     >
                       {item.available ? 'In Stock' : 'Unavailable'}
                     </Badge>
@@ -263,24 +271,17 @@ function KitchenMenuPage() {
 
                   {/* Action Buttons */}
                   <div className="grid grid-cols-4 gap-3">
-                    <Button
-                      variant="outline"
-                      className="col-span-2 h-12 rounded-2xl border-slate-200 hover:bg-slate-50 gap-3 font-black text-[10px] uppercase tracking-widest"
-                    >
-                      <Edit className="h-4 w-4" />
-                      Configure
+                    <Button variant="default" size="icon">
+                      <Edit className="size-4" />
+                      <p className="sr-only">Configure</p>
                     </Button>
-                    <Button
-                      variant="outline"
-                      className="col-span-1 h-12 rounded-2xl border-slate-200 hover:bg-slate-50"
-                    >
-                      <EyeOff className="h-4 w-4 text-slate-400" />
+                    <Button variant="destructive" size="icon">
+                      <EyeOff className="size-4" />
+                      <p className="sr-only">Hide</p>
                     </Button>
-                    <Button
-                      variant="outline"
-                      className="col-span-1 h-12 rounded-2xl border-slate-200 hover:bg-red-50 hover:border-red-100 group"
-                    >
-                      <Trash2 className="h-4 w-4 text-slate-400 text-red-500" />
+                    <Button variant="destructive" size="icon">
+                      <Trash2 className="size-4" />
+                      <p className="sr-only">Delete</p>
                     </Button>
                   </div>
                 </CardContent>

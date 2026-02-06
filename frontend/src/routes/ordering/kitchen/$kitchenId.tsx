@@ -1,16 +1,17 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { useState } from 'react'
-import { Button } from '../../../components/ui/button'
 import {
-  Star,
-  Clock,
-  Info,
   ArrowLeft,
-  ShoppingBag,
-  Search,
-  Utensils,
+  Clock,
   Flame, // Generic food icon
+  Info,
+  Search,
+  ShoppingBag,
+  Star,
+  Utensils,
 } from 'lucide-react'
+import { useState } from 'react'
+import { cn } from '@/lib/utils'
+import { Button } from '../../../components/ui/button'
 import { Input } from '../../../components/ui/input'
 
 export const Route = createFileRoute('/ordering/kitchen/$kitchenId')({
@@ -127,7 +128,7 @@ function KitchenMenuPage() {
             </Button>
           </Link>
           <div className="flex-1 flex justify-center">
-            <span className="font-bold text-slate-900 text-sm truncate max-w-[200px]">
+            <span className="font-bold text-slate-900 text-sm truncate max-w-50">
               {kitchen.name}
             </span>
           </div>
@@ -189,13 +190,18 @@ function KitchenMenuPage() {
         <div className="sticky top-14 z-10 bg-white border-b border-slate-200 mb-4">
           <div className="overflow-x-auto flex gap-8 px-4 scrollbar-hide py-4">
             {sections.map((section) => (
-              <button
+              <Button
                 key={section.id}
                 onClick={() => setActiveCategory(section.id)}
-                className={`text-sm font-black whitespace-nowrap uppercase tracking-widest relative pb-1 ${activeCategory === section.id ? 'text-slate-900 border-b-2 border-slate-900' : 'text-slate-400'}`}
+                className={cn(
+                  'text-sm font-black whitespace-nowrap uppercase tracking-widest relative pb-1',
+                  activeCategory === section.id
+                    ? 'text-slate-900 border-b-2 border-slate-900'
+                    : 'text-slate-400',
+                )}
               >
                 {section.title}
-              </button>
+              </Button>
             ))}
           </div>
         </div>
@@ -221,10 +227,16 @@ function KitchenMenuPage() {
                       <div className="flex items-center gap-2 mb-2">
                         {/* Veg/Non-Veg Symbol */}
                         <div
-                          className={`w-3.5 h-3.5 border ${item.isVeg ? 'border-green-600' : 'border-red-600'} flex items-center justify-center p-0.5 rounded-sm`}
+                          className={cn(
+                            'size-3.5 border flex items-center justify-center p-0.5 rounded-sm',
+                            item.isVeg ? 'border-green-600' : 'border-red-600',
+                          )}
                         >
                           <div
-                            className={`w-full h-full rounded-full ${item.isVeg ? 'bg-green-600' : 'bg-red-600'}`}
+                            className={cn(
+                              'w-full h-full rounded-full',
+                              item.isVeg ? 'bg-green-600' : 'bg-red-600',
+                            )}
                           />
                         </div>
                         {item.rating >= 4.5 && (
@@ -245,7 +257,7 @@ function KitchenMenuPage() {
                       </p>
                     </div>
 
-                    <div className="w-28 h-28 relative flex-shrink-0">
+                    <div className="w-28 h-28 relative shrink-0">
                       <div className="w-full h-full bg-slate-50 rounded-2xl flex items-center justify-center text-slate-200">
                         {item.isVeg ? (
                           <Utensils className="h-10 w-10" />
@@ -254,12 +266,12 @@ function KitchenMenuPage() {
                         )}
                       </div>
                       <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 shadow-xl rounded-xl bg-white border border-slate-200 font-black text-green-600 text-sm overflow-hidden">
-                        <button
+                        <Button
                           onClick={handleAdd}
-                          className="px-8 py-2 bg-green-50 uppercase tracking-widest text-xs"
+                          className="px-8 py-2 bg-green-500/80 uppercase"
                         >
                           Add
-                        </button>
+                        </Button>
                       </div>
                     </div>
                   </div>
@@ -277,7 +289,7 @@ function KitchenMenuPage() {
         <div className="fixed bottom-6 left-4 right-4 max-w-3xl mx-auto z-30">
           <Link to="/ordering/cart" className="block outline-none">
             <button className="w-full h-16 rounded-2xl bg-slate-900 text-white shadow-2xl flex items-center justify-between px-8 border border-white/10">
-              <div className="flex flex-col items-start translate-y-[-1px]">
+              <div className="flex flex-col items-start -translate-y-px">
                 <span className="text-[10px] font-black opacity-60 uppercase tracking-widest leading-none mb-1">
                   {cartCount} ITEMS
                 </span>

@@ -1,18 +1,19 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { Badge } from '../../components/ui/badge'
 import {
+  Activity,
   ArrowRight,
-  TrendingUp,
-  DollarSign,
   ChefHat,
+  DollarSign,
   LayoutDashboard,
   ListOrdered,
-  Menu as MenuIcon,
   LogOut,
-  Activity,
+  Menu as MenuIcon,
   Target,
+  TrendingUp,
   Zap,
 } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import { Badge } from '../../components/ui/badge'
 
 export const Route = createFileRoute('/k/')({
   component: KitchenDashboard,
@@ -164,11 +165,13 @@ function KitchenDashboard() {
                       >
                         <div className="flex items-center gap-6">
                           <div className="relative">
-                            <div
-                              className={`w-14 h-14 rounded-2xl flex items-center justify-center bg-slate-50 border border-slate-100`}
-                            >
+                            <div className="w-14 h-14 rounded-2xl flex items-center justify-center bg-slate-50 border border-slate-100">
                               <div
-                                className={`w-3 h-3 rounded-full ${getStatusStyles(order.status).split(' ')[0]} shadow-lg ring-4 ring-white shadow-sm ring-white`}
+                                className={cn(
+                                  'size-4 rounded-full',
+                                  getStatusStyles(order.status).split(' ')[0],
+                                  'shadow-lg ring-4 ring-white',
+                                )}
                               />
                             </div>
                           </div>
@@ -194,7 +197,10 @@ function KitchenDashboard() {
                             </span>
                             <Badge
                               variant="outline"
-                              className={`mt-1 border-slate-100 font-bold text-[8px] tracking-[0.1em] px-2 rounded-md uppercase ${getStatusStyles(order.status).split(' ')[1]}`}
+                              className={cn(
+                                'mt-1 border-slate-100 font-bold text-[8px] tracking-widest px-2 rounded-md uppercase',
+                                getStatusStyles(order.status).split(' ')[1],
+                              )}
                             >
                               {order.status}
                             </Badge>
@@ -232,15 +238,14 @@ function NavItem({
   return (
     <a
       href={href}
-      className={`flex items-center gap-4 px-5 py-4 rounded-[1.25rem] group ${
+      className={cn(
+        'flex items-center gap-4 px-5 py-4 rounded-[1.25rem] group',
         active
           ? 'bg-slate-950 text-white shadow-xl shadow-slate-200'
-          : 'text-slate-400 bg-slate-50 border-slate-100'
-      }`}
+          : 'text-slate-400 bg-slate-50 border-slate-100',
+      )}
     >
-      <div className={`${active ? 'text-white' : 'text-slate-950'}`}>
-        {icon}
-      </div>
+      <div className={cn(active ? 'text-white' : 'text-slate-950')}>{icon}</div>
       <span className="hidden lg:block text-[11px] font-black uppercase tracking-[0.1em]">
         {label}
       </span>

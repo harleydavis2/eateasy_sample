@@ -1,14 +1,15 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { Card, CardContent } from '../../components/ui/card'
-import { Badge } from '../../components/ui/badge'
 import {
   Building2,
   LayoutDashboard,
+  LogOut,
+  Settings as SettingsIcon,
   Store,
   UtensilsCrossed,
-  Settings as SettingsIcon,
-  LogOut,
 } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import { Badge } from '../../components/ui/badge'
+import { Card, CardContent } from '../../components/ui/card'
 
 export const Route = createFileRoute('/a/')({
   component: AdminDashboard,
@@ -169,18 +170,17 @@ function NavItem({
   return (
     <a
       href={href}
-      className={`flex items-center gap-4 px-5 py-4 rounded-[1.25rem] group ${
+      className={cn(
+        'flex items-center gap-4 px-5 py-4 rounded-[1.25rem] group',
         active
           ? 'bg-slate-950 text-white shadow-xl shadow-slate-200'
-          : 'text-slate-400 hover:bg-slate-50 hover:text-slate-950 border border-transparent hover:border-slate-100'
-      }`}
+          : 'text-slate-400 hover:bg-slate-50 hover:text-slate-950 border border-transparent hover:border-slate-100',
+      )}
     >
-      <div
-        className={`${active ? 'text-white' : 'group-hover:text-slate-950'}`}
-      >
+      <div className={cn(active ? 'text-white' : 'group-hover:text-slate-950')}>
         {icon}
       </div>
-      <span className="hidden lg:block text-[11px] font-black uppercase tracking-[0.1em]">
+      <span className="hidden lg:block text-[11px] font-black uppercase">
         {label}
       </span>
     </a>

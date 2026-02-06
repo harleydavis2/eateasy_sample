@@ -1,4 +1,5 @@
 import type React from 'react'
+import { cn } from '@/lib/utils'
 
 export interface DialogProps {
   title: string
@@ -15,7 +16,10 @@ export const Dialog: React.FC<DialogProps> = ({
 }) => {
   return (
     <div
-      className={`bg-white dark:bg-gray-800 rounded-xl shadow-2xl border border-gray-200 dark:border-gray-700 overflow-hidden ${className}`}
+      className={cn(
+        'bg-white dark:bg-gray-800 rounded-xl shadow-2xl border border-gray-200 dark:border-gray-700 overflow-hidden',
+        className,
+      )}
     >
       <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
         <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100">

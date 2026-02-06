@@ -1,27 +1,28 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { Card, CardContent } from '../../components/ui/card'
-import { Button } from '../../components/ui/button'
-import { Badge } from '../../components/ui/badge'
-import { Input } from '../../components/ui/input'
-import { useState } from 'react'
 import {
   Building2,
-  LayoutDashboard,
-  Store,
-  UtensilsCrossed,
-  Users as UsersIcon,
-  Settings as SettingsIcon,
-  LogOut,
-  Search,
-  Edit,
-  Power,
-  TrendingUp,
-  ShoppingBag,
   DollarSign,
-  Star,
-  Plus,
+  Edit,
+  LayoutDashboard,
+  LogOut,
   MoreVertical,
+  Plus,
+  Power,
+  Search,
+  Settings as SettingsIcon,
+  ShoppingBag,
+  Star,
+  Store,
+  TrendingUp,
+  Users as UsersIcon,
+  UtensilsCrossed,
 } from 'lucide-react'
+import { useState } from 'react'
+import { cn } from '@/lib/utils'
+import { Badge } from '../../components/ui/badge'
+import { Button } from '../../components/ui/button'
+import { Card, CardContent } from '../../components/ui/card'
+import { Input } from '../../components/ui/input'
 
 export const Route = createFileRoute('/a/kitchens')({
   component: KitchensPage,
@@ -271,11 +272,12 @@ function KitchensPage() {
                             {kitchen.rating}
                           </span>
                           <span
-                            className={`flex items-center gap-1 ${
+                            className={cn(
+                              'flex items-center gap-1',
                               kitchen.growth >= 0
                                 ? 'text-green-600'
-                                : 'text-red-600'
-                            }`}
+                                : 'text-red-600',
+                            )}
                           >
                             <TrendingUp className="h-3 w-3" />
                             {kitchen.growth >= 0 ? '+' : ''}

@@ -1,26 +1,27 @@
 import { createFileRoute } from '@tanstack/react-router'
 import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from '../../components/ui/card'
-import { Button } from '../../components/ui/button'
-import { Badge } from '../../components/ui/badge'
-import {
+  AlertCircle,
+  ArrowRight,
   Building2,
-  LayoutDashboard,
   DollarSign,
   FileText,
+  LayoutDashboard,
   LogOut,
-  AlertCircle,
-  Store,
-  UtensilsCrossed,
-  Users,
   ShoppingBag,
-  ArrowRight,
+  Store,
+  Users,
+  UtensilsCrossed,
 } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import { Badge } from '../../components/ui/badge'
+import { Button } from '../../components/ui/button'
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '../../components/ui/card'
 
 export const Route = createFileRoute('/s/')({
   component: SuperAdminDashboard,
@@ -190,10 +191,10 @@ function SuperAdminDashboard() {
         </nav>
 
         <div className="p-6 border-t border-slate-100/80">
-          <button className="group flex items-center justify-center lg:justify-start gap-4 px-5 py-4 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-[1.25rem] w-full font-black uppercase tracking-widest text-[10px]">
-            <LogOut className="h-5 w-5" />
+          <Button variant="destructive">
+            <LogOut className="size-4" />
             <span className="hidden lg:block">Logout</span>
-          </button>
+          </Button>
         </div>
       </aside>
 
@@ -272,10 +273,10 @@ function SuperAdminDashboard() {
                   value: stats.totalUsers.toLocaleString(),
                   icon: Users,
                 },
-              ].map((stat, i) => (
+              ].map((stat) => (
                 <div
-                  key={i}
-                  className="bg-white border border-slate-200/60 p-6 md:p-8 rounded-[2.5rem] shadow-sm flex flex-col justify-between min-h-[180px]"
+                  key={stat.title}
+                  className="bg-white border border-slate-200/60 p-6 md:p-8 rounded-[2.5rem] shadow-sm flex flex-col justify-between min-h-45"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="p-3 bg-slate-50 rounded-2xl shadow-inner shrink-0">
@@ -338,7 +339,12 @@ function SuperAdminDashboard() {
                             {mall.orders} ORD
                           </span>
                           <span
-                            className={`font-black flex items-center gap-1 ${mall.growth >= 0 ? 'text-green-600' : 'text-red-600'}`}
+                            className={cn(
+                              'font-black flex items-center gap-1',
+                              mall.growth >= 0
+                                ? 'text-green-600'
+                                : 'text-red-600',
+                            )}
                           >
                             {mall.growth >= 0 ? '+' : ''}
                             {mall.growth}%
@@ -426,20 +432,17 @@ function NavItem({
   return (
     <a
       href={href}
-      className={`flex items-center gap-4 px-5 py-4 rounded-[1.25rem] group ${
+      className={cn(
+        'flex items-center gap-4 px-5 py-4 rounded-[1.25rem] group',
         active
           ? 'bg-slate-950 text-white shadow-xl shadow-slate-200'
-          : 'text-slate-400 hover:bg-slate-50 hover:text-slate-950 border border-transparent hover:border-slate-100'
-      }`}
+          : 'text-slate-400 hover:bg-slate-50 hover:text-slate-950 border border-transparent hover:border-slate-100',
+      )}
     >
-      <div
-        className={`${active ? 'text-white' : 'group-hover:text-slate-950'}`}
-      >
+      <div className={active ? 'text-white' : 'group-hover:text-slate-950'}>
         {icon}
       </div>
-      <span className="hidden lg:block text-[11px] font-black uppercase tracking-[0.1em]">
-        {label}
-      </span>
+      <span className="hidden lg:block uppercase">{label}</span>
     </a>
   )
 }
@@ -465,7 +468,7 @@ function PrimaryStatCard({
     <Card className="border-slate-200/60 shadow-xl shadow-slate-200/40 rounded-[2.5rem] overflow-hidden bg-white min-w-0">
       <CardContent className="p-6 md:p-8">
         <div className="flex items-center justify-between mb-6">
-          <div className={`p-4 ${bgColor} rounded-2xl shadow-inner shrink-0`}>
+          <div className={cn('p-4 rounded-2xl shadow-inner shrink-0', bgColor)}>
             {icon}
           </div>
           <Badge
@@ -479,7 +482,7 @@ function PrimaryStatCard({
           <p className="text-2xl md:text-3xl font-black text-slate-950 tracking-tighter">
             {value}
           </p>
-          <div className={`flex items-center gap-1.5 ${subColor}`}>
+          <div className={cn('flex items-center gap-1.5', subColor)}>
             {subIcon}
             <p className="text-[10px] font-black uppercase tracking-widest">
               {subValue}
