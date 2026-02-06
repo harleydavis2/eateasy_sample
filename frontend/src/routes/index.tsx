@@ -67,9 +67,7 @@ function ActionCard({
       to={href}
       className={`group block h-full p-8 rounded-3xl border border-slate-200 bg-white shadow-sm ${hoverBg} flex flex-col items-center text-center`}
     >
-      <div className={`p-4 rounded-2xl bg-slate-50 mb-6 ${color}`}>
-        {icon}
-      </div>
+      <div className={`p-4 rounded-2xl bg-slate-50 mb-6 ${color}`}>{icon}</div>
 
       <h3 className="text-2xl font-bold tracking-tight mb-3 text-slate-900">
         {title}
@@ -85,4 +83,3 @@ function ActionCard({
     </Link>
   )
 }
-

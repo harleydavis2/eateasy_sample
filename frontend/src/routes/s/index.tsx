@@ -1,5 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../../components/ui/card'
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from '../../components/ui/card'
 import { Button } from '../../components/ui/button'
 import { Badge } from '../../components/ui/badge'
 import {
@@ -130,11 +136,23 @@ function SuperAdminDashboard() {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'active':
-        return <Badge className="bg-green-600/10 text-green-700 border-green-200">Active</Badge>
+        return (
+          <Badge className="bg-green-600/10 text-green-700 border-green-200">
+            Active
+          </Badge>
+        )
       case 'pending':
-        return <Badge className="bg-orange-600/10 text-orange-700 border-orange-200">Pending</Badge>
+        return (
+          <Badge className="bg-orange-600/10 text-orange-700 border-orange-200">
+            Pending
+          </Badge>
+        )
       case 'urgent':
-        return <Badge className="bg-red-600/10 text-red-700 border-red-200">Urgent</Badge>
+        return (
+          <Badge className="bg-red-600/10 text-red-700 border-red-200">
+            Urgent
+          </Badge>
+        )
       default:
         return <Badge>Unknown</Badge>
     }
@@ -150,14 +168,23 @@ function SuperAdminDashboard() {
               <Building2 className="h-6 w-6 text-white" />
             </div>
             <div className="hidden lg:block">
-              <h1 className="text-xl font-black tracking-tight text-slate-950">Eateasy</h1>
-              <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">Platform Admin</p>
+              <h1 className="text-xl font-black tracking-tight text-slate-950">
+                Eateasy
+              </h1>
+              <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">
+                Platform Admin
+              </p>
             </div>
           </div>
         </div>
 
         <nav className="flex-1 p-4 lg:p-6 space-y-2 mt-4">
-          <NavItem href="/s" icon={<LayoutDashboard />} label="Dashboard" active />
+          <NavItem
+            href="/s"
+            icon={<LayoutDashboard />}
+            label="Dashboard"
+            active
+          />
           <NavItem href="/s/payments" icon={<DollarSign />} label="Payments" />
           <NavItem href="/s/logs" icon={<FileText />} label="Activity Logs" />
         </nav>
@@ -181,11 +208,16 @@ function SuperAdminDashboard() {
               </h2>
               <div className="flex items-center gap-2 mt-4">
                 <span className="flex h-2 w-2 rounded-full bg-blue-500" />
-                <p className="text-slate-500 font-bold text-sm tracking-tight">Ecosystem Monitoring Active</p>
+                <p className="text-slate-500 font-bold text-sm tracking-tight">
+                  Ecosystem Monitoring Active
+                </p>
               </div>
             </div>
             <div className="flex items-center gap-4">
-              <Button variant="outline" className="rounded-2xl h-12 px-6 font-black uppercase tracking-widest text-[10px] border-slate-200 hover:bg-white shadow-sm bg-white/50 backdrop-blur-sm">
+              <Button
+                variant="outline"
+                className="rounded-2xl h-12 px-6 font-black uppercase tracking-widest text-[10px] border-slate-200 hover:bg-white shadow-sm bg-white/50 backdrop-blur-sm"
+              >
                 All Malls
               </Button>
               <Button className="rounded-2xl h-12 px-6 font-black uppercase tracking-widest text-[10px] bg-slate-950 hover:bg-slate-800 text-white gap-3 shadow-2xl shadow-slate-950/20 group">
@@ -220,22 +252,46 @@ function SuperAdminDashboard() {
             {/* Secondary Stats Grid - Standardized with primary cards */}
             <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">
               {[
-                { title: "Food Courts", value: stats.totalFoodCourts, icon: Store },
-                { title: "Kitchens", value: `${stats.activeKitchens}/${stats.totalKitchens}`, icon: UtensilsCrossed },
-                { title: "Today Orders", value: stats.platformOrders.toLocaleString(), icon: ShoppingBag },
-                { title: "User Base", value: stats.totalUsers.toLocaleString(), icon: Users }
+                {
+                  title: 'Food Courts',
+                  value: stats.totalFoodCourts,
+                  icon: Store,
+                },
+                {
+                  title: 'Kitchens',
+                  value: `${stats.activeKitchens}/${stats.totalKitchens}`,
+                  icon: UtensilsCrossed,
+                },
+                {
+                  title: 'Today Orders',
+                  value: stats.platformOrders.toLocaleString(),
+                  icon: ShoppingBag,
+                },
+                {
+                  title: 'User Base',
+                  value: stats.totalUsers.toLocaleString(),
+                  icon: Users,
+                },
               ].map((stat, i) => (
-                <div key={i} className="bg-white border border-slate-200/60 p-6 md:p-8 rounded-[2.5rem] shadow-sm flex flex-col justify-between min-h-[180px]">
+                <div
+                  key={i}
+                  className="bg-white border border-slate-200/60 p-6 md:p-8 rounded-[2.5rem] shadow-sm flex flex-col justify-between min-h-[180px]"
+                >
                   <div className="flex items-start justify-between gap-4">
                     <div className="p-3 bg-slate-50 rounded-2xl shadow-inner shrink-0">
                       <stat.icon className="h-5 w-5 text-slate-800" />
                     </div>
-                    <Badge variant="outline" className="border-slate-100 font-black text-[9px] tracking-widest text-slate-400 px-3 py-1 shrink-0 uppercase mt-1">
+                    <Badge
+                      variant="outline"
+                      className="border-slate-100 font-black text-[9px] tracking-widest text-slate-400 px-3 py-1 shrink-0 uppercase mt-1"
+                    >
                       {stat.title}
                     </Badge>
                   </div>
                   <div>
-                    <p className="text-3xl font-black text-slate-950 tracking-tighter leading-none">{stat.value}</p>
+                    <p className="text-3xl font-black text-slate-950 tracking-tighter leading-none">
+                      {stat.value}
+                    </p>
                   </div>
                 </div>
               ))}
@@ -244,8 +300,12 @@ function SuperAdminDashboard() {
             {/* Top Performing Malls */}
             <Card className="border-slate-200 shadow-xl shadow-slate-200/50 rounded-3xl overflow-hidden">
               <CardHeader className="p-8 border-b border-slate-50">
-                <CardTitle className="text-2xl font-black text-slate-900">Top Performing Malls</CardTitle>
-                <CardDescription className="font-bold text-slate-400 uppercase tracking-widest text-[10px]">Ranked by Daily Revenue</CardDescription>
+                <CardTitle className="text-2xl font-black text-slate-900">
+                  Top Performing Malls
+                </CardTitle>
+                <CardDescription className="font-bold text-slate-400 uppercase tracking-widest text-[10px]">
+                  Ranked by Daily Revenue
+                </CardDescription>
               </CardHeader>
               <CardContent className="p-8 pt-4">
                 <div className="space-y-4">
@@ -264,16 +324,24 @@ function SuperAdminDashboard() {
                             {getStatusBadge(mall.status)}
                           </p>
                           <p className="text-xs font-bold text-slate-400 mt-1 uppercase tracking-widest">
-                            {mall.location} • {mall.foodCourts} COURTS • {mall.kitchens} KITCHENS
+                            {mall.location} • {mall.foodCourts} COURTS •{' '}
+                            {mall.kitchens} KITCHENS
                           </p>
                         </div>
                       </div>
                       <div className="text-right">
-                        <p className="font-black text-xl text-slate-900">₹{mall.revenue.toLocaleString()}</p>
+                        <p className="font-black text-xl text-slate-900">
+                          ₹{mall.revenue.toLocaleString()}
+                        </p>
                         <div className="flex items-center gap-3 text-xs justify-end mt-1">
-                          <span className="font-bold text-slate-400">{mall.orders} ORD</span>
-                          <span className={`font-black flex items-center gap-1 ${mall.growth >= 0 ? 'text-green-600' : 'text-red-600'}`}>
-                            {mall.growth >= 0 ? '+' : ''}{mall.growth}%
+                          <span className="font-bold text-slate-400">
+                            {mall.orders} ORD
+                          </span>
+                          <span
+                            className={`font-black flex items-center gap-1 ${mall.growth >= 0 ? 'text-green-600' : 'text-red-600'}`}
+                          >
+                            {mall.growth >= 0 ? '+' : ''}
+                            {mall.growth}%
                           </span>
                         </div>
                       </div>
@@ -287,8 +355,12 @@ function SuperAdminDashboard() {
             <Card className="border-slate-200 shadow-xl shadow-slate-200/50 rounded-3xl overflow-hidden">
               <CardHeader className="p-8 border-b border-slate-50 flex flex-row items-center justify-between space-y-0">
                 <div>
-                  <CardTitle className="text-2xl font-black text-slate-900">Pending Settlements</CardTitle>
-                  <CardDescription className="font-bold text-slate-400 uppercase tracking-widest text-[10px]">Awaiting platforms confirmation</CardDescription>
+                  <CardTitle className="text-2xl font-black text-slate-900">
+                    Pending Settlements
+                  </CardTitle>
+                  <CardDescription className="font-bold text-slate-400 uppercase tracking-widest text-[10px]">
+                    Awaiting platforms confirmation
+                  </CardDescription>
                 </div>
                 <Badge className="bg-slate-900 text-white font-black px-4 py-1.5 rounded-full text-xs tracking-widest">
                   {stats.pendingSettlements} PENDING
@@ -311,14 +383,19 @@ function SuperAdminDashboard() {
                             {getStatusBadge(settlement.status)}
                           </p>
                           <p className="text-xs font-bold text-slate-400 mt-1 uppercase tracking-widest">
-                            {settlement.mall} • REQUESTED {settlement.days} DAYS AGO
+                            {settlement.mall} • REQUESTED {settlement.days} DAYS
+                            AGO
                           </p>
                         </div>
                       </div>
                       <div className="flex items-center gap-8">
                         <div className="text-right">
-                          <p className="font-black text-2xl text-slate-900">₹{settlement.amount.toLocaleString()}</p>
-                          <p className="text-[10px] font-black text-slate-300 uppercase tracking-[0.2em] mt-1 text-center">PAYOUT AMOUNT</p>
+                          <p className="font-black text-2xl text-slate-900">
+                            ₹{settlement.amount.toLocaleString()}
+                          </p>
+                          <p className="text-[10px] font-black text-slate-300 uppercase tracking-[0.2em] mt-1 text-center">
+                            PAYOUT AMOUNT
+                          </p>
                         </div>
                       </div>
                     </div>
@@ -335,30 +412,53 @@ function SuperAdminDashboard() {
 
 // Reusable Components
 
-function NavItem({ href, icon, label, active = false }: { href: string, icon: React.ReactNode, label: string, active?: boolean }) {
+function NavItem({
+  href,
+  icon,
+  label,
+  active = false,
+}: {
+  href: string
+  icon: React.ReactNode
+  label: string
+  active?: boolean
+}) {
   return (
     <a
       href={href}
-      className={`flex items-center gap-4 px-5 py-4 rounded-[1.25rem] group ${active
-        ? 'bg-slate-950 text-white shadow-xl shadow-slate-200'
-        : 'text-slate-400 hover:bg-slate-50 hover:text-slate-950 border border-transparent hover:border-slate-100'
-        }`}
+      className={`flex items-center gap-4 px-5 py-4 rounded-[1.25rem] group ${
+        active
+          ? 'bg-slate-950 text-white shadow-xl shadow-slate-200'
+          : 'text-slate-400 hover:bg-slate-50 hover:text-slate-950 border border-transparent hover:border-slate-100'
+      }`}
     >
-      <div className={`${active ? 'text-white' : 'group-hover:text-slate-950'}`}>
+      <div
+        className={`${active ? 'text-white' : 'group-hover:text-slate-950'}`}
+      >
         {icon}
       </div>
-      <span className="hidden lg:block text-[11px] font-black uppercase tracking-[0.1em]">{label}</span>
+      <span className="hidden lg:block text-[11px] font-black uppercase tracking-[0.1em]">
+        {label}
+      </span>
     </a>
   )
 }
 
-function PrimaryStatCard({ icon, bgColor, label, value, subValue, subColor, subIcon }: {
-  icon: React.ReactNode,
-  bgColor: string,
-  label: string,
-  value: string,
-  subValue: string,
-  subColor: string,
+function PrimaryStatCard({
+  icon,
+  bgColor,
+  label,
+  value,
+  subValue,
+  subColor,
+  subIcon,
+}: {
+  icon: React.ReactNode
+  bgColor: string
+  label: string
+  value: string
+  subValue: string
+  subColor: string
   subIcon?: React.ReactNode
 }) {
   return (
@@ -368,19 +468,25 @@ function PrimaryStatCard({ icon, bgColor, label, value, subValue, subColor, subI
           <div className={`p-4 ${bgColor} rounded-2xl shadow-inner shrink-0`}>
             {icon}
           </div>
-          <Badge variant="outline" className="font-black border-slate-100 text-[10px] tracking-widest text-slate-400 shrink-0">
+          <Badge
+            variant="outline"
+            className="font-black border-slate-100 text-[10px] tracking-widest text-slate-400 shrink-0"
+          >
             {label}
           </Badge>
         </div>
         <div className="space-y-1 overflow-hidden">
-          <p className="text-2xl md:text-3xl font-black text-slate-950 tracking-tighter">{value}</p>
+          <p className="text-2xl md:text-3xl font-black text-slate-950 tracking-tighter">
+            {value}
+          </p>
           <div className={`flex items-center gap-1.5 ${subColor}`}>
             {subIcon}
-            <p className="text-[10px] font-black uppercase tracking-widest">{subValue}</p>
+            <p className="text-[10px] font-black uppercase tracking-widest">
+              {subValue}
+            </p>
           </div>
         </div>
       </CardContent>
     </Card>
   )
 }
-

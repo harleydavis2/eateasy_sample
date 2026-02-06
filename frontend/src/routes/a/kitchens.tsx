@@ -144,7 +144,9 @@ function KitchensPage() {
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-3xl font-bold">Kitchen Management</h2>
-                <p className="text-gray-600 mt-1">Manage all kitchens across your food courts</p>
+                <p className="text-gray-600 mt-1">
+                  Manage all kitchens across your food courts
+                </p>
               </div>
               <Button className="gap-2">
                 <Plus className="h-4 w-4" />
@@ -158,7 +160,9 @@ function KitchensPage() {
             <Card className="border-l-4 border-l-purple-500">
               <CardContent className="p-6">
                 <div className="flex items-center justify-between mb-2">
-                  <p className="text-sm font-medium text-gray-600">Total Kitchens</p>
+                  <p className="text-sm font-medium text-gray-600">
+                    Total Kitchens
+                  </p>
                   <UtensilsCrossed className="h-5 w-5 text-purple-500" />
                 </div>
                 <p className="text-4xl font-bold">{stats.totalKitchens}</p>
@@ -171,10 +175,14 @@ function KitchensPage() {
             <Card className="border-l-4 border-l-green-500">
               <CardContent className="p-6">
                 <div className="flex items-center justify-between mb-2">
-                  <p className="text-sm font-medium text-gray-600">Total Revenue</p>
+                  <p className="text-sm font-medium text-gray-600">
+                    Total Revenue
+                  </p>
                   <DollarSign className="h-5 w-5 text-green-500" />
                 </div>
-                <p className="text-4xl font-bold">₹{stats.totalRevenue.toLocaleString()}</p>
+                <p className="text-4xl font-bold">
+                  ₹{stats.totalRevenue.toLocaleString()}
+                </p>
                 <p className="text-xs text-gray-500 mt-2">Today's earnings</p>
               </CardContent>
             </Card>
@@ -182,21 +190,29 @@ function KitchensPage() {
             <Card className="border-l-4 border-l-orange-500">
               <CardContent className="p-6">
                 <div className="flex items-center justify-between mb-2">
-                  <p className="text-sm font-medium text-gray-600">Total Orders</p>
+                  <p className="text-sm font-medium text-gray-600">
+                    Total Orders
+                  </p>
                   <ShoppingBag className="h-5 w-5 text-orange-500" />
                 </div>
                 <p className="text-4xl font-bold">{stats.totalOrders}</p>
-                <p className="text-xs text-gray-500 mt-2">Across all kitchens</p>
+                <p className="text-xs text-gray-500 mt-2">
+                  Across all kitchens
+                </p>
               </CardContent>
             </Card>
 
             <Card className="border-l-4 border-l-blue-500">
               <CardContent className="p-6">
                 <div className="flex items-center justify-between mb-2">
-                  <p className="text-sm font-medium text-gray-600">Avg Revenue</p>
+                  <p className="text-sm font-medium text-gray-600">
+                    Avg Revenue
+                  </p>
                   <TrendingUp className="h-5 w-5 text-blue-500" />
                 </div>
-                <p className="text-4xl font-bold">₹{stats.avgRevenue.toLocaleString()}</p>
+                <p className="text-4xl font-bold">
+                  ₹{stats.avgRevenue.toLocaleString()}
+                </p>
                 <p className="text-xs text-gray-500 mt-2">Per active kitchen</p>
               </CardContent>
             </Card>
@@ -206,7 +222,10 @@ function KitchensPage() {
           <div className="mb-6">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
-              <Input placeholder="Search kitchens by name, manager, or food court..." className="pl-10" />
+              <Input
+                placeholder="Search kitchens by name, manager, or food court..."
+                className="pl-10"
+              />
             </div>
           </div>
 
@@ -215,7 +234,9 @@ function KitchensPage() {
             <CardContent className="p-6">
               <div className="mb-4">
                 <h3 className="text-lg font-bold">All Kitchens</h3>
-                <p className="text-sm text-gray-600">View and manage all registered kitchens</p>
+                <p className="text-sm text-gray-600">
+                  View and manage all registered kitchens
+                </p>
               </div>
 
               <div className="space-y-4">
@@ -242,16 +263,19 @@ function KitchensPage() {
                             {kitchen.orders} orders
                           </span>
                           <span className="flex items-center gap-1">
-                            <DollarSign className="h-3 w-3" />
-                            ₹{kitchen.revenue.toLocaleString()}
+                            <DollarSign className="h-3 w-3" />₹
+                            {kitchen.revenue.toLocaleString()}
                           </span>
                           <span className="flex items-center gap-1 text-yellow-600">
                             <Star className="h-3 w-3 fill-current" />
                             {kitchen.rating}
                           </span>
                           <span
-                            className={`flex items-center gap-1 ${kitchen.growth >= 0 ? 'text-green-600' : 'text-red-600'
-                              }`}
+                            className={`flex items-center gap-1 ${
+                              kitchen.growth >= 0
+                                ? 'text-green-600'
+                                : 'text-red-600'
+                            }`}
                           >
                             <TrendingUp className="h-3 w-3" />
                             {kitchen.growth >= 0 ? '+' : ''}
@@ -288,10 +312,7 @@ function ActionMenu() {
 
       {open && (
         <>
-          <div
-            className="fixed inset-0 z-10"
-            onClick={() => setOpen(false)}
-          />
+          <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} />
           <div className="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-md shadow-lg z-20 py-1">
             <button
               className="w-full text-left px-4 py-2 bg-gray-100 flex items-center gap-2 text-sm text-gray-700"

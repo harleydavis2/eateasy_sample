@@ -1,5 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../../components/ui/card'
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from '../../components/ui/card'
 import { Button } from '../../components/ui/button'
 import { Badge } from '../../components/ui/badge'
 import { Input } from '../../components/ui/input'
@@ -126,7 +132,9 @@ function FoodCourtsPage() {
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-3xl font-bold">Food Court Management</h2>
-                <p className="text-gray-600 mt-1">Manage all food courts in your mall</p>
+                <p className="text-gray-600 mt-1">
+                  Manage all food courts in your mall
+                </p>
               </div>
               <Button className="gap-2">
                 <Plus className="h-4 w-4" />
@@ -140,18 +148,24 @@ function FoodCourtsPage() {
             <Card className="border-l-4 border-l-blue-500">
               <CardContent className="p-6">
                 <div className="flex items-center justify-between mb-2">
-                  <p className="text-sm font-medium text-gray-600">Total Food Courts</p>
+                  <p className="text-sm font-medium text-gray-600">
+                    Total Food Courts
+                  </p>
                   <Store className="h-5 w-5 text-blue-500" />
                 </div>
                 <p className="text-4xl font-bold">{stats.totalFoodCourts}</p>
-                <p className="text-xs text-gray-500 mt-2">{stats.currentlyActive} currently active</p>
+                <p className="text-xs text-gray-500 mt-2">
+                  {stats.currentlyActive} currently active
+                </p>
               </CardContent>
             </Card>
 
             <Card className="border-l-4 border-l-purple-500">
               <CardContent className="p-6">
                 <div className="flex items-center justify-between mb-2">
-                  <p className="text-sm font-medium text-gray-600">Overall Occupancy</p>
+                  <p className="text-sm font-medium text-gray-600">
+                    Overall Occupancy
+                  </p>
                   <UsersIcon className="h-5 w-5 text-purple-500" />
                 </div>
                 <p className="text-4xl font-bold">{stats.overallOccupancy}%</p>
@@ -164,21 +178,29 @@ function FoodCourtsPage() {
             <Card className="border-l-4 border-l-orange-500">
               <CardContent className="p-6">
                 <div className="flex items-center justify-between mb-2">
-                  <p className="text-sm font-medium text-gray-600">Total Kitchens</p>
+                  <p className="text-sm font-medium text-gray-600">
+                    Total Kitchens
+                  </p>
                   <UtensilsCrossed className="h-5 w-5 text-orange-500" />
                 </div>
                 <p className="text-4xl font-bold">{stats.totalKitchens}</p>
-                <p className="text-xs text-gray-500 mt-2">Across all food courts</p>
+                <p className="text-xs text-gray-500 mt-2">
+                  Across all food courts
+                </p>
               </CardContent>
             </Card>
 
             <Card className="border-l-4 border-l-green-500">
               <CardContent className="p-6">
                 <div className="flex items-center justify-between mb-2">
-                  <p className="text-sm font-medium text-gray-600">Total Revenue</p>
+                  <p className="text-sm font-medium text-gray-600">
+                    Total Revenue
+                  </p>
                   <TrendingUp className="h-5 w-5 text-green-500" />
                 </div>
-                <p className="text-4xl font-bold">₹{stats.totalRevenue.toLocaleString()}</p>
+                <p className="text-4xl font-bold">
+                  ₹{stats.totalRevenue.toLocaleString()}
+                </p>
                 <p className="text-xs text-gray-500 mt-2">Today's earnings</p>
               </CardContent>
             </Card>
@@ -188,7 +210,10 @@ function FoodCourtsPage() {
           <div className="mb-6">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
-              <Input placeholder="Search food courts by name or location..." className="pl-10" />
+              <Input
+                placeholder="Search food courts by name or location..."
+                className="pl-10"
+              />
             </div>
           </div>
 
@@ -232,7 +257,9 @@ function FoodCourtsPage() {
                   <div className="mb-4">
                     <div className="flex items-center justify-between mb-2">
                       <p className="text-sm text-gray-600">Occupancy:</p>
-                      <p className="font-bold text-red-600">{court.occupancy}%</p>
+                      <p className="font-bold text-red-600">
+                        {court.occupancy}%
+                      </p>
                     </div>
                     <div className="w-full bg-gray-200 rounded-full h-2">
                       <div
@@ -253,7 +280,9 @@ function FoodCourtsPage() {
                       <p className="text-xs text-gray-600">Kitchens</p>
                     </div>
                     <div className="text-center">
-                      <p className="text-2xl font-bold text-orange-600">{court.orders}</p>
+                      <p className="text-2xl font-bold text-orange-600">
+                        {court.orders}
+                      </p>
                       <p className="text-xs text-gray-600">Orders</p>
                     </div>
                     <div className="text-center">
