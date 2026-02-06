@@ -154,7 +154,7 @@ function OrderingPage() {
 function KitchenCard({ kitchen, isPopular = false }: { kitchen: any; isPopular?: boolean }) {
     return (
         <Link to="/ordering/kitchen/$kitchenId" params={{ kitchenId: kitchen.id }} className="block group">
-            <Card className="h-full overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1 border-2 hover:border-primary">
+            <Card className="h-full overflow-hidden border-2">
                 {/* Image/Icon Section */}
                 <div className="relative h-48 bg-gradient-to-br from-primary/20 via-primary/10 to-secondary/20 overflow-hidden">
                     {/* Background Pattern */}
@@ -169,7 +169,7 @@ function KitchenCard({ kitchen, isPopular = false }: { kitchen: any; isPopular?:
 
                     {/* Kitchen Icon */}
                     <div className="absolute inset-0 flex items-center justify-center">
-                        <div className="w-24 h-24 rounded-full bg-primary/20 backdrop-blur-sm flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <div className="w-24 h-24 rounded-full bg-primary/20 backdrop-blur-sm flex items-center justify-center">
                             <ChefHat className="w-12 h-12 text-primary" />
                         </div>
                     </div>
@@ -178,7 +178,7 @@ function KitchenCard({ kitchen, isPopular = false }: { kitchen: any; isPopular?:
                     <div className="absolute top-4 right-4">
                         {kitchen.isOpen ? (
                             <Badge className="bg-green-600 shadow-lg">
-                                <div className="w-2 h-2 rounded-full bg-white mr-1 animate-pulse" />
+                                <div className="w-2 h-2 rounded-full bg-white mr-1" />
                                 Open Now
                             </Badge>
                         ) : (
@@ -211,7 +211,7 @@ function KitchenCard({ kitchen, isPopular = false }: { kitchen: any; isPopular?:
                 {/* Content Section */}
                 <CardHeader className="space-y-3">
                     <div>
-                        <CardTitle className="text-xl group-hover:text-primary transition-colors">
+                        <CardTitle className="text-xl">
                             {kitchen.name}
                         </CardTitle>
                         <CardDescription className="flex items-center gap-1 mt-1">
@@ -237,12 +237,12 @@ function KitchenCard({ kitchen, isPopular = false }: { kitchen: any; isPopular?:
 
                 <CardContent>
                     <Button
-                        className="w-full group-hover:bg-primary group-hover:text-primary-foreground transition-colors"
+                        className="w-full"
                         variant="outline"
                     >
                         View Menu
                         <svg
-                            className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform"
+                            className="w-4 h-4 ml-2"
                             fill="none"
                             stroke="currentColor"
                             viewBox="0 0 24 24"

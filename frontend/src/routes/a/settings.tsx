@@ -33,21 +33,21 @@ function SettingsPage() {
         <nav className="flex-1 p-4 space-y-1">
           <a
             href="/a"
-            className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
+            className="flex items-center gap-3 px-4 py-3 text-gray-700 bg-gray-100 rounded-lg"
           >
             <LayoutDashboard className="h-5 w-5" />
             <span>Dashboard</span>
           </a>
           <a
             href="/a/foodcourts"
-            className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
+            className="flex items-center gap-3 px-4 py-3 text-gray-700 bg-gray-100 rounded-lg"
           >
             <Store className="h-5 w-5" />
             <span>Food Courts</span>
           </a>
           <a
             href="/a/kitchens"
-            className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
+            className="flex items-center gap-3 px-4 py-3 text-gray-700 bg-gray-100 rounded-lg"
           >
             <UtensilsCrossed className="h-5 w-5" />
             <span>Kitchens</span>
@@ -63,7 +63,7 @@ function SettingsPage() {
         </nav>
 
         <div className="p-4 border-t border-gray-200">
-          <button className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors w-full">
+          <button className="flex items-center gap-3 px-4 py-3 text-gray-700 bg-gray-100 rounded-lg w-full">
             <LogOut className="h-5 w-5" />
             <span>Logout</span>
           </button>
@@ -80,7 +80,7 @@ function SettingsPage() {
           </div>
 
           <div className="grid gap-6 md:grid-cols-2">
-            <Card className="hover:shadow-md transition-shadow cursor-pointer">
+            <Card className="shadow-md cursor-pointer">
               <CardHeader>
                 <CardTitle className="flex items-center gap-3">
                   <Bell className="h-5 w-5 text-blue-600" />
@@ -92,7 +92,7 @@ function SettingsPage() {
               </CardContent>
             </Card>
 
-            <Card className="hover:shadow-md transition-shadow cursor-pointer">
+            <Card className="shadow-md cursor-pointer">
               <CardHeader>
                 <CardTitle className="flex items-center gap-3">
                   <Lock className="h-5 w-5 text-purple-600" />
@@ -104,7 +104,7 @@ function SettingsPage() {
               </CardContent>
             </Card>
 
-            <Card className="hover:shadow-md transition-shadow cursor-pointer">
+            <Card className="shadow-md cursor-pointer">
               <CardHeader>
                 <CardTitle className="flex items-center gap-3">
                   <Globe className="h-5 w-5 text-green-600" />
@@ -116,7 +116,7 @@ function SettingsPage() {
               </CardContent>
             </Card>
 
-            <Card className="hover:shadow-md transition-shadow cursor-pointer">
+            <Card className="shadow-md cursor-pointer">
               <CardHeader>
                 <CardTitle className="flex items-center gap-3">
                   <CreditCard className="h-5 w-5 text-orange-600" />

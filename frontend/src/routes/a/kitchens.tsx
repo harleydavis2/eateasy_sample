@@ -98,14 +98,14 @@ function KitchensPage() {
         <nav className="flex-1 p-4 space-y-1">
           <a
             href="/a"
-            className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
+            className="flex items-center gap-3 px-4 py-3 text-gray-700 bg-gray-100 rounded-lg"
           >
             <LayoutDashboard className="h-5 w-5" />
             <span>Dashboard</span>
           </a>
           <a
             href="/a/foodcourts"
-            className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
+            className="flex items-center gap-3 px-4 py-3 text-gray-700 bg-gray-100 rounded-lg"
           >
             <Store className="h-5 w-5" />
             <span>Food Courts</span>
@@ -120,7 +120,7 @@ function KitchensPage() {
 
           <a
             href="/a/settings"
-            className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
+            className="flex items-center gap-3 px-4 py-3 text-gray-700 bg-gray-100 rounded-lg"
           >
             <SettingsIcon className="h-5 w-5" />
             <span>Settings</span>
@@ -128,7 +128,7 @@ function KitchensPage() {
         </nav>
 
         <div className="p-4 border-t border-gray-200">
-          <button className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors w-full">
+          <button className="flex items-center gap-3 px-4 py-3 text-gray-700 bg-gray-100 rounded-lg w-full">
             <LogOut className="h-5 w-5" />
             <span>Logout</span>
           </button>
@@ -222,7 +222,7 @@ function KitchensPage() {
                 {kitchens.map((kitchen) => (
                   <div
                     key={kitchen.id}
-                    className="flex items-center justify-between p-4 rounded-lg border hover:bg-gray-50 transition-colors"
+                    className="flex items-center justify-between p-4 rounded-lg border bg-gray-50"
                   >
                     <div className="flex items-center gap-4">
                       <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
@@ -294,13 +294,13 @@ function ActionMenu() {
           />
           <div className="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-md shadow-lg z-20 py-1">
             <button
-              className="w-full text-left px-4 py-2 hover:bg-gray-100 flex items-center gap-2 text-sm text-gray-700"
+              className="w-full text-left px-4 py-2 bg-gray-100 flex items-center gap-2 text-sm text-gray-700"
               onClick={() => setOpen(false)}
             >
               <Edit className="h-4 w-4" /> Edit Kitchen
             </button>
             <button
-              className="w-full text-left px-4 py-2 hover:bg-gray-50 text-red-600 flex items-center gap-2 text-sm"
+              className="w-full text-left px-4 py-2 bg-gray-50 text-red-600 flex items-center gap-2 text-sm"
               onClick={() => setOpen(false)}
             >
               <Power className="h-4 w-4" /> Deactivate

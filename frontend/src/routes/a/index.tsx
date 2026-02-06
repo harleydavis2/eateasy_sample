@@ -1,48 +1,18 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { motion } from 'framer-motion'
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../../components/ui/card'
-import { Button } from '../../components/ui/button'
+import { Card, CardContent } from '../../components/ui/card'
 import { Badge } from '../../components/ui/badge'
 import {
     Building2,
     LayoutDashboard,
     Store,
     UtensilsCrossed,
-    Users as UsersIcon,
     Settings as SettingsIcon,
-    LogOut,
-    DollarSign,
-    CheckCircle2,
-    ArrowRight,
-    AlertCircle,
-    Activity
+    LogOut
 } from 'lucide-react'
 
 export const Route = createFileRoute('/a/')({
     component: AdminDashboard,
 })
-
-const container = {
-    hidden: { opacity: 0 },
-    show: {
-        opacity: 1,
-        transition: {
-            staggerChildren: 0.1,
-        },
-    },
-}
-
-const item = {
-    hidden: { y: 20, opacity: 0 },
-    show: {
-        y: 0,
-        opacity: 1,
-        transition: {
-            type: 'spring',
-            stiffness: 100,
-        },
-    },
-}
 
 function AdminDashboard() {
     const stats = {
@@ -55,137 +25,113 @@ function AdminDashboard() {
         occupancyRate: 80,
     }
 
-    const tenantStatus = [
-        { name: 'Burger House', location: 'Food Court A', status: 'active', rentStatus: 'Paid' },
-        { name: 'Pizza Palace', location: 'Food Court A', status: 'active', rentStatus: 'Paid' },
-        { name: 'Sushi Bar', location: 'Food Court B', status: 'active', rentStatus: 'Paid' },
-        { name: 'Taco Fiesta', location: 'Food Court B', status: 'maintenance', rentStatus: 'Pending' },
-        { name: 'Noodle Station', location: 'Food Court C', status: 'active', rentStatus: 'Paid' },
-    ]
-
-    const getStatusBadge = (status: string) => {
-        switch (status) {
-            case 'active':
-                return <Badge className="bg-green-600/10 text-green-700 border-green-200">Operational</Badge>
-            case 'maintenance':
-                return <Badge className="bg-orange-600/10 text-orange-700 border-orange-200">Maintenance</Badge>
-            case 'closed':
-                return <Badge className="bg-gray-600/10 text-gray-700 border-gray-200">Closed</Badge>
-            default:
-                return <Badge>Unknown</Badge>
-        }
-    }
-
     return (
-        <div className="flex min-h-screen bg-gradient-to-br from-gray-50 to-blue-50/20 font-sans">
-            {/* Sidebar */}
-            <aside className="w-64 bg-white/80 backdrop-blur-xl border-r border-gray-200/50 flex flex-col sticky top-0 h-screen z-10 shadow-sm">
-                <div className="p-6 border-b border-gray-200/50">
-                    <div className="flex items-center gap-2 text-primary">
-                        <div className="p-2 bg-blue-100 rounded-xl">
-                            <Building2 className="h-6 w-6 text-blue-600" />
+        <div className="flex min-h-screen bg-slate-50 font-sans selection:bg-slate-200">
+            {/* Sidebar - Consistent with other modules */}
+            <aside className="w-24 lg:w-72 bg-white border-r border-slate-200/60 flex flex-col sticky top-0 h-screen z-20">
+                <div className="p-8 border-b border-slate-100/80">
+                    <div className="flex items-center gap-4">
+                        <div className="p-3 bg-slate-950 rounded-[1.25rem] shadow-lg shadow-slate-200 ring-4 ring-slate-50">
+                            <Building2 className="h-6 w-6 text-white" />
                         </div>
-                        <h1 className="text-lg font-bold tracking-tight">Mall Admin</h1>
+                        <div className="hidden lg:block">
+                            <h1 className="text-xl font-black tracking-tight text-slate-950">Eateasy</h1>
+                            <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">Mall Admin</p>
+                        </div>
                     </div>
                 </div>
 
-                <nav className="flex-1 p-4 space-y-1">
-                    <a href="/a" className="flex items-center gap-3 px-4 py-3 bg-blue-50 text-blue-900 rounded-xl font-medium shadow-sm ring-1 ring-blue-100">
-                        <LayoutDashboard className="h-5 w-5" />
-                        <span>Dashboard</span>
-                    </a>
-                    {/* Navigation Items */}
-                    {[
-                        { href: "/a/foodcourts", icon: Store, label: "Food Courts" },
-                        { href: "/a/kitchens", icon: UtensilsCrossed, label: "Kitchens" },
-
-                        { href: "/a/settings", icon: SettingsIcon, label: "Settings" },
-                    ].map((nav) => (
-                        <a
-                            key={nav.href}
-                            href={nav.href}
-                            className="flex items-center gap-3 px-4 py-3 text-gray-600 hover:bg-gray-100/80 hover:text-gray-900 rounded-xl transition-all duration-200"
-                        >
-                            <nav.icon className="h-5 w-5" />
-                            <span>{nav.label}</span>
-                        </a>
-                    ))}
+                <nav className="flex-1 p-4 lg:p-6 space-y-2 mt-4">
+                    <NavItem href="/a" icon={<LayoutDashboard />} label="Dashboard" active />
+                    <NavItem href="/a/foodcourts" icon={<Store />} label="Food Courts" />
+                    <NavItem href="/a/kitchens" icon={<UtensilsCrossed />} label="Kitchens" />
+                    <NavItem href="/a/settings" icon={<SettingsIcon />} label="Settings" />
                 </nav>
 
-                <div className="p-4 border-t border-gray-200/50">
-                    <button className="flex items-center gap-3 px-4 py-3 text-red-600 hover:bg-red-50 rounded-xl transition-colors w-full font-medium">
+                <div className="p-6 border-t border-slate-100/80">
+                    <button className="group flex items-center justify-center lg:justify-start gap-4 px-5 py-4 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-[1.25rem] w-full font-black uppercase tracking-widest text-[10px]">
                         <LogOut className="h-5 w-5" />
-                        <span>Logout</span>
+                        <span className="hidden lg:block">Logout</span>
                     </button>
                 </div>
             </aside>
 
-            {/* Main Content */}
-            <main className="flex-1 overflow-auto">
-                <div className="p-8 max-w-7xl mx-auto">
-                    {/* Header */}
-                    <motion.div
-                        initial={{ opacity: 0, y: -10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="mb-8"
-                    >
-                        <div className="flex items-center justify-between">
-                            <div>
-                                <h2 className="text-3xl font-bold tracking-tight text-gray-900">Operational Overview</h2>
-                                <p className="text-gray-500 mt-1">Manage mall occupancy and facilities</p>
-                            </div>
-                            <div className="flex gap-3">
-                            </div>
+            {/* Main Content Area */}
+            <main className="flex-1 min-w-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:32px_32px]">
+                <div className="p-4 md:p-8 lg:p-12 max-w-[1600px] mx-auto">
+                    {/* Header with Title */}
+                    <div className="mb-12 md:mb-16">
+                        <h2 className="text-4xl lg:text-5xl font-black tracking-tighter text-slate-950 leading-none">
+                            Operations <span className="text-slate-300">Overview</span>
+                        </h2>
+                        <div className="flex items-center gap-2 mt-4">
+                            <span className="flex h-2 w-2 rounded-full bg-emerald-500" />
+                            <p className="text-slate-500 font-bold text-sm tracking-tight">Facility Monitoring Active</p>
                         </div>
-                    </motion.div>
+                    </div>
 
-                    <motion.div
-                        variants={container}
-                        initial="hidden"
-                        animate="show"
-                        className="space-y-6"
-                    >
+                    <div className="space-y-12">
                         {/* Operational Stats Grid */}
-                        <div className="grid gap-6 grid-cols-1 sm:grid-cols-2">
-                            <motion.div variants={item} className="h-full">
-                                <Card className="border-l-4 border-l-blue-500 shadow-sm bg-white/60 backdrop-blur-sm h-full flex flex-col justify-between">
-                                    <CardContent className="p-6">
-                                        <div className="flex items-center justify-between mb-4">
-                                            <p className="text-sm font-medium text-gray-500 uppercase">Food Courts</p>
-                                            <Store className="h-5 w-5 text-blue-500" />
+                        <div className="grid gap-6 grid-cols-1 md:grid-cols-2">
+                            <Card className="border-slate-200/60 shadow-xl shadow-slate-200/40 rounded-[2.5rem] overflow-hidden bg-white group">
+                                <CardContent className="p-8 md:p-10">
+                                    <div className="flex items-center justify-between mb-8">
+                                        <div className="p-4 bg-blue-50 rounded-2xl shadow-inner">
+                                            <Store className="h-8 w-8 text-blue-600" />
                                         </div>
-                                        <div className="flex items-baseline gap-2">
-                                            <p className="text-4xl font-bold text-gray-900">{stats.activeFoodCourts}/{stats.totalFoodCourts}</p>
-                                            <span className="text-sm text-green-600 font-medium">Active</span>
-                                        </div>
-                                        <p className="text-xs text-gray-500 mt-2">Operational zones</p>
-                                    </CardContent>
-                                </Card>
-                            </motion.div>
+                                        <Badge variant="outline" className="font-black border-slate-100 text-[10px] tracking-widest text-slate-400 uppercase">Operational</Badge>
+                                    </div>
+                                    <div className="space-y-2">
+                                        <p className="text-6xl font-black text-slate-950 tracking-tighter flex items-baseline gap-2">
+                                            {stats.activeFoodCourts}
+                                            <span className="text-2xl text-slate-300 font-black">/ {stats.totalFoodCourts}</span>
+                                        </p>
+                                        <p className="text-xs font-black text-slate-500 uppercase tracking-widest">Active Food Court Facilities</p>
+                                    </div>
+                                </CardContent>
+                            </Card>
 
-                            <motion.div variants={item} className="h-full">
-                                <Card className="border-l-4 border-l-purple-500 shadow-sm bg-white/60 backdrop-blur-sm h-full flex flex-col justify-between">
-                                    <CardContent className="p-6">
-                                        <div className="flex items-center justify-between mb-4">
-                                            <p className="text-sm font-medium text-gray-500 uppercase">Kitchen Occupancy</p>
-                                            <UtensilsCrossed className="h-5 w-5 text-purple-500" />
+                            <Card className="border-slate-200/60 shadow-xl shadow-slate-200/40 rounded-[2.5rem] overflow-hidden bg-white group">
+                                <CardContent className="p-8 md:p-10">
+                                    <div className="flex items-center justify-between mb-8">
+                                        <div className="p-4 bg-purple-50 rounded-2xl shadow-inner">
+                                            <UtensilsCrossed className="h-8 w-8 text-purple-600" />
                                         </div>
-                                        <div className="flex items-baseline gap-2">
-                                            <p className="text-4xl font-bold text-gray-900">{stats.activeKitchens}/{stats.totalKitchens}</p>
-                                            <span className="text-sm text-purple-600 font-medium">{stats.occupancyRate}% Leased</span>
-                                        </div>
-                                        <p className="text-xs text-gray-500 mt-2">Tenant spaces occupied</p>
-                                    </CardContent>
-                                </Card>
-                            </motion.div>
-
-
+                                        <Badge variant="outline" className="font-black border-slate-100 text-[10px] tracking-widest text-slate-400 uppercase">{stats.occupancyRate}% Occupied</Badge>
+                                    </div>
+                                    <div className="space-y-2">
+                                        <p className="text-6xl font-black text-slate-950 tracking-tighter flex items-baseline gap-2">
+                                            {stats.activeKitchens}
+                                            <span className="text-2xl text-slate-300 font-black">/ {stats.totalKitchens}</span>
+                                        </p>
+                                        <p className="text-xs font-black text-slate-500 uppercase tracking-widest">Leased Kitchen Base Units</p>
+                                    </div>
+                                </CardContent>
+                            </Card>
                         </div>
-
-
-                    </motion.div>
+                    </div>
                 </div>
             </main>
         </div>
     )
 }
+
+// Reusable Components
+
+function NavItem({ href, icon, label, active = false }: { href: string, icon: React.ReactNode, label: string, active?: boolean }) {
+    return (
+        <a
+            href={href}
+            className={`flex items-center gap-4 px-5 py-4 rounded-[1.25rem] group ${active
+                ? 'bg-slate-950 text-white shadow-xl shadow-slate-200'
+                : 'text-slate-400 hover:bg-slate-50 hover:text-slate-950 border border-transparent hover:border-slate-100'
+                }`}
+        >
+            <div className={`${active ? 'text-white' : 'group-hover:text-slate-950'}`}>
+                {icon}
+            </div>
+            <span className="hidden lg:block text-[11px] font-black uppercase tracking-[0.1em]">{label}</span>
+        </a>
+    )
+}
+

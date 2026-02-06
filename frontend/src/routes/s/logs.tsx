@@ -152,14 +152,14 @@ function AuditLogsPage() {
                 <nav className="flex-1 p-4 space-y-1">
                     <a
                         href="/s"
-                        className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
+                        className="flex items-center gap-3 px-4 py-3 text-gray-700 bg-gray-100 rounded-lg"
                     >
                         <LayoutDashboard className="h-5 w-5" />
                         <span>Dashboard</span>
                     </a>
                     <a
                         href="/s/payments"
-                        className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
+                        className="flex items-center gap-3 px-4 py-3 text-gray-700 bg-gray-100 rounded-lg"
                     >
                         <DollarSign className="h-5 w-5" />
                         <span>Payments</span>
@@ -174,7 +174,7 @@ function AuditLogsPage() {
                 </nav>
 
                 <div className="p-4 border-t border-gray-200">
-                    <button className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors w-full">
+                    <button className="flex items-center gap-3 px-4 py-3 text-gray-700 bg-gray-100 rounded-lg w-full">
                         <LogOut className="h-5 w-5" />
                         <span>Logout</span>
                     </button>
@@ -268,7 +268,7 @@ function AuditLogsPage() {
                                 {logs.map((log) => (
                                     <div
                                         key={log.id}
-                                        className="flex flex-col md:flex-row md:items-start justify-between p-4 rounded-lg border hover:bg-gray-50 transition-colors gap-4"
+                                        className="flex flex-col md:flex-row md:items-start justify-between p-4 rounded-lg border bg-gray-50 gap-4"
                                     >
                                         <div className="flex items-start gap-4 flex-1">
                                             <div className="flex items-center justify-center w-12 h-12 rounded-lg bg-blue-100 flex-shrink-0">

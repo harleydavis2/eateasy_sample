@@ -80,7 +80,7 @@ function FoodCourtsPage() {
         <nav className="flex-1 p-4 space-y-1">
           <a
             href="/a"
-            className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
+            className="flex items-center gap-3 px-4 py-3 text-gray-700 bg-gray-100 rounded-lg"
           >
             <LayoutDashboard className="h-5 w-5" />
             <span>Dashboard</span>
@@ -94,7 +94,7 @@ function FoodCourtsPage() {
           </a>
           <a
             href="/a/kitchens"
-            className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
+            className="flex items-center gap-3 px-4 py-3 text-gray-700 bg-gray-100 rounded-lg"
           >
             <UtensilsCrossed className="h-5 w-5" />
             <span>Kitchens</span>
@@ -102,7 +102,7 @@ function FoodCourtsPage() {
 
           <a
             href="/a/settings"
-            className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
+            className="flex items-center gap-3 px-4 py-3 text-gray-700 bg-gray-100 rounded-lg"
           >
             <SettingsIcon className="h-5 w-5" />
             <span>Settings</span>
@@ -110,7 +110,7 @@ function FoodCourtsPage() {
         </nav>
 
         <div className="p-4 border-t border-gray-200">
-          <button className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors w-full">
+          <button className="flex items-center gap-3 px-4 py-3 text-gray-700 bg-gray-100 rounded-lg w-full">
             <LogOut className="h-5 w-5" />
             <span>Logout</span>
           </button>
