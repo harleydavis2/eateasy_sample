@@ -1,7 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import {
   Activity,
-  ArrowRight,
   DollarSign,
   Target,
   TrendingDownIcon,

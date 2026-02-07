@@ -5,10 +5,10 @@ import {
   CardHeader,
   CardTitle,
   CardDescription,
-} from '../../components/ui/card'
-import { Badge } from '../../components/ui/badge'
-import { Input } from '../../components/ui/input'
-import { Button } from '../../components/ui/button'
+} from '@/components/ui/card'
+import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
+import { Button } from '@/components/ui/button'
 import {
   Building2,
   LayoutDashboard,

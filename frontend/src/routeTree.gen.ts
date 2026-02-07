@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SRouteImport } from './routes/s'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as KRouteImport } from './routes/k'
 import { Route as ARouteImport } from './routes/a'
@@ -28,6 +29,11 @@ import { Route as AFoodcourtsRouteImport } from './routes/a/foodcourts'
 import { Route as OrderingTrackOrderIdRouteImport } from './routes/ordering/track/$orderId'
 import { Route as OrderingKitchenKitchenIdRouteImport } from './routes/ordering/kitchen/$kitchenId'
 
+const SRoute = SRouteImport.update({
+  id: '/s',
+  path: '/s',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
@@ -49,9 +55,9 @@ const IndexRoute = IndexRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const SIndexRoute = SIndexRouteImport.update({
-  id: '/s/',
-  path: '/s/',
-  getParentRoute: () => rootRouteImport,
+  id: '/',
+  path: '/',
+  getParentRoute: () => SRoute,
 } as any)
 const OrderingIndexRoute = OrderingIndexRouteImport.update({
   id: '/ordering/',
@@ -69,14 +75,14 @@ const AIndexRoute = AIndexRouteImport.update({
   getParentRoute: () => ARoute,
 } as any)
 const SPaymentsRoute = SPaymentsRouteImport.update({
-  id: '/s/payments',
-  path: '/s/payments',
-  getParentRoute: () => rootRouteImport,
+  id: '/payments',
+  path: '/payments',
+  getParentRoute: () => SRoute,
 } as any)
 const SLogsRoute = SLogsRouteImport.update({
-  id: '/s/logs',
-  path: '/s/logs',
-  getParentRoute: () => rootRouteImport,
+  id: '/logs',
+  path: '/logs',
+  getParentRoute: () => SRoute,
 } as any)
 const OrderingCartRoute = OrderingCartRouteImport.update({
   id: '/ordering/cart',
@@ -125,6 +131,7 @@ export interface FileRoutesByFullPath {
   '/a': typeof ARouteWithChildren
   '/k': typeof KRouteWithChildren
   '/login': typeof LoginRoute
+  '/s': typeof SRouteWithChildren
   '/a/foodcourts': typeof AFoodcourtsRoute
   '/a/kitchens': typeof AKitchensRoute
   '/a/settings': typeof ASettingsRoute
@@ -164,6 +171,7 @@ export interface FileRoutesById {
   '/a': typeof ARouteWithChildren
   '/k': typeof KRouteWithChildren
   '/login': typeof LoginRoute
+  '/s': typeof SRouteWithChildren
   '/a/foodcourts': typeof AFoodcourtsRoute
   '/a/kitchens': typeof AKitchensRoute
   '/a/settings': typeof ASettingsRoute
@@ -186,6 +194,7 @@ export interface FileRouteTypes {
     | '/a'
     | '/k'
     | '/login'
+    | '/s'
     | '/a/foodcourts'
     | '/a/kitchens'
     | '/a/settings'
@@ -224,6 +233,7 @@ export interface FileRouteTypes {
     | '/a'
     | '/k'
     | '/login'
+    | '/s'
     | '/a/foodcourts'
     | '/a/kitchens'
     | '/a/settings'
@@ -245,17 +255,22 @@ export interface RootRouteChildren {
   ARoute: typeof ARouteWithChildren
   KRoute: typeof KRouteWithChildren
   LoginRoute: typeof LoginRoute
+  SRoute: typeof SRouteWithChildren
   OrderingCartRoute: typeof OrderingCartRoute
-  SLogsRoute: typeof SLogsRoute
-  SPaymentsRoute: typeof SPaymentsRoute
   OrderingIndexRoute: typeof OrderingIndexRoute
-  SIndexRoute: typeof SIndexRoute
   OrderingKitchenKitchenIdRoute: typeof OrderingKitchenKitchenIdRoute
   OrderingTrackOrderIdRoute: typeof OrderingTrackOrderIdRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/s': {
+      id: '/s'
+      path: '/s'
+      fullPath: '/s'
+      preLoaderRoute: typeof SRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/login': {
       id: '/login'
       path: '/login'
@@ -286,10 +301,10 @@ declare module '@tanstack/react-router' {
     }
     '/s/': {
       id: '/s/'
-      path: '/s'
+      path: '/'
       fullPath: '/s/'
       preLoaderRoute: typeof SIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof SRoute
     }
     '/ordering/': {
       id: '/ordering/'
@@ -314,17 +329,17 @@ declare module '@tanstack/react-router' {
     }
     '/s/payments': {
       id: '/s/payments'
-      path: '/s/payments'
+      path: '/payments'
       fullPath: '/s/payments'
       preLoaderRoute: typeof SPaymentsRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof SRoute
     }
     '/s/logs': {
       id: '/s/logs'
-      path: '/s/logs'
+      path: '/logs'
       fullPath: '/s/logs'
       preLoaderRoute: typeof SLogsRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof SRoute
     }
     '/ordering/cart': {
       id: '/ordering/cart'
@@ -415,16 +430,28 @@ const KRouteChildren: KRouteChildren = {
 
 const KRouteWithChildren = KRoute._addFileChildren(KRouteChildren)
 
+interface SRouteChildren {
+  SLogsRoute: typeof SLogsRoute
+  SPaymentsRoute: typeof SPaymentsRoute
+  SIndexRoute: typeof SIndexRoute
+}
+
+const SRouteChildren: SRouteChildren = {
+  SLogsRoute: SLogsRoute,
+  SPaymentsRoute: SPaymentsRoute,
+  SIndexRoute: SIndexRoute,
+}
+
+const SRouteWithChildren = SRoute._addFileChildren(SRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ARoute: ARouteWithChildren,
   KRoute: KRouteWithChildren,
   LoginRoute: LoginRoute,
+  SRoute: SRouteWithChildren,
   OrderingCartRoute: OrderingCartRoute,
-  SLogsRoute: SLogsRoute,
-  SPaymentsRoute: SPaymentsRoute,
   OrderingIndexRoute: OrderingIndexRoute,
-  SIndexRoute: SIndexRoute,
   OrderingKitchenKitchenIdRoute: OrderingKitchenKitchenIdRoute,
   OrderingTrackOrderIdRoute: OrderingTrackOrderIdRoute,
 }

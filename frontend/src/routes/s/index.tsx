@@ -2,26 +2,22 @@ import { createFileRoute } from '@tanstack/react-router'
 import {
   AlertCircle,
   ArrowRight,
-  Building2,
   DollarSign,
-  FileText,
-  LayoutDashboard,
-  LogOut,
   ShoppingBag,
   Store,
   Users,
   UtensilsCrossed,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { Badge } from '../../components/ui/badge'
-import { Button } from '../../components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from '../../components/ui/card'
+} from '@/components/ui/card'
 
 export const Route = createFileRoute('/s/')({
   component: SuperAdminDashboard,
@@ -160,290 +156,219 @@ function SuperAdminDashboard() {
   }
 
   return (
-    <div className="flex min-h-screen bg-slate-50 font-sans selection:bg-slate-200">
-      {/* Sidebar - Responsive HUD feel */}
-      <aside className="w-24 lg:w-72 bg-white border-r border-slate-200/60 flex flex-col sticky top-0 h-screen z-20">
-        <div className="p-8 border-b border-slate-100/80">
-          <div className="flex items-center gap-4">
-            <div className="p-3 bg-slate-950 rounded-[1.25rem] shadow-lg shadow-slate-200 ring-4 ring-slate-50">
-              <Building2 className="h-6 w-6 text-white" />
-            </div>
-            <div className="hidden lg:block">
-              <h1 className="text-xl font-black tracking-tight text-slate-950">
-                Eateasy
-              </h1>
-              <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">
-                Platform Admin
+    <main className="flex-1 min-w-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:32px_32px]">
+      <div className="p-4 md:p-8 lg:p-12 max-w-[1600px] mx-auto">
+        {/* Header with Title & Action */}
+        <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-8 mb-12">
+          <div>
+            <h2 className="text-4xl lg:text-5xl font-black tracking-tighter text-slate-950 leading-none">
+              Platform <span className="text-slate-300">Overview</span>
+            </h2>
+            <div className="flex items-center gap-2 mt-4">
+              <span className="flex h-2 w-2 rounded-full bg-blue-500" />
+              <p className="text-slate-500 font-bold text-sm tracking-tight">
+                Ecosystem Monitoring Active
               </p>
             </div>
           </div>
+          <div className="flex items-center gap-4">
+            <Button
+              variant="outline"
+              className="rounded-2xl h-12 px-6 font-black uppercase tracking-widest text-[10px] border-slate-200 hover:bg-white shadow-sm bg-white/50 backdrop-blur-sm"
+            >
+              All Malls
+            </Button>
+            <Button className="rounded-2xl h-12 px-6 font-black uppercase tracking-widest text-[10px] bg-slate-950 hover:bg-slate-800 text-white gap-3 shadow-2xl shadow-slate-950/20 group">
+              Settlement Inbox
+              <ArrowRight className="h-4 w-4" />
+            </Button>
+          </div>
         </div>
 
-        <nav className="flex-1 p-4 lg:p-6 space-y-2 mt-4">
-          <NavItem
-            href="/s"
-            icon={<LayoutDashboard />}
-            label="Dashboard"
-            active
-          />
-          <NavItem href="/s/payments" icon={<DollarSign />} label="Payments" />
-          <NavItem href="/s/logs" icon={<FileText />} label="Activity Logs" />
-        </nav>
+        <div className="space-y-12">
+          {/* HUD Stats Area - Standardized Layout */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+            <PrimaryStatCard
+              icon={<UtensilsCrossed className="h-6 w-6 text-orange-600" />}
+              bgColor="bg-orange-50"
+              label="ACTIVE KITCHENS"
+              value={stats.activeKitchens.toString()}
+              subValue="TOTAL ACTIVE UNITS"
+              subColor="text-orange-600"
+            />
 
-        <div className="p-6 border-t border-slate-100/80">
-          <Button variant="destructive">
-            <LogOut className="size-4" />
-            <span className="hidden lg:block">Logout</span>
-          </Button>
-        </div>
-      </aside>
-
-      {/* Main Content Area */}
-      <main className="flex-1 min-w-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:32px_32px]">
-        <div className="p-4 md:p-8 lg:p-12 max-w-[1600px] mx-auto">
-          {/* Header with Title & Action */}
-          <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-8 mb-12">
-            <div>
-              <h2 className="text-4xl lg:text-5xl font-black tracking-tighter text-slate-950 leading-none">
-                Platform <span className="text-slate-300">Overview</span>
-              </h2>
-              <div className="flex items-center gap-2 mt-4">
-                <span className="flex h-2 w-2 rounded-full bg-blue-500" />
-                <p className="text-slate-500 font-bold text-sm tracking-tight">
-                  Ecosystem Monitoring Active
-                </p>
-              </div>
-            </div>
-            <div className="flex items-center gap-4">
-              <Button
-                variant="outline"
-                className="rounded-2xl h-12 px-6 font-black uppercase tracking-widest text-[10px] border-slate-200 hover:bg-white shadow-sm bg-white/50 backdrop-blur-sm"
-              >
-                All Malls
-              </Button>
-              <Button className="rounded-2xl h-12 px-6 font-black uppercase tracking-widest text-[10px] bg-slate-950 hover:bg-slate-800 text-white gap-3 shadow-2xl shadow-slate-950/20 group">
-                Settlement Inbox
-                <ArrowRight className="h-4 w-4" />
-              </Button>
-            </div>
+            <PrimaryStatCard
+              icon={<AlertCircle className="h-6 w-6 text-red-600" />}
+              bgColor="bg-red-50"
+              label="PENDING APPROVALS"
+              value={stats.pendingSettlements.toString()}
+              subValue="AWAITING CONFIRMATION"
+              subColor="text-red-600"
+            />
           </div>
 
-          <div className="space-y-12">
-            {/* HUD Stats Area - Standardized Layout */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
-              <PrimaryStatCard
-                icon={<UtensilsCrossed className="h-6 w-6 text-orange-600" />}
-                bgColor="bg-orange-50"
-                label="ACTIVE KITCHENS"
-                value={stats.activeKitchens.toString()}
-                subValue="TOTAL ACTIVE UNITS"
-                subColor="text-orange-600"
-              />
-
-              <PrimaryStatCard
-                icon={<AlertCircle className="h-6 w-6 text-red-600" />}
-                bgColor="bg-red-50"
-                label="PENDING APPROVALS"
-                value={stats.pendingSettlements.toString()}
-                subValue="AWAITING CONFIRMATION"
-                subColor="text-red-600"
-              />
-            </div>
-
-            {/* Secondary Stats Grid - Standardized with primary cards */}
-            <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">
-              {[
-                {
-                  title: 'Food Courts',
-                  value: stats.totalFoodCourts,
-                  icon: Store,
-                },
-                {
-                  title: 'Kitchens',
-                  value: `${stats.activeKitchens}/${stats.totalKitchens}`,
-                  icon: UtensilsCrossed,
-                },
-                {
-                  title: 'Today Orders',
-                  value: stats.platformOrders.toLocaleString(),
-                  icon: ShoppingBag,
-                },
-                {
-                  title: 'User Base',
-                  value: stats.totalUsers.toLocaleString(),
-                  icon: Users,
-                },
-              ].map((stat) => (
-                <div
-                  key={stat.title}
-                  className="bg-white border border-slate-200/60 p-6 md:p-8 rounded-[2.5rem] shadow-sm flex flex-col justify-between min-h-45"
-                >
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="p-3 bg-slate-50 rounded-2xl shadow-inner shrink-0">
-                      <stat.icon className="h-5 w-5 text-slate-800" />
-                    </div>
-                    <Badge
-                      variant="outline"
-                      className="border-slate-100 font-black text-[9px] tracking-widest text-slate-400 px-3 py-1 shrink-0 uppercase mt-1"
-                    >
-                      {stat.title}
-                    </Badge>
+          {/* Secondary Stats Grid - Standardized with primary cards */}
+          <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">
+            {[
+              {
+                title: 'Food Courts',
+                value: stats.totalFoodCourts,
+                icon: Store,
+              },
+              {
+                title: 'Kitchens',
+                value: `${stats.activeKitchens}/${stats.totalKitchens}`,
+                icon: UtensilsCrossed,
+              },
+              {
+                title: 'Today Orders',
+                value: stats.platformOrders.toLocaleString(),
+                icon: ShoppingBag,
+              },
+              {
+                title: 'User Base',
+                value: stats.totalUsers.toLocaleString(),
+                icon: Users,
+              },
+            ].map((stat) => (
+              <div
+                key={stat.title}
+                className="bg-white border border-slate-200/60 p-6 md:p-8 rounded-[2.5rem] shadow-sm flex flex-col justify-between min-h-45"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <div className="p-3 bg-slate-50 rounded-2xl shadow-inner shrink-0">
+                    <stat.icon className="h-5 w-5 text-slate-800" />
                   </div>
-                  <div>
-                    <p className="text-3xl font-black text-slate-950 tracking-tighter leading-none">
-                      {stat.value}
-                    </p>
-                  </div>
+                  <Badge
+                    variant="outline"
+                    className="border-slate-100 font-black text-[9px] tracking-widest text-slate-400 px-3 py-1 shrink-0 uppercase mt-1"
+                  >
+                    {stat.title}
+                  </Badge>
                 </div>
-              ))}
-            </div>
+                <div>
+                  <p className="text-3xl font-black text-slate-950 tracking-tighter leading-none">
+                    {stat.value}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
 
-            {/* Top Performing Malls */}
-            <Card className="border-slate-200 shadow-xl shadow-slate-200/50 rounded-3xl overflow-hidden">
-              <CardHeader className="p-8 border-b border-slate-50">
+          {/* Top Performing Malls */}
+          <Card className="border-slate-200 shadow-xl shadow-slate-200/50 rounded-3xl overflow-hidden">
+            <CardHeader className="p-8 border-b border-slate-50">
+              <CardTitle className="text-2xl font-black text-slate-900">
+                Top Performing Malls
+              </CardTitle>
+              <CardDescription className="font-bold text-slate-400 uppercase tracking-widest text-[10px]">
+                Ranked by Daily Revenue
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="p-8 pt-4">
+              <div className="space-y-4">
+                {topMalls.map((mall, index) => (
+                  <div
+                    key={mall.id}
+                    className="flex items-center justify-between p-6 rounded-3xl border border-slate-100 bg-slate-50/30 hover:bg-white transition-all"
+                  >
+                    <div className="flex items-center gap-6">
+                      <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-white border border-slate-200 font-black text-slate-900 shadow-sm">
+                        #{index + 1}
+                      </div>
+                      <div>
+                        <p className="font-black text-lg text-slate-900 flex items-center gap-3">
+                          {mall.name}
+                          {getStatusBadge(mall.status)}
+                        </p>
+                        <p className="text-xs font-bold text-slate-400 mt-1 uppercase tracking-widest">
+                          {mall.location} • {mall.foodCourts} COURTS •{' '}
+                          {mall.kitchens} KITCHENS
+                        </p>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <p className="font-black text-xl text-slate-900">
+                        ₹{mall.revenue.toLocaleString()}
+                      </p>
+                      <div className="flex items-center gap-3 text-xs justify-end mt-1">
+                        <span className="font-bold text-slate-400">
+                          {mall.orders} ORD
+                        </span>
+                        <span
+                          className={cn(
+                            'font-black flex items-center gap-1',
+                            mall.growth >= 0
+                              ? 'text-green-600'
+                              : 'text-red-600',
+                          )}
+                        >
+                          {mall.growth >= 0 ? '+' : ''}
+                          {mall.growth}%
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Pending Settlements */}
+          <Card className="border-slate-200 shadow-xl shadow-slate-200/50 rounded-3xl overflow-hidden">
+            <CardHeader className="p-8 border-b border-slate-50 flex flex-row items-center justify-between space-y-0">
+              <div>
                 <CardTitle className="text-2xl font-black text-slate-900">
-                  Top Performing Malls
+                  Pending Settlements
                 </CardTitle>
                 <CardDescription className="font-bold text-slate-400 uppercase tracking-widest text-[10px]">
-                  Ranked by Daily Revenue
+                  Awaiting platforms confirmation
                 </CardDescription>
-              </CardHeader>
-              <CardContent className="p-8 pt-4">
-                <div className="space-y-4">
-                  {topMalls.map((mall, index) => (
-                    <div
-                      key={mall.id}
-                      className="flex items-center justify-between p-6 rounded-3xl border border-slate-100 bg-slate-50/30 hover:bg-white transition-all"
-                    >
-                      <div className="flex items-center gap-6">
-                        <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-white border border-slate-200 font-black text-slate-900 shadow-sm">
-                          #{index + 1}
-                        </div>
-                        <div>
-                          <p className="font-black text-lg text-slate-900 flex items-center gap-3">
-                            {mall.name}
-                            {getStatusBadge(mall.status)}
-                          </p>
-                          <p className="text-xs font-bold text-slate-400 mt-1 uppercase tracking-widest">
-                            {mall.location} • {mall.foodCourts} COURTS •{' '}
-                            {mall.kitchens} KITCHENS
-                          </p>
-                        </div>
+              </div>
+              <Badge className="bg-slate-900 text-white font-black px-4 py-1.5 rounded-full text-xs tracking-widest">
+                {stats.pendingSettlements} PENDING
+              </Badge>
+            </CardHeader>
+            <CardContent className="p-8 pt-4">
+              <div className="space-y-4">
+                {pendingSettlements.map((settlement) => (
+                  <div
+                    key={settlement.id}
+                    className="flex flex-col md:flex-row md:items-center justify-between p-6 rounded-3xl border border-slate-200 bg-white gap-8"
+                  >
+                    <div className="flex items-center gap-6 flex-1">
+                      <div className="flex items-center justify-center w-14 h-14 rounded-2xl bg-slate-900 text-white shadow-xl shadow-slate-900/10">
+                        <DollarSign className="h-6 w-6" />
                       </div>
-                      <div className="text-right">
-                        <p className="font-black text-xl text-slate-900">
-                          ₹{mall.revenue.toLocaleString()}
+                      <div>
+                        <p className="font-black text-lg text-slate-900 flex items-center gap-3">
+                          {settlement.kitchen}
+                          {getStatusBadge(settlement.status)}
                         </p>
-                        <div className="flex items-center gap-3 text-xs justify-end mt-1">
-                          <span className="font-bold text-slate-400">
-                            {mall.orders} ORD
-                          </span>
-                          <span
-                            className={cn(
-                              'font-black flex items-center gap-1',
-                              mall.growth >= 0
-                                ? 'text-green-600'
-                                : 'text-red-600',
-                            )}
-                          >
-                            {mall.growth >= 0 ? '+' : ''}
-                            {mall.growth}%
-                          </span>
-                        </div>
+                        <p className="text-xs font-bold text-slate-400 mt-1 uppercase tracking-widest">
+                          {settlement.mall} • REQUESTED {settlement.days} DAYS
+                          AGO
+                        </p>
                       </div>
                     </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Pending Settlements */}
-            <Card className="border-slate-200 shadow-xl shadow-slate-200/50 rounded-3xl overflow-hidden">
-              <CardHeader className="p-8 border-b border-slate-50 flex flex-row items-center justify-between space-y-0">
-                <div>
-                  <CardTitle className="text-2xl font-black text-slate-900">
-                    Pending Settlements
-                  </CardTitle>
-                  <CardDescription className="font-bold text-slate-400 uppercase tracking-widest text-[10px]">
-                    Awaiting platforms confirmation
-                  </CardDescription>
-                </div>
-                <Badge className="bg-slate-900 text-white font-black px-4 py-1.5 rounded-full text-xs tracking-widest">
-                  {stats.pendingSettlements} PENDING
-                </Badge>
-              </CardHeader>
-              <CardContent className="p-8 pt-4">
-                <div className="space-y-4">
-                  {pendingSettlements.map((settlement) => (
-                    <div
-                      key={settlement.id}
-                      className="flex flex-col md:flex-row md:items-center justify-between p-6 rounded-3xl border border-slate-200 bg-white gap-8"
-                    >
-                      <div className="flex items-center gap-6 flex-1">
-                        <div className="flex items-center justify-center w-14 h-14 rounded-2xl bg-slate-900 text-white shadow-xl shadow-slate-900/10">
-                          <DollarSign className="h-6 w-6" />
-                        </div>
-                        <div>
-                          <p className="font-black text-lg text-slate-900 flex items-center gap-3">
-                            {settlement.kitchen}
-                            {getStatusBadge(settlement.status)}
-                          </p>
-                          <p className="text-xs font-bold text-slate-400 mt-1 uppercase tracking-widest">
-                            {settlement.mall} • REQUESTED {settlement.days} DAYS
-                            AGO
-                          </p>
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-8">
-                        <div className="text-right">
-                          <p className="font-black text-2xl text-slate-900">
-                            ₹{settlement.amount.toLocaleString()}
-                          </p>
-                          <p className="text-[10px] font-black text-slate-300 uppercase tracking-[0.2em] mt-1 text-center">
-                            PAYOUT AMOUNT
-                          </p>
-                        </div>
+                    <div className="flex items-center gap-8">
+                      <div className="text-right">
+                        <p className="font-black text-2xl text-slate-900">
+                          ₹{settlement.amount.toLocaleString()}
+                        </p>
+                        <p className="text-[10px] font-black text-slate-300 uppercase tracking-[0.2em] mt-1 text-center">
+                          PAYOUT AMOUNT
+                        </p>
                       </div>
                     </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-          </div>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
         </div>
-      </main>
-    </div>
-  )
-}
-
-// Reusable Components
-
-function NavItem({
-  href,
-  icon,
-  label,
-  active = false,
-}: {
-  href: string
-  icon: React.ReactNode
-  label: string
-  active?: boolean
-}) {
-  return (
-    <a
-      href={href}
-      className={cn(
-        'flex items-center gap-4 px-5 py-4 rounded-[1.25rem] group',
-        active
-          ? 'bg-slate-950 text-white shadow-xl shadow-slate-200'
-          : 'text-slate-400 hover:bg-slate-50 hover:text-slate-950 border border-transparent hover:border-slate-100',
-      )}
-    >
-      <div className={active ? 'text-white' : 'group-hover:text-slate-950'}>
-        {icon}
       </div>
-      <span className="hidden lg:block uppercase">{label}</span>
-    </a>
+    </main>
   )
 }
 
