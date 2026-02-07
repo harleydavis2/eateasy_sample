@@ -127,14 +127,14 @@ function AuditLogsPage() {
 
   const getActionIcon = (action: string) => {
     if (action.includes('Settlement'))
-      return <DollarSign className="h-5 w-5 text-green-500" />
+      return <DollarSign className="size-5 text-green-500" />
     if (action.includes('Mall') || action.includes('Kitchen'))
-      return <Building className="h-5 w-5 text-blue-500" />
+      return <Building className="size-5 text-blue-500" />
     if (action.includes('Settings'))
-      return <Settings className="h-5 w-5 text-purple-500" />
+      return <Settings className="size-5 text-purple-500" />
     if (action.includes('Login'))
-      return <User className="h-5 w-5 text-red-500" />
-    return <FileText className="h-5 w-5 text-gray-500" />
+      return <User className="size-5 text-red-500" />
+    return <FileText className="size-5 text-gray-500" />
   }
 
   const stats = {
@@ -156,7 +156,7 @@ function AuditLogsPage() {
             </p>
           </div>
           <Button className="w-full md:w-auto">
-            <Download className="mr-2 h-4 w-4" />
+            <Download className="mr-2 size-4" />
             Export Logs
           </Button>
         </div>
@@ -166,7 +166,7 @@ function AuditLogsPage() {
           <Card className="border-l-4 border-l-blue-500">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Total Logs</CardTitle>
-              <FileText className="h-4 w-4 text-blue-500" />
+              <FileText className="size-4 text-blue-500" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold text-blue-600">
@@ -181,7 +181,7 @@ function AuditLogsPage() {
               <CardTitle className="text-sm font-medium">
                 Today's Activity
               </CardTitle>
-              <Clock className="h-4 w-4 text-purple-500" />
+              <Clock className="size-4 text-purple-500" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold text-purple-600">
@@ -196,7 +196,7 @@ function AuditLogsPage() {
               <CardTitle className="text-sm font-medium">
                 Success Rate
               </CardTitle>
-              <CheckCircle2 className="h-4 w-4 text-green-500" />
+              <CheckCircle2 className="size-4 text-green-500" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold text-green-600">
@@ -213,7 +213,7 @@ function AuditLogsPage() {
               <CardTitle className="text-sm font-medium">
                 Errors Today
               </CardTitle>
-              <AlertCircle className="h-4 w-4 text-red-500" />
+              <AlertCircle className="size-4 text-red-500" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold text-red-600">
@@ -227,14 +227,14 @@ function AuditLogsPage() {
         {/* Filters */}
         <div className="flex flex-col md:flex-row gap-4 mb-6">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
             <Input
               placeholder="Search logs by action, user, or entity..."
               className="pl-10"
             />
           </div>
           <Button variant="outline" className="w-full md:w-auto">
-            <Filter className="mr-2 h-4 w-4" />
+            <Filter className="mr-2 size-4" />
             Filters
           </Button>
         </div>
@@ -255,7 +255,7 @@ function AuditLogsPage() {
                   className="flex flex-col md:flex-row md:items-start justify-between p-4 rounded-lg border bg-gray-50 gap-4"
                 >
                   <div className="flex items-start gap-4 flex-1">
-                    <div className="flex items-center justify-center w-12 h-12 rounded-lg bg-blue-100">
+                    <div className="flex items-center justify-center size-12 rounded-lg bg-blue-100">
                       {getActionIcon(log.action)}
                     </div>
                     <div className="flex-1 min-w-0">
@@ -267,11 +267,11 @@ function AuditLogsPage() {
                       <p className="text-sm mb-2">{log.details}</p>
                       <div className="flex flex-wrap gap-4 text-xs text-gray-500">
                         <span className="flex items-center gap-1">
-                          <User className="h-3 w-3" />
+                          <User className="size-3" />
                           {log.user}
                         </span>
                         <span className="flex items-center gap-1">
-                          <Clock className="h-3 w-3" />
+                          <Clock className="size-3" />
                           {log.timestamp}
                         </span>
                         <span>IP: {log.ip}</span>

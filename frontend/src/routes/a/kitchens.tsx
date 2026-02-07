@@ -145,7 +145,7 @@ function KitchensPage() {
                 <p className="text-sm font-medium text-gray-600">
                   Total Kitchens
                 </p>
-                <UtensilsCrossed className="h-5 w-5 text-purple-500" />
+                <UtensilsCrossed className="size-5 text-purple-500" />
               </div>
               <p className="text-4xl font-bold">{stats.totalKitchens}</p>
               <p className="text-xs text-gray-500 mt-2">
@@ -160,7 +160,7 @@ function KitchensPage() {
                 <p className="text-sm font-medium text-gray-600">
                   Total Revenue
                 </p>
-                <DollarSign className="h-5 w-5 text-green-500" />
+                <DollarSign className="size-5 text-green-500" />
               </div>
               <p className="text-4xl font-bold">
                 {formatCurrency(stats.totalRevenue)}
@@ -175,7 +175,7 @@ function KitchensPage() {
                 <p className="text-sm font-medium text-gray-600">
                   Total Orders
                 </p>
-                <ShoppingBag className="h-5 w-5 text-orange-500" />
+                <ShoppingBag className="size-5 text-orange-500" />
               </div>
               <p className="text-4xl font-bold">{stats.totalOrders}</p>
               <p className="text-xs text-gray-500 mt-2">Across all kitchens</p>
@@ -186,7 +186,7 @@ function KitchensPage() {
             <CardContent className="p-6">
               <div className="flex items-center justify-between mb-2">
                 <p className="text-sm font-medium text-gray-600">Avg Revenue</p>
-                <TrendingUp className="h-5 w-5 text-blue-500" />
+                <TrendingUp className="size-5 text-blue-500" />
               </div>
               <p className="text-4xl font-bold">
                 {formatCurrency(stats.avgRevenue)}
@@ -199,7 +199,7 @@ function KitchensPage() {
         {/* Search */}
         <div className="mb-6">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-5 text-gray-400" />
             <Input
               placeholder="Search kitchens by name, manager, or food court..."
               className="pl-10"
@@ -314,7 +314,7 @@ function KitchenActionsMenu({ kitchen }: { kitchen: any }) {
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
+          <Button variant="ghost" size="sm" className="size-8 p-0">
             <MoreVertical className="size-4" />
           </Button>
         </DropdownMenuTrigger>

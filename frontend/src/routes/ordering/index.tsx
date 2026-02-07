@@ -61,7 +61,7 @@ function OrderingPage() {
     return (
       <div className="container mx-auto px-4 py-8">
         <div className="flex flex-col items-center justify-center min-h-100 space-y-4">
-          <div className="w-16 h-16 rounded-full bg-destructive/10 flex items-center justify-center">
+          <div className="size-16 rounded-full bg-destructive/10 flex items-center justify-center">
             <InfoIcon className="size-8" />
           </div>
           <div className="text-center">
@@ -139,7 +139,7 @@ function OrderingPage() {
       {/* All Kitchens */}
       <div className="space-y-4">
         <div className="flex items-center gap-2">
-          <ChefHat className="h-5 w-5 text-primary" />
+          <ChefHat className="size-5 text-primary" />
           <h2 className="text-2xl font-bold">All Kitchens</h2>
           <Badge variant="secondary" className="ml-2">
             {allKitchens.length} Available
@@ -207,7 +207,7 @@ function KitchenCard({
           {/* Stats Row */}
           <div className="flex items-center justify-between text-sm">
             <div className="flex items-center gap-1 text-muted-foreground">
-              <Clock className="w-4 h-4" />
+              <Clock className="size-4" />
               <span>{kitchen.prepTime}</span>
             </div>
           </div>

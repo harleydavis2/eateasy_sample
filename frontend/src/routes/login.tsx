@@ -115,12 +115,12 @@ function LoginPage() {
               >
                 {loading ? (
                   <>
-                    <span className="h-4 w-4 rounded-full border-2 border-white border-t-transparent" />
+                    <span className="size-4 rounded-full border-2 border-white border-t-transparent" />
                     Checking credentials...
                   </>
                 ) : (
                   <>
-                    <Lock className="w-4 h-4" />
+                    <Lock className="size-4" />
                     <span className="font-bold">Sign In</span>
                   </>
                 )}
@@ -134,7 +134,7 @@ function LoginPage() {
             className="text-slate-400 bg-slate-100 font-bold flex items-center justify-center gap-2 mx-auto px-4 py-2 rounded-full"
             onClick={() => navigate({ to: '/' })}
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft className="size-4" />
             Return to Home
           </button>
         </div>

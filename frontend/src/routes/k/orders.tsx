@@ -71,7 +71,7 @@ function KitchenOrdersPage() {
               Orders <span className="text-slate-300">Queue</span>
             </h2>
             <div className="flex items-center gap-2 mt-2">
-              <span className="flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              <span className="flex size-1.5 rounded-full bg-emerald-500" />
               <p className="text-slate-500 font-bold text-[10px] md:text-xs tracking-tight uppercase">
                 Live Synchronized
               </p>
@@ -184,7 +184,7 @@ function KitchenOrdersPage() {
           <TabsContent value="history">
             <div className="flex flex-col items-center justify-center py-32 bg-white/50 backdrop-blur-sm border-2 border-dashed border-slate-200 rounded-[3rem] text-center">
               <div className="p-6 bg-slate-50 rounded-full mb-6">
-                <Clock className="h-12 w-12 text-slate-300" />
+                <Clock className="size-12 text-slate-300" />
               </div>
               <h3 className="text-2xl font-black text-slate-900 tracking-tight">
                 Archive Empty
@@ -324,7 +324,7 @@ function OrderCard({
               </span>
               <div
                 className={cn(
-                  'h-2 w-2 rounded-full ring-4',
+                  'size-2 rounded-full ring-4',
                   color === 'blue'
                     ? 'bg-blue-500 ring-blue-50'
                     : color === 'orange'
@@ -390,7 +390,7 @@ function OrderCard({
             </Button>
           ) : (
             <div className="bg-emerald-50/80 backdrop-blur-sm h-12 md:h-14 px-4 rounded-[1.25rem] flex items-center justify-center gap-2 border border-emerald-100/50">
-              <Check className="h-4 w-4 text-emerald-600 stroke-3 shrink-0" />
+              <Check className="size-4 text-emerald-600 stroke-3 shrink-0" />
               <span className="text-[9px] md:text-[10px] font-black text-emerald-700 uppercase tracking-widest truncate">
                 Handed Over
               </span>

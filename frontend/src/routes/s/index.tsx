@@ -166,7 +166,7 @@ function SuperAdminDashboard() {
               Platform Overview
             </h2>
             <div className="flex items-center gap-2 mt-4">
-              <span className="flex h-2 w-2 rounded-full bg-blue-500" />
+              <span className="flex size-2 rounded-full bg-blue-500" />
               <p className="text-slate-500 font-bold text-sm tracking-tight">
                 Ecosystem Monitoring Active
               </p>
@@ -181,7 +181,7 @@ function SuperAdminDashboard() {
             </Button>
             <Button className="rounded-2xl h-12 px-6 font-black uppercase tracking-widest text-[10px] bg-slate-950 hover:bg-slate-800 text-white gap-3 shadow-2xl shadow-slate-950/20 group">
               Settlement Inbox
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="size-4" />
             </Button>
           </div>
         </div>
@@ -190,7 +190,7 @@ function SuperAdminDashboard() {
           {/* HUD Stats Area - Standardized Layout */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
             <PrimaryStatCard
-              icon={<UtensilsCrossed className="h-6 w-6 text-orange-600" />}
+              icon={<UtensilsCrossed className="size-6 text-orange-600" />}
               bgColor="bg-orange-50"
               label="ACTIVE KITCHENS"
               value={stats.activeKitchens.toString()}
@@ -199,7 +199,7 @@ function SuperAdminDashboard() {
             />
 
             <PrimaryStatCard
-              icon={<AlertCircle className="h-6 w-6 text-red-600" />}
+              icon={<AlertCircle className="size-6 text-red-600" />}
               bgColor="bg-red-50"
               label="PENDING APPROVALS"
               value={stats.pendingSettlements.toString()}
@@ -238,7 +238,7 @@ function SuperAdminDashboard() {
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="p-3 bg-slate-50 rounded-2xl shadow-inner shrink-0">
-                    <stat.icon className="h-5 w-5 text-slate-800" />
+                    <stat.icon className="size-5 text-slate-800" />
                   </div>
                   <Badge
                     variant="outline"
@@ -274,7 +274,7 @@ function SuperAdminDashboard() {
                     className="flex items-center justify-between p-6 rounded-3xl border border-slate-100 bg-slate-50/30 hover:bg-white transition-all"
                   >
                     <div className="flex items-center gap-6">
-                      <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-white border border-slate-200 font-black text-slate-900 shadow-sm">
+                      <div className="flex items-center justify-center size-12 rounded-2xl bg-white border border-slate-200 font-black text-slate-900 shadow-sm">
                         #{index + 1}
                       </div>
                       <div>
@@ -338,8 +338,8 @@ function SuperAdminDashboard() {
                     className="flex flex-col md:flex-row md:items-center justify-between p-6 rounded-3xl border border-slate-200 bg-white gap-8"
                   >
                     <div className="flex items-center gap-6 flex-1">
-                      <div className="flex items-center justify-center w-14 h-14 rounded-2xl bg-slate-900 text-white shadow-xl shadow-slate-900/10">
-                        <DollarSign className="h-6 w-6" />
+                      <div className="flex items-center justify-center size-14 rounded-2xl bg-slate-900 text-white shadow-xl shadow-slate-900/10">
+                        <DollarSign className="size-6" />
                       </div>
                       <div>
                         <p className="font-black text-lg text-slate-900 flex items-center gap-3">

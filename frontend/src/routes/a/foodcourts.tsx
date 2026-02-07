@@ -94,7 +94,7 @@ function FoodCourtsPage() {
                 <p className="text-sm font-medium text-card-foreground/80">
                   Total Food Courts
                 </p>
-                <Store className="h-5 w-5 text-blue-500" />
+                <Store className="size-5 text-blue-500" />
               </div>
               <p className="text-4xl font-bold text-card-foreground">
                 {stats.totalFoodCourts}
@@ -111,7 +111,7 @@ function FoodCourtsPage() {
                 <p className="text-sm font-medium text-gray-600">
                   Overall Occupancy
                 </p>
-                <UsersIcon className="h-5 w-5 text-purple-500" />
+                <UsersIcon className="size-5 text-purple-500" />
               </div>
               <p className="text-4xl font-bold">{stats.overallOccupancy}%</p>
               <p className="text-xs text-gray-500 mt-2">
@@ -126,7 +126,7 @@ function FoodCourtsPage() {
                 <p className="text-sm font-medium text-gray-600">
                   Total Kitchens
                 </p>
-                <UtensilsCrossed className="h-5 w-5 text-orange-500" />
+                <UtensilsCrossed className="size-5 text-orange-500" />
               </div>
               <p className="text-4xl font-bold">{stats.totalKitchens}</p>
               <p className="text-xs text-gray-500 mt-2">
@@ -141,7 +141,7 @@ function FoodCourtsPage() {
                 <p className="text-sm font-medium text-gray-600">
                   Total Revenue
                 </p>
-                <TrendingUp className="h-5 w-5 text-green-500" />
+                <TrendingUp className="size-5 text-green-500" />
               </div>
               <p className="text-4xl font-bold">
                 {formatCurrency(stats.totalRevenue)}
@@ -154,7 +154,7 @@ function FoodCourtsPage() {
         {/* Search */}
         <div className="mb-6">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-5 text-gray-400" />
             <Input
               placeholder="Search food courts by name or location..."
               className="pl-10"
@@ -169,8 +169,8 @@ function FoodCourtsPage() {
               <CardContent className="p-6">
                 <div className="flex items-start justify-between mb-4">
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-                      <Store className="h-6 w-6 text-blue-600" />
+                    <div className="size-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                      <Store className="size-6 text-blue-600" />
                     </div>
                     <div>
                       <div className="flex items-center gap-2 mb-1">

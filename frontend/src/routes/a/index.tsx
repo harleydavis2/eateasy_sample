@@ -28,7 +28,7 @@ function AdminDashboard() {
             Operations Overview
           </h2>
           <Badge variant="outline" className="flex items-center gap-2 mt-4">
-            <span className="flex h-2 w-2 rounded-full bg-emerald-500" />
+            <span className="flex size-2 rounded-full bg-emerald-500" />
             <p className="text-slate-500 font-bold text-sm tracking-tight">
               Facility Monitoring Active
             </p>

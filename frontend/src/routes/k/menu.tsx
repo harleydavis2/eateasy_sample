@@ -103,7 +103,7 @@ function KitchenMenuPage() {
         {/* Search and Filter Bar */}
         <div className="flex flex-col md:flex-row gap-6 mb-12">
           <div className="flex-1 relative">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-5 text-slate-400" />
             <Input
               placeholder="Search catalog by name or keyword..."
               className="pl-12 h-14 rounded-2xl border-slate-200 bg-white shadow-sm focus:ring-0"
@@ -113,7 +113,7 @@ function KitchenMenuPage() {
             variant="outline"
             className="h-14 rounded-2xl px-6 border-slate-200 gap-3 font-bold text-slate-600"
           >
-            <Filter className="h-4 w-4" />
+            <Filter className="size-4" />
             Advanced Filters
           </Button>
         </div>
@@ -147,7 +147,7 @@ function KitchenMenuPage() {
               {/* Background Section */}
               <div className="relative h-48 bg-slate-100 flex items-center justify-center overflow-hidden">
                 <div className="flex flex-col items-center gap-2 opacity-20">
-                  <ChefHat className="h-12 w-12 text-slate-900" />
+                  <ChefHat className="size-12 text-slate-900" />
                   <span className="font-black uppercase tracking-[0.2em] text-[10px] text-slate-900">
                     Catalogue
                   </span>

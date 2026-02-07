@@ -181,14 +181,14 @@ function PaymentsPage() {
               Settlements <span className="text-slate-300">Treasury</span>
             </h2>
             <div className="flex items-center gap-2 mt-4">
-              <span className="flex h-2 w-2 rounded-full bg-emerald-500" />
+              <span className="flex size-2 rounded-full bg-emerald-500" />
               <p className="text-slate-500 font-bold text-sm tracking-tight">
                 Active Financial Control Active
               </p>
             </div>
           </div>
           <Button className="h-12 md:h-14 px-6 md:px-8 rounded-[1.25rem] bg-slate-950 hover:bg-slate-800 text-white font-black uppercase tracking-widest text-[9px] md:text-[10px] shadow-2xl shadow-slate-950/20 gap-3 group shrink-0">
-            <Download className="h-4 w-4" />
+            <Download className="size-4" />
             Consolidated Export
           </Button>
         </div>
@@ -236,7 +236,7 @@ function PaymentsPage() {
           {/* Search & Filter */}
           <div className="flex flex-col md:flex-row gap-6">
             <div className="relative flex-1">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-5 text-slate-400" />
               <input
                 placeholder="Global financial search (Unit, ID, Merchant)..."
                 className="w-full pl-12 h-14 rounded-2xl border border-slate-200 bg-white shadow-sm focus:ring-0 font-medium text-slate-600 outline-none"
@@ -246,7 +246,7 @@ function PaymentsPage() {
               variant="outline"
               className="h-14 rounded-2xl px-6 border-slate-200 gap-3 font-bold text-slate-600"
             >
-              <Filter className="h-4 w-4" />
+              <Filter className="size-4" />
               Advanced Filters
             </Button>
           </div>
@@ -276,8 +276,8 @@ function PaymentsPage() {
                     className="flex flex-col lg:flex-row lg:items-center justify-between p-10 hover:bg-slate-50/50 gap-8"
                   >
                     <div className="flex items-start gap-8 flex-1">
-                      <div className="flex items-center justify-center w-16 h-16 rounded-3xl bg-slate-900 text-white shadow-xl shadow-slate-900/20 shrink-0">
-                        <DollarSign className="h-8 w-8" />
+                      <div className="flex items-center justify-center size-16 rounded-3xl bg-slate-900 text-white shadow-xl shadow-slate-900/20 shrink-0">
+                        <DollarSign className="size-8" />
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-4 mb-3 flex-wrap">
@@ -294,11 +294,11 @@ function PaymentsPage() {
                         </div>
                         <div className="flex flex-wrap gap-6 text-[10px] font-black uppercase tracking-widest text-slate-400 mb-4">
                           <span className="flex items-center gap-2">
-                            <Building className="h-3 w-3" />
+                            <Building className="size-3" />
                             {settlement.mall}
                           </span>
                           <span className="flex items-center gap-2">
-                            <Calendar className="h-3 w-3" />
+                            <Calendar className="size-3" />
                             {settlement.daysAgo} Days Aging
                           </span>
                         </div>
@@ -348,8 +348,8 @@ function PaymentsPage() {
                     className="flex flex-col md:flex-row md:items-center justify-between p-8 hover:bg-slate-50/30 gap-8"
                   >
                     <div className="flex items-center gap-8 flex-1">
-                      <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-slate-50 text-slate-400 grayscale">
-                        <CheckCircle2 className="h-6 w-6" />
+                      <div className="flex items-center justify-center size-12 rounded-2xl bg-slate-50 text-slate-400 grayscale">
+                        <CheckCircle2 className="size-6" />
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-4 mb-2 flex-wrap">

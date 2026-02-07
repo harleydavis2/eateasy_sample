@@ -141,7 +141,7 @@ function KitchenMenuPage() {
         <div className="max-w-3xl mx-auto flex h-14 items-center px-4">
           <Link to="/ordering" className="-ml-2">
             <Button variant="ghost" size="icon">
-              <ArrowLeft className="h-5 w-5" />
+              <ArrowLeft className="size-5" />
               <span className="sr-only">Back to ordering</span>
             </Button>
           </Link>
@@ -248,11 +248,11 @@ function KitchenMenuPage() {
 
                         {/* Image and Add Button */}
                         <div className="relative shrink-0">
-                          <div className="h-24 w-24 rounded-lg bg-muted flex items-center justify-center">
+                          <div className="size-24 rounded-lg bg-muted flex items-center justify-center">
                             {item.type === 'VEG' || item.type === 'VEGAN' ? (
-                              <Utensils className="h-8 w-8 text-muted-foreground" />
+                              <Utensils className="size-8 text-muted-foreground" />
                             ) : (
-                              <Flame className="h-8 w-8 text-muted-foreground" />
+                              <Flame className="size-8 text-muted-foreground" />
                             )}
                           </div>
                           <Button
@@ -296,7 +296,7 @@ function KitchenMenuPage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="font-semibold">View Cart</span>
-                  <ShoppingBag className="h-5 w-5" />
+                  <ShoppingBag className="size-5" />
                 </div>
               </div>
             </Button>

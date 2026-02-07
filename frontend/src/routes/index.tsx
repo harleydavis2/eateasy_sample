@@ -24,7 +24,7 @@ function HomePage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-4xl">
           <ActionCard
             href="/ordering"
-            icon={<ShoppingBag className="w-8 h-8" />}
+            icon={<ShoppingBag className="size-8" />}
             title="Customer Access"
             description="Start ordering food from your favorite kitchens."
             color="text-blue-600"
@@ -32,7 +32,7 @@ function HomePage() {
           />
           <ActionCard
             href="/login"
-            icon={<Lock className="w-8 h-8" />}
+            icon={<Lock className="size-8" />}
             title="Staff Login"
             description="Access for Kitchen Staff, Mall Admin, and Platform Admin."
             color="text-indigo-600"
@@ -85,7 +85,7 @@ function ActionCard({
 
       <div className="flex items-center text-sm font-bold uppercase tracking-widest text-slate-900">
         <span>Proceed</span>
-        <ArrowRight className="ml-2 w-4 h-4 opacity-100" />
+        <ArrowRight className="ml-2 size-4 opacity-100" />
       </div>
     </Link>
   )
