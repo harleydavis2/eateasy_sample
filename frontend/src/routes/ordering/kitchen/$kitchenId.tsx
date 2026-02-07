@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link } from '@tanstack/react-router'
 import {
   ArrowLeft,
   Clock,
@@ -6,124 +6,124 @@ import {
   Search,
   ShoppingBag,
   Utensils,
-} from "lucide-react";
-import { useState } from "react";
-import { FoodTypeLogo } from "@/components/food-type-logo";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Separator } from "@/components/ui/separator";
-import { formatCurrency } from "@/lib/format";
-import type { MenuItem } from "@/lib/types";
-import { useCartStore } from "@/store/cartStore";
+} from 'lucide-react'
+import { useState } from 'react'
+import { FoodTypeLogo } from '@/components/food-type-logo'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import { Separator } from '@/components/ui/separator'
+import { formatCurrency } from '@/lib/format'
+import type { MenuItem } from '@/lib/types'
+import { useCartStore } from '@/store/cartStore'
 
-export const Route = createFileRoute("/ordering/kitchen/$kitchenId")({
+export const Route = createFileRoute('/ordering/kitchen/$kitchenId')({
   component: KitchenMenuPage,
-});
+})
 
 function KitchenMenuPage() {
-  const { kitchenId } = Route.useParams();
-  const store = useCartStore();
+  const { kitchenId } = Route.useParams()
+  const store = useCartStore()
 
   // Mock Data
   const kitchen = {
     id: kitchenId,
-    name: "The Spice Garden",
-    time: "25-30 min",
-    cuisines: ["North Indian", "Chinese", "Biryani"],
-    location: "2nd Floor, Food Court",
+    name: 'The Spice Garden',
+    time: '25-30 min',
+    cuisines: ['North Indian', 'Chinese', 'Biryani'],
+    location: '2nd Floor, Food Court',
     description:
-      "Authentic flavors from the heart of India, served with love and passion.",
+      'Authentic flavors from the heart of India, served with love and passion.',
     isVeg: false,
-    foodCourtId: "12345",
-  };
+    foodCourtId: '12345',
+  }
 
   const sections: { id: string; title: string; items: MenuItem[] }[] = [
     {
-      id: "recommended",
-      title: "Recommended",
+      id: 'recommended',
+      title: 'Recommended',
       items: [
         {
-          id: "1",
-          name: "Butter Chicken",
+          id: '1',
+          name: 'Butter Chicken',
           price: 340,
-          description: "Creamy tomato gravy with tender chicken pieces",
-          type: "NON_VEG",
+          description: 'Creamy tomato gravy with tender chicken pieces',
+          type: 'NON_VEG',
           kitchenId: kitchen.id,
           isAvailable: true,
         },
         {
-          id: "2",
-          name: "Paneer Tikka Masala",
+          id: '2',
+          name: 'Paneer Tikka Masala',
           price: 290,
-          description: "Grilled paneer cubes in spicy gravy",
-          type: "VEG",
+          description: 'Grilled paneer cubes in spicy gravy',
+          type: 'VEG',
           kitchenId: kitchen.id,
           isAvailable: true,
         },
         {
-          id: "230",
-          name: "Egg Curry",
+          id: '230',
+          name: 'Egg Curry',
           price: 300,
-          description: "Spicy egg curry with potatoes",
-          type: "EGG",
+          description: 'Spicy egg curry with potatoes',
+          type: 'EGG',
           kitchenId: kitchen.id,
           isAvailable: true,
         },
       ],
     },
     {
-      id: "starters",
-      title: "Starters",
+      id: 'starters',
+      title: 'Starters',
       items: [
         {
-          id: "3",
-          name: "Chicken 65",
+          id: '3',
+          name: 'Chicken 65',
           price: 260,
-          description: "Spicy deep fried chicken chunks",
-          type: "NON_VEG",
+          description: 'Spicy deep fried chicken chunks',
+          type: 'NON_VEG',
           kitchenId: kitchen.id,
           isAvailable: true,
         },
         {
-          id: "4",
-          name: "Veg Manchurian",
+          id: '4',
+          name: 'Veg Manchurian',
           price: 220,
-          description: "Indo-Chinese favorite",
-          type: "VEG",
+          description: 'Indo-Chinese favorite',
+          type: 'VEG',
           kitchenId: kitchen.id,
           isAvailable: true,
         },
       ],
     },
     {
-      id: "breads",
-      title: "Breads",
+      id: 'breads',
+      title: 'Breads',
       items: [
         {
-          id: "5",
-          name: "Butter Naan",
+          id: '5',
+          name: 'Butter Naan',
           price: 45,
-          description: "Soft leavened bread with butter",
-          type: "VEG",
+          description: 'Soft leavened bread with butter',
+          type: 'VEG',
           kitchenId: kitchen.id,
           isAvailable: true,
         },
         {
-          id: "6",
-          name: "Garlic Naan",
+          id: '6',
+          name: 'Garlic Naan',
           price: 55,
-          description: "Naan topped with minced garlic",
-          type: "VEG",
+          description: 'Naan topped with minced garlic',
+          type: 'VEG',
           kitchenId: kitchen.id,
           isAvailable: true,
         },
       ],
     },
-  ];
+  ]
 
-  const [activeCategory, setActiveCategory] = useState(sections[0].id);
+  const [activeCategory, setActiveCategory] = useState(sections[0].id)
 
   const handleAdd = (item: MenuItem) => {
     store.addItem(item, {
@@ -131,8 +131,8 @@ function KitchenMenuPage() {
       foodCourtId: kitchen.foodCourtId,
       isOpen: true,
       name: kitchen.name,
-    });
-  };
+    })
+  }
 
   return (
     <div className="min-h-screen w-full container">
@@ -164,7 +164,7 @@ function KitchenMenuPage() {
                   {kitchen.name}
                 </h1>
                 <p className="text-sm text-muted-foreground">
-                  {kitchen.cuisines.join(" • ")}
+                  {kitchen.cuisines.join(' • ')}
                 </p>
                 <p className="text-xs text-muted-foreground">
                   {kitchen.location}
@@ -196,7 +196,7 @@ function KitchenMenuPage() {
               {sections.map((section) => (
                 <Button
                   key={section.id}
-                  variant={activeCategory === section.id ? "default" : "ghost"}
+                  variant={activeCategory === section.id ? 'default' : 'ghost'}
                   size="sm"
                   onClick={() => setActiveCategory(section.id)}
                   className="whitespace-nowrap"
@@ -249,7 +249,7 @@ function KitchenMenuPage() {
                         {/* Image and Add Button */}
                         <div className="relative shrink-0">
                           <div className="h-24 w-24 rounded-lg bg-muted flex items-center justify-center">
-                            {item.type === "VEG" || item.type === "VEGAN" ? (
+                            {item.type === 'VEG' || item.type === 'VEGAN' ? (
                               <Utensils className="h-8 w-8 text-muted-foreground" />
                             ) : (
                               <Flame className="h-8 w-8 text-muted-foreground" />
@@ -304,5 +304,5 @@ function KitchenMenuPage() {
         </div>
       )}
     </div>
-  );
+  )
 }

@@ -1,4 +1,4 @@
-export type FoodType = "VEG" | "NON_VEG" | "EGG" | "VEGAN"
+export type FoodType = 'VEG' | 'NON_VEG' | 'EGG' | 'VEGAN'
 
 export interface Kitchen {
   id: string
