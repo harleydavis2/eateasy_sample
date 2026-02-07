@@ -16,7 +16,8 @@ import { Input } from '@/components/ui/input'
 import { Separator } from '@/components/ui/separator'
 import { formatCurrency } from '@/lib/format'
 import type { MenuItem } from '@/lib/types'
-import { useCartStore } from '@/store/cartStore'
+import { useStore } from '@tanstack/react-store'
+import { cartStore, cartActions } from '@/store/cartStore'
 
 export const Route = createFileRoute('/ordering/kitchen/$kitchenId')({
   component: KitchenMenuPage,
@@ -24,7 +25,7 @@ export const Route = createFileRoute('/ordering/kitchen/$kitchenId')({
 
 function KitchenMenuPage() {
   const { kitchenId } = Route.useParams()
-  const store = useCartStore()
+  const cartItems = useStore(cartStore, (state) => state.items) ?? []
 
   // Mock Data
   const kitchen = {
@@ -126,7 +127,7 @@ function KitchenMenuPage() {
   const [activeCategory, setActiveCategory] = useState(sections[0].id)
 
   const handleAdd = (item: MenuItem) => {
-    store.addItem(item, {
+    cartActions.addItem(item, {
       id: kitchen.id,
       foodCourtId: kitchen.foodCourtId,
       isOpen: true,
@@ -278,17 +279,17 @@ function KitchenMenuPage() {
       </main>
 
       {/* Floating Cart Button */}
-      {store.items.length && (
+      {cartItems?.length > 0 && (
         <div className="fixed bottom-6 left-4 right-4 max-w-3xl mx-auto z-50">
           <Link to="/ordering/cart">
             <Button size="lg" className="w-full h-14 shadow-2xl">
               <div className="flex w-full items-center justify-between">
                 <div className="flex flex-col items-start gap-0.5">
                   <span className="text-xs opacity-80">
-                    {store.items.length} ITEMS
+                    {cartItems.length} ITEMS
                   </span>
                   <span className="text-base font-semibold">
-                    {formatCurrency(store.getTotal() + 40)}
+                    {formatCurrency(cartActions.getTotal() + 40)}
                     <span className="ml-1 text-xs font-normal opacity-70">
                       + GST
                     </span>

@@ -23,32 +23,33 @@ import {
 } from '@/components/ui/empty'
 import { Separator } from '@/components/ui/separator'
 import { formatCurrency } from '@/lib/format'
-import { useCartStore } from '@/store/cartStore'
+import { useStore } from '@tanstack/react-store'
+import { cartStore, cartActions } from '@/store/cartStore'
 
 export const Route = createFileRoute('/ordering/cart')({
   component: CartPage,
 })
 
 function CartPage() {
-  const store = useCartStore()
+  const cartItems = useStore(cartStore, (state) => state.items) ?? []
 
   const updateQuantity = (id: string, delta: number) => {
-    const item = store.items.find((item) => item.id === id)
+    const item = cartItems.find((item) => item.id === id)
     if (item) {
       const newQuantity = Math.max(0, item.quantity + delta)
-      store.updateQuantity(id, newQuantity)
+      cartActions.updateQuantity(id, newQuantity)
     }
   }
 
   const removeItem = (id: string) => {
-    store.removeItem(id)
+    cartActions.removeItem(id)
   }
 
-  const subtotal = store.getTotal()
+  const subtotal = cartActions.getTotal()
   const tax = subtotal * 0.05
   const platformFee = subtotal ? 40 : 0
   const total = subtotal + tax + platformFee
-  const itemCount = store.items?.reduce((acc, i) => acc + i.quantity, 0) ?? 0
+  const itemCount = cartItems?.reduce((acc, i) => acc + i.quantity, 0) ?? 0
 
   return (
     <div className="min-h-screen w-full bg-background">
@@ -71,7 +72,7 @@ function CartPage() {
       </header>
 
       <main className="max-w-3xl mx-auto px-4 py-8 pb-32">
-        {!store.items || store.items.length === 0 ? (
+        {!cartItems || cartItems.length === 0 ? (
           <Empty className="border">
             <EmptyHeader>
               <EmptyMedia variant="icon">
@@ -94,7 +95,7 @@ function CartPage() {
           <div className="space-y-8">
             {/* Cart Items */}
             <div className="space-y-4">
-              {store.items.map((item) => (
+              {cartItems.map((item) => (
                 <Card key={item.id} className="overflow-hidden">
                   <CardContent className="flex gap-4">
                     <div className="size-24 bg-muted rounded-2xl flex items-center justify-center border">
@@ -186,7 +187,7 @@ function CartPage() {
       </main>
 
       {/* Footer Checkout Bar */}
-      {store.items && store.items.length > 0 && (
+      {cartItems && cartItems.length > 0 && (
         <div className="fixed bottom-0 left-0 right-0 bg-card border-t p-6 shadow-2xl z-20">
           <div className="max-w-3xl mx-auto flex items-center justify-between gap-8">
             <div className="hidden sm:block">
