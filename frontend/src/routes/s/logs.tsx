@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from '@tanstack/react-router'
 import {
   AlertCircle,
   Building,
@@ -12,137 +12,137 @@ import {
   Search,
   Settings,
   User,
-} from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+} from 'lucide-react'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+} from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
 
-export const Route = createFileRoute("/s/logs")({
+export const Route = createFileRoute('/s/logs')({
   component: AuditLogsPage,
-});
+})
 
 function AuditLogsPage() {
   const logs = [
     {
-      id: "log1",
-      timestamp: "2026-02-04 22:45:30",
-      user: "admin@eateasy.com",
-      action: "Approved Settlement",
-      entity: "Settlement #S-1234",
-      details: "Approved ₹45,230 payout to Burger House",
-      status: "success",
-      ip: "192.168.1.100",
+      id: 'log1',
+      timestamp: '2026-02-04 22:45:30',
+      user: 'admin@eateasy.com',
+      action: 'Approved Settlement',
+      entity: 'Settlement #S-1234',
+      details: 'Approved ₹45,230 payout to Burger House',
+      status: 'success',
+      ip: '192.168.1.100',
     },
     {
-      id: "log2",
-      timestamp: "2026-02-04 22:30:15",
-      user: "admin@eateasy.com",
-      action: "Created Mall",
-      entity: "Phoenix Mall",
-      details: "Added new mall in Mumbai with 4 food courts",
-      status: "success",
-      ip: "192.168.1.100",
+      id: 'log2',
+      timestamp: '2026-02-04 22:30:15',
+      user: 'admin@eateasy.com',
+      action: 'Created Mall',
+      entity: 'Phoenix Mall',
+      details: 'Added new mall in Mumbai with 4 food courts',
+      status: 'success',
+      ip: '192.168.1.100',
     },
     {
-      id: "log3",
-      timestamp: "2026-02-04 22:15:45",
-      user: "system",
-      action: "Auto Settlement",
-      entity: "Settlement #S-1233",
-      details: "Automatically processed ₹12,500 payout",
-      status: "success",
-      ip: "system",
+      id: 'log3',
+      timestamp: '2026-02-04 22:15:45',
+      user: 'system',
+      action: 'Auto Settlement',
+      entity: 'Settlement #S-1233',
+      details: 'Automatically processed ₹12,500 payout',
+      status: 'success',
+      ip: 'system',
     },
     {
-      id: "log4",
-      timestamp: "2026-02-04 22:00:20",
-      user: "admin@eateasy.com",
-      action: "Rejected Settlement",
-      entity: "Settlement #S-1232",
-      details: "Rejected ₹8,900 payout - Insufficient documentation",
-      status: "warning",
-      ip: "192.168.1.100",
+      id: 'log4',
+      timestamp: '2026-02-04 22:00:20',
+      user: 'admin@eateasy.com',
+      action: 'Rejected Settlement',
+      entity: 'Settlement #S-1232',
+      details: 'Rejected ₹8,900 payout - Insufficient documentation',
+      status: 'warning',
+      ip: '192.168.1.100',
     },
     {
-      id: "log5",
-      timestamp: "2026-02-04 21:45:10",
-      user: "admin@eateasy.com",
-      action: "Updated Mall",
-      entity: "Select City Walk",
-      details: "Modified operating hours and contact information",
-      status: "success",
-      ip: "192.168.1.100",
+      id: 'log5',
+      timestamp: '2026-02-04 21:45:10',
+      user: 'admin@eateasy.com',
+      action: 'Updated Mall',
+      entity: 'Select City Walk',
+      details: 'Modified operating hours and contact information',
+      status: 'success',
+      ip: '192.168.1.100',
     },
     {
-      id: "log6",
-      timestamp: "2026-02-04 21:30:55",
-      user: "admin@eateasy.com",
-      action: "Deactivated Kitchen",
-      entity: "Taco Fiesta",
-      details: "Temporarily deactivated due to health inspection",
-      status: "warning",
-      ip: "192.168.1.100",
+      id: 'log6',
+      timestamp: '2026-02-04 21:30:55',
+      user: 'admin@eateasy.com',
+      action: 'Deactivated Kitchen',
+      entity: 'Taco Fiesta',
+      details: 'Temporarily deactivated due to health inspection',
+      status: 'warning',
+      ip: '192.168.1.100',
     },
     {
-      id: "log7",
-      timestamp: "2026-02-04 21:15:30",
-      user: "system",
-      action: "Failed Login Attempt",
-      entity: "User: unknown@test.com",
-      details: "Multiple failed login attempts detected",
-      status: "error",
-      ip: "203.45.67.89",
+      id: 'log7',
+      timestamp: '2026-02-04 21:15:30',
+      user: 'system',
+      action: 'Failed Login Attempt',
+      entity: 'User: unknown@test.com',
+      details: 'Multiple failed login attempts detected',
+      status: 'error',
+      ip: '203.45.67.89',
     },
     {
-      id: "log8",
-      timestamp: "2026-02-04 21:00:00",
-      user: "admin@eateasy.com",
-      action: "Updated Settings",
-      entity: "Platform Configuration",
-      details: "Changed commission rate from 4% to 5%",
-      status: "success",
-      ip: "192.168.1.100",
+      id: 'log8',
+      timestamp: '2026-02-04 21:00:00',
+      user: 'admin@eateasy.com',
+      action: 'Updated Settings',
+      entity: 'Platform Configuration',
+      details: 'Changed commission rate from 4% to 5%',
+      status: 'success',
+      ip: '192.168.1.100',
     },
-  ];
+  ]
 
   const getStatusBadge = (status: string) => {
     switch (status) {
-      case "success":
-        return <Badge className="bg-green-600">Success</Badge>;
-      case "warning":
-        return <Badge className="bg-orange-600">Warning</Badge>;
-      case "error":
-        return <Badge className="bg-red-600">Error</Badge>;
+      case 'success':
+        return <Badge className="bg-green-600">Success</Badge>
+      case 'warning':
+        return <Badge className="bg-orange-600">Warning</Badge>
+      case 'error':
+        return <Badge className="bg-red-600">Error</Badge>
       default:
-        return <Badge>Unknown</Badge>;
+        return <Badge>Unknown</Badge>
     }
-  };
+  }
 
   const getActionIcon = (action: string) => {
-    if (action.includes("Settlement"))
-      return <DollarSign className="h-5 w-5 text-green-500" />;
-    if (action.includes("Mall") || action.includes("Kitchen"))
-      return <Building className="h-5 w-5 text-blue-500" />;
-    if (action.includes("Settings"))
-      return <Settings className="h-5 w-5 text-purple-500" />;
-    if (action.includes("Login"))
-      return <User className="h-5 w-5 text-red-500" />;
-    return <FileText className="h-5 w-5 text-gray-500" />;
-  };
+    if (action.includes('Settlement'))
+      return <DollarSign className="h-5 w-5 text-green-500" />
+    if (action.includes('Mall') || action.includes('Kitchen'))
+      return <Building className="h-5 w-5 text-blue-500" />
+    if (action.includes('Settings'))
+      return <Settings className="h-5 w-5 text-purple-500" />
+    if (action.includes('Login'))
+      return <User className="h-5 w-5 text-red-500" />
+    return <FileText className="h-5 w-5 text-gray-500" />
+  }
 
   const stats = {
     totalLogs: 1247,
     todayLogs: 156,
     successRate: 94,
     errorCount: 8,
-  };
+  }
 
   return (
     <main className="flex-1 overflow-auto">
@@ -308,5 +308,5 @@ function AuditLogsPage() {
         </Card>
       </div>
     </main>
-  );
+  )
 }

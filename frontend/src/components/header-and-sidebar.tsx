@@ -36,6 +36,15 @@ function HeaderAndSidebar({
   children: React.ReactNode
 }) {
   const { theme, setTheme } = useTheme()
+
+  function logout() {
+    // Implement logout logic here
+  }
+
+  function toggleTheme() {
+    setTheme(theme === 'light' ? 'dark' : 'light')
+  }
+
   return (
     <div className="flex min-h-screen w-full bg-background">
       <Sidebar className="border-border">
@@ -71,7 +80,11 @@ function HeaderAndSidebar({
         </SidebarContent>
 
         <SidebarFooter className="p-6 border-t border-border">
-          <Button variant="destructive" className="w-full">
+          <Button
+            variant="destructive"
+            className="w-full rounded-xl"
+            onClick={logout}
+          >
             <LogOutIcon className="size-4" />
             <span className="group-data-[collapsible=icon]:hidden">Logout</span>
           </Button>
@@ -83,11 +96,7 @@ function HeaderAndSidebar({
           <SidebarTrigger />
 
           <div className="ml-auto">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-            >
+            <Button variant="ghost" size="icon" onClick={toggleTheme}>
               <SunIcon className="size-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
               <MoonIcon className="absolute size-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
               <span className="sr-only">Toggle theme</span>
