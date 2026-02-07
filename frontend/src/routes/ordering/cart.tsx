@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link } from '@tanstack/react-router'
 import {
   ArrowLeftIcon,
   CreditCardIcon,
@@ -7,12 +7,12 @@ import {
   ShoppingCartIcon,
   Trash2Icon,
   UtensilsIcon,
-} from "lucide-react";
-import { FoodTypeLogo } from "@/components/food-type-logo";
-import { Badge } from "@/components/ui/badge";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { ButtonGroup } from "@/components/ui/button-group";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+} from 'lucide-react'
+import { FoodTypeLogo } from '@/components/food-type-logo'
+import { Badge } from '@/components/ui/badge'
+import { Button, buttonVariants } from '@/components/ui/button'
+import { ButtonGroup } from '@/components/ui/button-group'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import {
   Empty,
   EmptyContent,
@@ -20,35 +20,35 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@/components/ui/empty";
-import { Separator } from "@/components/ui/separator";
-import { formatCurrency } from "@/lib/format";
-import { useCartStore } from "@/store/cartStore";
+} from '@/components/ui/empty'
+import { Separator } from '@/components/ui/separator'
+import { formatCurrency } from '@/lib/format'
+import { useCartStore } from '@/store/cartStore'
 
-export const Route = createFileRoute("/ordering/cart")({
+export const Route = createFileRoute('/ordering/cart')({
   component: CartPage,
-});
+})
 
 function CartPage() {
-  const store = useCartStore();
+  const store = useCartStore()
 
   const updateQuantity = (id: string, delta: number) => {
-    const item = store.items.find((item) => item.id === id);
+    const item = store.items.find((item) => item.id === id)
     if (item) {
-      const newQuantity = Math.max(0, item.quantity + delta);
-      store.updateQuantity(id, newQuantity);
+      const newQuantity = Math.max(0, item.quantity + delta)
+      store.updateQuantity(id, newQuantity)
     }
-  };
+  }
 
   const removeItem = (id: string) => {
-    store.removeItem(id);
-  };
+    store.removeItem(id)
+  }
 
-  const subtotal = store.getTotal();
-  const tax = subtotal * 0.05;
-  const platformFee = subtotal ? 40 : 0;
-  const total = subtotal + tax + platformFee;
-  const itemCount = store.items?.reduce((acc, i) => acc + i.quantity, 0) ?? 0;
+  const subtotal = store.getTotal()
+  const tax = subtotal * 0.05
+  const platformFee = subtotal ? 40 : 0
+  const total = subtotal + tax + platformFee
+  const itemCount = store.items?.reduce((acc, i) => acc + i.quantity, 0) ?? 0
 
   return (
     <div className="min-h-screen w-full bg-background">
@@ -84,10 +84,7 @@ function CartPage() {
             </EmptyHeader>
             <EmptyContent>
               <Link to="/ordering" preload="intent">
-                <Button
-                  size="lg"
-                  className="font-bold uppercase"
-                >
+                <Button size="lg" className="font-bold uppercase">
                   Browse Kitchens
                 </Button>
               </Link>
@@ -136,8 +133,8 @@ function CartPage() {
                           )}
                           <span
                             className={buttonVariants({
-                              variant: "outline",
-                              size: "icon-sm",
+                              variant: 'outline',
+                              size: 'icon-sm',
                             })}
                           >
                             {item.quantity}
@@ -209,5 +206,5 @@ function CartPage() {
         </div>
       )}
     </div>
-  );
+  )
 }
