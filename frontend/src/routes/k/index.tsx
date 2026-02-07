@@ -57,8 +57,8 @@ function KitchenDashboard() {
   }
 
   return (
-    <main className="flex-1 min-w-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:32px_32px]">
-      <div className="p-4 md:p-8 lg:p-12 max-w-[1800px] mx-auto">
+    <main className="flex-1 min-w-0">
+      <div className="p-4 md:p-8 lg:p-12 max-w-450 mx-auto">
         {/* Header with Title */}
         <div className="mb-12 md:mb-16">
           <div>

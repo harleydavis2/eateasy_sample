@@ -40,7 +40,6 @@ function AdminDashboard() {
           <div className="grid gap-6 grid-cols-1 md:grid-cols-2">
             <InfoCard
               icon={Store}
-              iconColor="text-blue-600"
               badgeContent="Operational"
               numerator={stats.activeFoodCourts.toString()}
               denominator={stats.totalFoodCourts.toString()}
@@ -48,7 +47,6 @@ function AdminDashboard() {
             />
             <InfoCard
               icon={UtensilsCrossed}
-              iconColor="text-purple-600"
               badgeContent={`${stats.occupancyRate}% Occupied`}
               numerator={stats.activeKitchens.toString()}
               denominator={stats.totalKitchens.toString()}
@@ -63,14 +61,12 @@ function AdminDashboard() {
 
 function InfoCard({
   icon: Icon,
-  iconColor,
   badgeContent,
   numerator,
   denominator,
   description,
 }: {
   icon: LucideIcon
-  iconColor: string
   badgeContent: string
   numerator: string
   denominator: string

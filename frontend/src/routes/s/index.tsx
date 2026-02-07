@@ -8,7 +8,6 @@ import {
   Users,
   UtensilsCrossed,
 } from 'lucide-react'
-import { cn } from '@/lib/utils'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
@@ -18,6 +17,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card'
+import { cn } from '@/lib/utils'
 
 export const Route = createFileRoute('/s/')({
   component: SuperAdminDashboard,
@@ -156,13 +156,13 @@ function SuperAdminDashboard() {
   }
 
   return (
-    <main className="flex-1 min-w-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:32px_32px]">
-      <div className="p-4 md:p-8 lg:p-12 max-w-[1600px] mx-auto">
+    <main className="flex-1 min-w-0">
+      <div className="p-4 md:p-8 lg:p-12 max-w-450 mx-auto">
         {/* Header with Title & Action */}
         <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-8 mb-12">
           <div>
-            <h2 className="text-4xl lg:text-5xl font-black tracking-tighter text-slate-950 leading-none">
-              Platform <span className="text-slate-300">Overview</span>
+            <h2 className="text-4xl font-black text-background">
+              Platform Overview
             </h2>
             <div className="flex items-center gap-2 mt-4">
               <span className="flex h-2 w-2 rounded-full bg-blue-500" />

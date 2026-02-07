@@ -1,167 +1,163 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute } from "@tanstack/react-router";
 import {
   AlertCircle,
   Building,
-  Building2,
   Calendar,
   CheckCircle2,
   Clock,
   DollarSign,
   Download,
-  FileText,
   Filter,
-  LayoutDashboard,
-  LogOut,
   Search,
   TrendingUp,
-} from 'lucide-react'
-import { cn } from '@/lib/utils'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
+} from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from '@/components/ui/card'
+} from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute('/s/payments')({
+export const Route = createFileRoute("/s/payments")({
   component: PaymentsPage,
-})
+});
 
 function PaymentsPage() {
   const settlements = [
     {
-      id: 's1',
-      requestId: 'SR-2024-001',
-      kitchen: 'Burger House',
-      mall: 'Phoenix Mall',
+      id: "s1",
+      requestId: "SR-2024-001",
+      kitchen: "Burger House",
+      mall: "Phoenix Mall",
       amount: 45230,
-      requestDate: '2026-02-02',
+      requestDate: "2026-02-02",
       daysAgo: 2,
-      status: 'pending',
-      bankAccount: '****1234',
+      status: "pending",
+      bankAccount: "****1234",
       documents: 3,
       previousPayouts: 12,
     },
     {
-      id: 's2',
-      requestId: 'SR-2024-002',
-      kitchen: 'Pizza Palace',
-      mall: 'Select City Walk',
+      id: "s2",
+      requestId: "SR-2024-002",
+      kitchen: "Pizza Palace",
+      mall: "Select City Walk",
       amount: 38900,
-      requestDate: '2026-02-03',
+      requestDate: "2026-02-03",
       daysAgo: 1,
-      status: 'pending',
-      bankAccount: '****5678',
+      status: "pending",
+      bankAccount: "****5678",
       documents: 2,
       previousPayouts: 8,
     },
     {
-      id: 's3',
-      requestId: 'SR-2024-003',
-      kitchen: 'Sushi Bar',
-      mall: 'Forum Mall',
+      id: "s3",
+      requestId: "SR-2024-003",
+      kitchen: "Sushi Bar",
+      mall: "Forum Mall",
       amount: 32100,
-      requestDate: '2026-02-01',
+      requestDate: "2026-02-01",
       daysAgo: 3,
-      status: 'pending',
-      bankAccount: '****9012',
+      status: "pending",
+      bankAccount: "****9012",
       documents: 4,
       previousPayouts: 15,
     },
     {
-      id: 's4',
-      requestId: 'SR-2024-004',
-      kitchen: 'Taco Fiesta',
-      mall: 'Phoenix Mall',
+      id: "s4",
+      requestId: "SR-2024-004",
+      kitchen: "Taco Fiesta",
+      mall: "Phoenix Mall",
       amount: 18500,
-      requestDate: '2026-02-03',
+      requestDate: "2026-02-03",
       daysAgo: 1,
-      status: 'pending',
-      bankAccount: '****3456',
+      status: "pending",
+      bankAccount: "****3456",
       documents: 2,
       previousPayouts: 5,
     },
     {
-      id: 's5',
-      requestId: 'SR-2024-005',
-      kitchen: 'Noodle Station',
-      mall: 'Inorbit Mall',
+      id: "s5",
+      requestId: "SR-2024-005",
+      kitchen: "Noodle Station",
+      mall: "Inorbit Mall",
       amount: 10500,
-      requestDate: '2026-01-31',
+      requestDate: "2026-01-31",
       daysAgo: 4,
-      status: 'urgent',
-      bankAccount: '****7890',
+      status: "urgent",
+      bankAccount: "****7890",
       documents: 1,
       previousPayouts: 3,
     },
-  ]
+  ];
 
   const recentPayouts = [
     {
-      id: 'p1',
-      requestId: 'SR-2024-000',
-      kitchen: 'Sandwich Corner',
-      mall: 'Phoenix Mall',
+      id: "p1",
+      requestId: "SR-2024-000",
+      kitchen: "Sandwich Corner",
+      mall: "Phoenix Mall",
       amount: 28900,
-      processedDate: '2026-02-03',
-      status: 'completed',
-      transactionId: 'TXN-2024-123456',
+      processedDate: "2026-02-03",
+      status: "completed",
+      transactionId: "TXN-2024-123456",
     },
     {
-      id: 'p2',
-      requestId: 'SR-2024-999',
-      kitchen: 'Coffee Hub',
-      mall: 'Select City Walk',
+      id: "p2",
+      requestId: "SR-2024-999",
+      kitchen: "Coffee Hub",
+      mall: "Select City Walk",
       amount: 15600,
-      processedDate: '2026-02-02',
-      status: 'completed',
-      transactionId: 'TXN-2024-123455',
+      processedDate: "2026-02-02",
+      status: "completed",
+      transactionId: "TXN-2024-123455",
     },
     {
-      id: 'p3',
-      requestId: 'SR-2024-998',
-      kitchen: 'Juice Bar',
-      mall: 'Forum Mall',
+      id: "p3",
+      requestId: "SR-2024-998",
+      kitchen: "Juice Bar",
+      mall: "Forum Mall",
       amount: 12300,
-      processedDate: '2026-02-01',
-      status: 'completed',
-      transactionId: 'TXN-2024-123454',
+      processedDate: "2026-02-01",
+      status: "completed",
+      transactionId: "TXN-2024-123454",
     },
-  ]
+  ];
 
   const getStatusBadge = (status: string) => {
     switch (status) {
-      case 'pending':
+      case "pending":
         return (
           <Badge className="bg-orange-100 text-orange-700 border-orange-200">
             Pending
           </Badge>
-        )
-      case 'urgent':
+        );
+      case "urgent":
         return (
           <Badge className="bg-red-100 text-red-700 border-red-200 uppercase font-black tracking-tighter shadow-lg shadow-red-500/10">
             Urgent
           </Badge>
-        )
-      case 'completed':
+        );
+      case "completed":
         return (
           <Badge className="bg-green-100 text-green-700 border-green-200">
             Completed
           </Badge>
-        )
-      case 'rejected':
+        );
+      case "rejected":
         return (
           <Badge className="bg-slate-100 text-slate-700 border-slate-200">
             Rejected
           </Badge>
-        )
+        );
       default:
-        return <Badge>Unknown</Badge>
+        return <Badge>Unknown</Badge>;
     }
-  }
+  };
 
   const stats = {
     pendingCount: settlements.length,
@@ -170,10 +166,10 @@ function PaymentsPage() {
     processedAmount: recentPayouts.reduce((sum, p) => sum + p.amount, 0),
     avgProcessingTime: 2.5,
     totalProcessed: 156,
-  }
+  };
 
   return (
-    <main className="flex-1 min-w-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] bg-size-[32px_32px]">
+    <main className="flex flex-col min-h-screen w-full">
       <div className="p-4 md:p-8 lg:p-12 max-w-400 mx-auto">
         {/* Header with Title & Action */}
         <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-8 mb-12">
@@ -383,7 +379,7 @@ function PaymentsPage() {
         </div>
       </div>
     </main>
-  )
+  );
 }
 
 function PrimaryStatCard({
@@ -395,19 +391,19 @@ function PrimaryStatCard({
   subColor,
   subIcon,
 }: {
-  icon: React.ReactNode
-  bgColor: string
-  label: string
-  value: string
-  subValue: string
-  subColor: string
-  subIcon?: React.ReactNode
+  icon: React.ReactNode;
+  bgColor: string;
+  label: string;
+  value: string;
+  subValue: string;
+  subColor: string;
+  subIcon?: React.ReactNode;
 }) {
   return (
     <Card className="border-slate-200/60 shadow-xl shadow-slate-200/40 rounded-[2.5rem] overflow-hidden bg-white whitespace-nowrap min-w-0">
       <CardContent className="p-6 md:p-8">
         <div className="flex items-center justify-between mb-6">
-          <div className={cn('p-4 rounded-2xl shadow-inner shrink-0', bgColor)}>
+          <div className={cn("p-4 rounded-2xl shadow-inner shrink-0", bgColor)}>
             {icon}
           </div>
           <Badge
@@ -421,7 +417,7 @@ function PrimaryStatCard({
           <p className="text-2xl md:text-3xl font-black text-slate-950 tracking-tighter truncate">
             {value}
           </p>
-          <div className={cn('flex items-center gap-1.5', subColor)}>
+          <div className={cn("flex items-center gap-1.5", subColor)}>
             {subIcon}
             <p className="text-[10px] font-black uppercase tracking-widest truncate">
               {subValue}
@@ -430,5 +426,5 @@ function PrimaryStatCard({
         </div>
       </CardContent>
     </Card>
-  )
+  );
 }

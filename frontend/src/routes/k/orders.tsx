@@ -62,7 +62,7 @@ function KitchenOrdersPage() {
   ]
 
   return (
-    <main className="flex-1 min-w-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] bg-size-[32px_32px]">
+    <main className="flex-1 min-w-0">
       <div className="p-4 md:p-8 lg:p-12 max-w-450 mx-auto">
         {/* Top Stats Bar - Premium HUD feel */}
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-6 mb-8 md:mb-12">
@@ -219,9 +219,9 @@ function StatCard({
           <Icon className={cn('size-4', iconColor)} />
         </div>
         <div className="min-w-0 flex-1 overflow-visible">
-          <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest block mb-0.5 truncate">
+          <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest block mb-0.5 truncate">
             {label}
-          </label>
+          </span>
           <span className="text-lg md:text-xl lg:text-2xl font-black text-slate-950 tracking-tight leading-none block">
             {value}
           </span>
