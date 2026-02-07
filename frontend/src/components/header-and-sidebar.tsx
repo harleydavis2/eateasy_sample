@@ -67,7 +67,7 @@ function HeaderAndSidebar({
                 {navItems.map((item) => (
                   <SidebarMenuItem key={item.href}>
                     <SidebarMenuButton asChild>
-                      <Link to={item.href} className="flex items-center gap-4">
+                      <Link to={item.href} className="flex items-center gap-4" preload="intent">
                         <item.icon className="size-4" />
                         <span className="font-semibold">{item.label}</span>
                       </Link>
