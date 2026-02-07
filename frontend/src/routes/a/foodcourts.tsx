@@ -14,6 +14,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { formatCurrency } from '@/lib/format'
+import { Progress } from '@/components/ui/progress'
 
 export const Route = createFileRoute('/a/foodcourts')({
   component: FoodCourtsPage,
@@ -177,7 +178,7 @@ function FoodCourtsPage() {
                         <Badge className="bg-green-600">Active</Badge>
                       </div>
                       <div className="flex items-center gap-1 text-sm text-card-foreground/70">
-                        <MapPin className="h-4 w-4" />
+                        <MapPin className="size-3.5" />
                         {court.location}
                       </div>
                     </div>
@@ -191,7 +192,7 @@ function FoodCourtsPage() {
                   </div>
                   <div>
                     <p className="text-sm text-card-foreground/70 flex items-center gap-1">
-                      <Clock className="h-4 w-4" />
+                      <Clock className="size-3.5" />
                       Hours:
                     </p>
                     <p className="font-semibold">{court.hours}</p>
@@ -206,10 +207,7 @@ function FoodCourtsPage() {
                     <p className="font-bold text-red-600">{court.occupancy}%</p>
                   </div>
                   <div className="w-full bg-gray-200 rounded-full h-2">
-                    <div
-                      className="bg-red-600 h-2 rounded-full"
-                      style={{ width: `${court.occupancy}%` }}
-                    />
+                    <Progress value={court.occupancy} />
                   </div>
                   <p className="text-xs text-card-foreground/85 mt-1">
                     {court.occupiedSeats} of {court.totalSeats} seats occupied
@@ -218,19 +216,19 @@ function FoodCourtsPage() {
 
                 <div className="grid grid-cols-3 gap-4 pt-4 border-t">
                   <div className="text-center">
-                    <p className="text-2xl font-bold text-purple-600">
+                    <p className="text-2xl font-bold text-card-foreground">
                       {court.kitchens}/{court.totalKitchens}
                     </p>
                     <p className="text-xs text-card-foreground/70">Kitchens</p>
                   </div>
                   <div className="text-center">
-                    <p className="text-2xl font-bold text-orange-600">
+                    <p className="text-2xl font-bold text-card-foreground">
                       {court.orders}
                     </p>
                     <p className="text-xs text-card-foreground/70">Orders</p>
                   </div>
                   <div className="text-center">
-                    <p className="text-2xl font-bold text-green-600">
+                    <p className="text-2xl font-bold text-card-foreground">
                       {formatCurrency(court.revenue)}
                     </p>
                     <p className="text-xs text-card-foreground/70">Revenue</p>
