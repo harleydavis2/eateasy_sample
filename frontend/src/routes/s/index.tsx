@@ -17,8 +17,8 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card'
-import { cn } from '@/lib/utils'
 import { formatCurrency } from '@/lib/format'
+import { cn } from '@/lib/utils'
 
 export const Route = createFileRoute('/s/')({
   component: SuperAdminDashboard,

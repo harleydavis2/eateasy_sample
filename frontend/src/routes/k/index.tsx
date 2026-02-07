@@ -18,8 +18,8 @@ import {
   ItemTitle,
 } from '@/components/ui/item'
 import { Label } from '@/components/ui/label'
-import { cn } from '@/lib/utils'
 import { formatCurrency } from '@/lib/format'
+import { cn } from '@/lib/utils'
 
 export const Route = createFileRoute('/k/')({
   component: KitchenDashboard,
