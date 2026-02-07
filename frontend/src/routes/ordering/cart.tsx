@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowLeftIcon,
   CreditCardIcon,
@@ -7,39 +7,48 @@ import {
   ShoppingCartIcon,
   Trash2Icon,
   UtensilsIcon,
-} from 'lucide-react'
-import { FoodTypeLogo } from '@/components/food-type-logo'
-import { Badge } from '@/components/ui/badge'
-import { Button, buttonVariants } from '@/components/ui/button'
-import { ButtonGroup } from '@/components/ui/button-group'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Separator } from '@/components/ui/separator'
-import { formatCurrency } from '@/lib/format'
-import { useCartStore } from '@/store/cartStore'
+} from "lucide-react";
+import { FoodTypeLogo } from "@/components/food-type-logo";
+import { Badge } from "@/components/ui/badge";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { ButtonGroup } from "@/components/ui/button-group";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
+import { Separator } from "@/components/ui/separator";
+import { formatCurrency } from "@/lib/format";
+import { useCartStore } from "@/store/cartStore";
 
-export const Route = createFileRoute('/ordering/cart')({
+export const Route = createFileRoute("/ordering/cart")({
   component: CartPage,
-})
+});
 
 function CartPage() {
-  const store = useCartStore()
+  const store = useCartStore();
 
   const updateQuantity = (id: string, delta: number) => {
-    const item = store.items.find((item) => item.id === id)
+    const item = store.items.find((item) => item.id === id);
     if (item) {
-      const newQuantity = Math.max(0, item.quantity + delta)
-      store.updateQuantity(id, newQuantity)
+      const newQuantity = Math.max(0, item.quantity + delta);
+      store.updateQuantity(id, newQuantity);
     }
-  }
+  };
 
   const removeItem = (id: string) => {
-    store.removeItem(id)
-  }
+    store.removeItem(id);
+  };
 
-  const subtotal = store.getTotal()
-  const tax = subtotal * 0.05
-  const total = subtotal + tax
-  const itemCount = store.items?.reduce((acc, i) => acc + i.quantity, 0) ?? 0
+  const subtotal = store.getTotal();
+  const tax = subtotal * 0.05;
+  const platformFee = subtotal ? 40 : 0;
+  const total = subtotal + tax + platformFee;
+  const itemCount = store.items?.reduce((acc, i) => acc + i.quantity, 0) ?? 0;
 
   return (
     <div className="min-h-screen w-full bg-background">
@@ -63,23 +72,27 @@ function CartPage() {
 
       <main className="max-w-3xl mx-auto px-4 py-8 pb-32">
         {!store.items || store.items.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-32 text-center">
-            <div className="size-32 bg-muted rounded-full flex items-center justify-center mb-8 border">
-              <ShoppingCartIcon className="size-12 text-muted-foreground" />
-            </div>
-            <h2 className="text-3xl font-black mb-3">Bag is empty</h2>
-            <p className="text-muted-foreground mb-10 max-w-xs mx-auto font-medium">
-              Time to add some delicious items to your cart!
-            </p>
-            <Link to="/ordering">
-              <Button
-                size="lg"
-                className="rounded-2xl px-12 font-bold h-14 uppercase tracking-widest text-xs"
-              >
-                Browse Kitchens
-              </Button>
-            </Link>
-          </div>
+          <Empty className="border">
+            <EmptyHeader>
+              <EmptyMedia variant="icon">
+                <ShoppingCartIcon className="size-12 text-muted-foreground" />
+              </EmptyMedia>
+              <EmptyTitle>Bag is empty</EmptyTitle>
+              <EmptyDescription>
+                Time to add some delicious items to your cart!
+              </EmptyDescription>
+            </EmptyHeader>
+            <EmptyContent>
+              <Link to="/ordering" preload="intent">
+                <Button
+                  size="lg"
+                  className="font-bold uppercase"
+                >
+                  Browse Kitchens
+                </Button>
+              </Link>
+            </EmptyContent>
+          </Empty>
         ) : (
           <div className="space-y-8">
             {/* Cart Items */}
@@ -123,8 +136,8 @@ function CartPage() {
                           )}
                           <span
                             className={buttonVariants({
-                              variant: 'outline',
-                              size: 'icon-sm',
+                              variant: "outline",
+                              size: "icon-sm",
                             })}
                           >
                             {item.quantity}
@@ -157,8 +170,12 @@ function CartPage() {
                   <span>{formatCurrency(subtotal)}</span>
                 </div>
                 <div className="flex justify-between text-sm font-bold text-card-foreground/80">
-                  <span>GST & Fees (5%)</span>
+                  <span>GST (5%)</span>
                   <span>{formatCurrency(tax)}</span>
+                </div>
+                <div className="flex justify-between text-sm font-bold text-card-foreground/80">
+                  <span>Platform Fee</span>
+                  <span>{formatCurrency(platformFee)}</span>
                 </div>
                 <Separator />
                 <div className="flex justify-between text-xl font-black">
@@ -177,7 +194,7 @@ function CartPage() {
           <div className="max-w-3xl mx-auto flex items-center justify-between gap-8">
             <div className="hidden sm:block">
               <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-black mb-1">
-                Total
+                Total (including GST & Fees)
               </p>
               <p className="text-2xl font-black">{formatCurrency(total)}</p>
             </div>
@@ -192,5 +209,5 @@ function CartPage() {
         </div>
       )}
     </div>
-  )
+  );
 }
