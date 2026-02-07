@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
+import { formatCurrency } from '@/lib/format'
 
 export const Route = createFileRoute('/k/menu')({
   component: KitchenMenuPage,
@@ -192,7 +193,7 @@ function KitchenMenuPage() {
                       Price Point
                     </p>
                     <p className="text-2xl font-black text-slate-900">
-                      ₹{item.price}
+                      {formatCurrency(item.price)}
                     </p>
                   </div>
                   <div className="bg-slate-50/50 rounded-2xl p-4 border border-slate-100 text-right">

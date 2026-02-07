@@ -1,4 +1,4 @@
-import { Kitchen, MenuItem } from './types'
+import type { Kitchen, MenuItem } from './types'
 
 // Mock Data
 const MOCK_KITCHENS: Kitchen[] = [
@@ -34,6 +34,10 @@ const MOCK_MENU: MenuItem[] = [
     price: 199,
     isAvailable: true,
     category: 'Burgers',
+    images: [
+      'https://placehold.co/600x400',
+      'https://placehold.co/600x400/orange/white',
+    ],
   },
   {
     id: 'm2',
@@ -43,6 +47,7 @@ const MOCK_MENU: MenuItem[] = [
     price: 99,
     isAvailable: true,
     category: 'Sides',
+    images: [],
   },
   {
     id: 'm3',
@@ -52,6 +57,7 @@ const MOCK_MENU: MenuItem[] = [
     price: 399,
     isAvailable: true,
     category: 'Pizza',
+    images: ['https://placehold.co/600x400/orange/white'],
   },
 ]
 

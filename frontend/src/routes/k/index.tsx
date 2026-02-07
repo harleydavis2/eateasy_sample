@@ -19,6 +19,7 @@ import {
 } from '@/components/ui/item'
 import { Label } from '@/components/ui/label'
 import { cn } from '@/lib/utils'
+import { formatCurrency } from '@/lib/format'
 
 export const Route = createFileRoute('/k/')({
   component: KitchenDashboard,
@@ -86,7 +87,7 @@ function KitchenDashboard() {
             <StatCard
               icon={<DollarSign className="text-emerald-500" />}
               label="Real-time Revenue"
-              value={`₹${stats.todayRevenue.toLocaleString()}`}
+              value={formatCurrency(stats.todayRevenue)}
               sub="+18.4% Growth"
               trend="up"
             />

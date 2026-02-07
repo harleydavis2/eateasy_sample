@@ -1,3 +1,5 @@
+export type FoodType = "VEG" | "NON_VEG" | "EGG" | "VEGAN"
+
 export interface Kitchen {
   id: string
   name: string
@@ -12,9 +14,10 @@ export interface MenuItem {
   name: string
   description: string
   price: number
-  image?: string
+  images?: string[]
   isAvailable: boolean
-  category: string
+  category?: string
+  type: FoodType
 }
 
 export interface CartItem extends MenuItem {

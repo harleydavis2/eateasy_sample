@@ -163,7 +163,7 @@ function KitchensPage() {
                 <DollarSign className="h-5 w-5 text-green-500" />
               </div>
               <p className="text-4xl font-bold">
-                ₹{stats.totalRevenue.toLocaleString()}
+                {formatCurrency(stats.totalRevenue)}
               </p>
               <p className="text-xs text-gray-500 mt-2">Today's earnings</p>
             </CardContent>

@@ -23,6 +23,7 @@ import {
   CardTitle,
 } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
+import { formatCurrency } from '@/lib/format'
 
 export const Route = createFileRoute('/s/payments')({
   component: PaymentsPage,
@@ -200,7 +201,7 @@ function PaymentsPage() {
               bgColor="bg-orange-50"
               label="AWAITING"
               value={stats.pendingCount.toString()}
-              subValue={`₹${stats.pendingAmount.toLocaleString()}`}
+              subValue={formatCurrency(stats.pendingAmount)}
               subColor="text-orange-600"
             />
 
@@ -209,7 +210,7 @@ function PaymentsPage() {
               bgColor="bg-emerald-50"
               label="DISPOSED"
               value={stats.processedToday.toString()}
-              subValue={`₹${stats.processedAmount.toLocaleString()}`}
+              subValue={formatCurrency(stats.processedAmount)}
               subColor="text-emerald-600"
             />
 
@@ -263,7 +264,7 @@ function PaymentsPage() {
                   </CardDescription>
                 </div>
                 <Badge className="bg-red-500 text-white font-black px-6 py-2 rounded-2xl shadow-lg shadow-red-500/20 text-[10px] uppercase tracking-widest border-none">
-                  {stats.pendingCount} FLAGGS
+                  {stats.pendingCount} FLAGS
                 </Badge>
               </div>
             </CardHeader>
@@ -313,7 +314,7 @@ function PaymentsPage() {
                     <div className="flex flex-col md:flex-row items-start md:items-center gap-10">
                       <div className="text-left md:text-right">
                         <p className="font-black text-4xl text-slate-900 tracking-tighter">
-                          ₹{settlement.amount.toLocaleString()}
+                          {formatCurrency(settlement.amount)}
                         </p>
                         <p className="font-black text-[8px] text-slate-300 uppercase tracking-[0.2em] mt-2">
                           Gross Settlement
@@ -367,7 +368,7 @@ function PaymentsPage() {
                     </div>
                     <div className="text-left md:text-right">
                       <p className="font-black text-2xl text-slate-900 tabular-nums">
-                        ₹{payout.amount.toLocaleString()}
+                        {formatCurrency(payout.amount)}
                       </p>
                       <p className="font-black text-[8px] text-slate-300 uppercase tracking-widest mt-1">
                         Processed {payout.processedDate}

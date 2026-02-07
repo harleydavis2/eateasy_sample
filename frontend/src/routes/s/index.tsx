@@ -18,6 +18,7 @@ import {
   CardTitle,
 } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
+import { formatCurrency } from '@/lib/format'
 
 export const Route = createFileRoute('/s/')({
   component: SuperAdminDashboard,
@@ -289,7 +290,7 @@ function SuperAdminDashboard() {
                     </div>
                     <div className="text-right">
                       <p className="font-black text-xl text-slate-900">
-                        ₹{mall.revenue.toLocaleString()}
+                        {formatCurrency(mall.revenue)}
                       </p>
                       <div className="flex items-center gap-3 text-xs justify-end mt-1">
                         <span className="font-bold text-slate-400">
@@ -354,7 +355,7 @@ function SuperAdminDashboard() {
                     <div className="flex items-center gap-8">
                       <div className="text-right">
                         <p className="font-black text-2xl text-slate-900">
-                          ₹{settlement.amount.toLocaleString()}
+                          {formatCurrency(settlement.amount)}
                         </p>
                         <p className="text-[10px] font-black text-slate-300 uppercase tracking-[0.2em] mt-1 text-center">
                           PAYOUT AMOUNT
